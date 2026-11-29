@@ -2,11 +2,93 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-11-29T08:04:33.641Z</updated>
+    <updated>2026-11-29T17:15:53.008Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Remove irrelevant `PushManager` methods]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31308</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31308"/>
+        <updated>2026-11-29T10:03:53.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/71961814?u=22bb8a961289d1770b055e413497aa7d63c11d95&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto"><code class="notranslate">api.PushManager.{hasPermission,register,registrations,unregister}</code> claim support in Chrome from 42, Edge from 17 and Firefox from 44 with no removal. None of the Chrome and Firefox releases checked below, old or current, exposes any of them to web pages by default. With the Chrome and Firefox data corrected to <code class="notranslate">false</code>, <code class="notranslate">npm run lint</code> rejects all four, whatever EdgeHTML had:</p>
+<ul dir="auto">
+<li>Edge <code class="notranslate">false</code>: <code class="notranslate">Error → feature was never implemented.</code></li>
+<li>Edge 17 to 79: <code class="notranslate">Error → feature was implemented and has since been removed from all browsers dating back two or more years ago.</code></li>
+</ul>
+<p dir="auto">So this PR removes them under the removal of irrelevant features guideline, as <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6572097970" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31247" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31247/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31247">#31247</a> did for <code class="notranslate">PushSubscription.subscriptionId</code>.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">Chrome: <code class="notranslate">PushManager.idl</code> at the Blink revision each release's <code class="notranslate">DEPS</code> pins:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Release</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://chromium.googlesource.com/chromium/blink/+/3864c3dd1e4f1371295857e470b36c407c2f6058/Source/modules/push_messaging/PushManager.idl" rel="nofollow">42.0.2311.90</a></td>
+<td><code class="notranslate">subscribe</code>, <code class="notranslate">getSubscription</code>, <code class="notranslate">hasPermission</code> behind <code class="notranslate">RuntimeEnabled=PushMessagingHasPermission</code></td>
+</tr>
+<tr>
+<td><a href="https://chromium.googlesource.com/chromium/blink/+/63a6d727b8c338c1ede7f5acacfb085519fc3051/Source/modules/push_messaging/PushManager.idl" rel="nofollow">43.0.2357.134</a></td>
+<td>the same</td>
+</tr>
+<tr>
+<td><a href="https://chromium.googlesource.com/chromium/blink/+/35997cdedc0ee157adfff78fe124d4227c58f973/Source/modules/push_messaging/PushManager.idl" rel="nofollow">44.0.2403.157</a></td>
+<td><code class="notranslate">subscribe</code>, <code class="notranslate">getSubscription</code>, <code class="notranslate">permissionState</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<ul dir="auto">
+<li><a href="https://chromium.googlesource.com/chromium/blink/+/3864c3dd1e4f1371295857e470b36c407c2f6058/Source/platform/RuntimeEnabledFeatures.in" rel="nofollow"><code class="notranslate">RuntimeEnabledFeatures.in</code> in Chrome 42</a> has <code class="notranslate">PushMessagingHasPermission status=test</code>, under the comment "PushManager.hasPermission() is currently disabled, expecting Permissions API". Chrome 43 has the same line.</li>
+</ul>
+<p dir="auto">Firefox: <code class="notranslate">PushManager.webidl</code> and the pref that exposes it, by release:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Release</th>
+<th>Methods</th>
+<th>Pref default in release builds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://hg.mozilla.org/releases/mozilla-release/file/FIREFOX_39_0_RELEASE/dom/webidl/PushManager.webidl" rel="nofollow">39</a></td>
+<td><code class="notranslate">register</code>, <code class="notranslate">unregister</code>, <code class="notranslate">registrations</code> (Simple Push)</td>
+<td><a href="https://hg.mozilla.org/releases/mozilla-release/file/FIREFOX_39_0_RELEASE/modules/libpref/init/all.js" rel="nofollow"><code class="notranslate">services.push.enabled</code> <code class="notranslate">false</code></a></td>
+</tr>
+<tr>
+<td><a href="https://hg.mozilla.org/releases/mozilla-release/file/FIREFOX_40_0_RELEASE/dom/webidl/PushManager.webidl" rel="nofollow">40</a>, <a href="https://hg.mozilla.org/releases/mozilla-release/file/FIREFOX_41_0_RELEASE/dom/webidl/PushManager.webidl" rel="nofollow">41</a></td>
+<td><code class="notranslate">subscribe</code>, <code class="notranslate">getSubscription</code>, <code class="notranslate">hasPermission</code></td>
+<td><a href="https://hg.mozilla.org/releases/mozilla-release/file/FIREFOX_41_0_RELEASE/modules/libpref/init/all.js" rel="nofollow"><code class="notranslate">dom.push.enabled</code> <code class="notranslate">false</code></a></td>
+</tr>
+<tr>
+<td><a href="https://hg.mozilla.org/releases/mozilla-release/file/FIREFOX_42_0_RELEASE/dom/webidl/PushManager.webidl" rel="nofollow">42</a>, <a href="https://hg.mozilla.org/releases/mozilla-release/file/FIREFOX_43_0_RELEASE/dom/webidl/PushManager.webidl" rel="nofollow">43</a>, <a href="https://hg.mozilla.org/releases/mozilla-release/file/FIREFOX_44_0_RELEASE/dom/webidl/PushManager.webidl" rel="nofollow">44</a></td>
+<td><code class="notranslate">subscribe</code>, <code class="notranslate">getSubscription</code>, <code class="notranslate">permissionState</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<ul dir="auto">
+<li>Firefox 44 is the version these entries claim, and <a href="https://hg.mozilla.org/releases/mozilla-release/file/FIREFOX_48_0_RELEASE/dom/webidl/PushManager.webidl" rel="nofollow">Firefox 48</a> (claimed for Android) has only the same three methods.</li>
+<li>The MDN pages for <code class="notranslate">register</code>, <code class="notranslate">registrations</code> and <code class="notranslate">unregister</code> describe the Firefox OS API (<code class="notranslate">DOMRequest</code> return values). Firefox OS is not in BCD.</li>
+<li>I checked Chromium 156, Firefox 157 and WebKit 27.2. In all three, <code class="notranslate">Object.getOwnPropertyNames(PushManager.prototype)</code> holds <code class="notranslate">subscribe</code>, <code class="notranslate">getSubscription</code>, <code class="notranslate">permissionState</code> and <code class="notranslate">constructor</code>, nothing else.</li>
+<li>Edge 17 and 18: I have no EdgeHTML to test. <a href="https://github.com/microsoft/TypeScript/blob/v2.8.1/lib/lib.dom.d.ts"><code class="notranslate">lib.dom.d.ts</code> in TypeScript 2.8</a> (March 2018) has only the methods <code class="notranslate">getSubscription</code>, <code class="notranslate">permissionState</code> and <code class="notranslate">subscribe</code>. Edge 79 and later follow Chromium.</li>
+<li><code class="notranslate">npm test</code> passes.</li>
+</ul>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">None. The four MDN pages (<code class="notranslate">Web/API/PushManager/{hasPermission,register,registrations,unregister}</code>) need removing from mdn/content too.</p>]]></content>
+        <author>
+            <name>alphaNumericEntity</name>
+            <email>alphaNumericEntity@noreply.github.com</email>
+            <uri>https://github.com/alphaNumericEntity</uri>
+        </author>
+        <published>2026-11-29T10:03:17.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Add data for WebMCP API]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31306</id>
@@ -614,24 +696,5 @@ console.log(sanitizer.get().processingInstructions);"><pre class="notranslate"><
             <uri>https://github.com/Elchi3</uri>
         </author>
         <published>2026-11-26T14:12:10.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add missing HTMLModelElement subfeatures]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31271</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31271"/>
-        <updated>2026-11-26T14:06:27.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add missing HTMLModelElement subfeatures.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Collector v10.21.4</p>
-<p dir="auto">These were recently added to the spec: <a href="https://github.com/immersive-web/model-element/commits/main/">https://github.com/immersive-web/model-element/commits/main/</a>, so the Collector only got to know about them now.</p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-11-26T14:05:48.000Z</published>
     </entry>
 </feed>
