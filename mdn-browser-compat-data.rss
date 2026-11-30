@@ -2,11 +2,176 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-11-29T23:27:11.301Z</updated>
+    <updated>2026-11-30T04:55:54.926Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Add note about partitioned, ephemeral localStorage in Safari]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31313</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31313"/>
+        <updated>2026-11-30T04:50:53.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/53037469?v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Adds a Safari note to the <code class="notranslate">Window.localStorage</code> compatibility data: third-party <code class="notranslate">localStorage</code> is partitioned by the top-level site and made ephemeral, so it is not written to disk.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">WebKit's tracking prevention documentation states that third-party LocalStorage and IndexedDB are "partitioned per first-party website and also made ephemeral", and defines ephemeral storage as storage that does not persist to disk and goes away with the application:</p>
+<p dir="auto"><a href="https://webkit.org/tracking-prevention" rel="nofollow">https://webkit.org/tracking-prevention</a></p>
+<p dir="auto"><code class="notranslate">version_added</code> is unchanged at <code class="notranslate">4</code>, since that covers <code class="notranslate">localStorage</code> itself. The note describes the current Safari storage behavior only.</p>
+<p dir="auto">The separate 7-day cap on script-writable storage, which landed in Safari 13.1 and iOS 13.4, is deliberately not described here:</p>
+<p dir="auto"><a href="https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/" rel="nofollow">https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/</a></p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">Requested during the review of <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6676959558" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46749" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46749/hovercard" href="https://github.com/mdn/content/pull/46749">mdn/content#46749</a>, where the Web Storage pages were corrected to describe partitioning by the top-level site.</p>]]></content>
+        <author>
+            <name>AnghanTech</name>
+            <email>AnghanTech@noreply.github.com</email>
+            <uri>https://github.com/AnghanTech</uri>
+        </author>
+        <published>2026-11-30T04:50:16.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[FF162 :heading and :heading() selectors enabled by default]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31312</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31312"/>
+        <updated>2026-11-30T04:55:07.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 enables the <code class="notranslate">:heading</code> and <code class="notranslate">:heading()</code> pseudo-classes by default on desktop and Android in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2044348" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2044348</a></p>
+<p dir="auto">This sets Firefox to 162 for <code class="notranslate">css.selectors.heading</code> and <code class="notranslate">css.selectors.headingfunction</code>, and removes the <code class="notranslate">dom.headingoffset.enabled</code> flag.<br>
+It also sets <code class="notranslate">experimental</code> to <code class="notranslate">false</code> for <code class="notranslate">css.selectors.heading</code>, because it's now supported in two engines (Safari 27).</p>
+<p dir="auto">The same pref enables the <code class="notranslate">headingoffset</code> and <code class="notranslate">headingreset</code> attributes and <code class="notranslate">HTMLElement.headingOffset</code>/<code class="notranslate">headingReset</code>. The collector run in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6569458146" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31244" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31244/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31244">#31244</a> updated those to 162, but not these selectors.</p>
+<p dir="auto">Claude states this:</p>
+<ul dir="auto">
+<li>Gecko gates <code class="notranslate">:heading</code> and <code class="notranslate">:heading()</code> on <code class="notranslate">dom.headingoffset.enabled</code> (<code class="notranslate">servo/components/style/gecko/selector_parser.rs</code>). The old <code class="notranslate">layout.css.heading-selector.enabled</code> pref was removed in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1974383" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=1974383</a> (153).</li>
+<li>The pref is <code class="notranslate">true</code> in <code class="notranslate">StaticPrefList.yaml</code> with no channel or platform condition.</li>
+</ul>
+<p dir="auto">I ran the WPT tests such as <code class="notranslate">css/selectors/heading.html</code>, <code class="notranslate">css/selectors/parsing/parse-heading.html</code>, <code class="notranslate">css/selectors/heading-prefixed.html</code> and <code class="notranslate">css/selectors/invalidation/heading-pseudo-class-in-has-with-headingoffset.html</code> before and after the version these appear in and they all went from fail to success, so this is believable.</p>
+<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558778948" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46653" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46653/hovercard" href="https://github.com/mdn/content/issues/46653">mdn/content#46653</a></p>]]></content>
+        <author>
+            <name>hamishwillee</name>
+            <email>hamishwillee@noreply.github.com</email>
+            <uri>https://github.com/hamishwillee</uri>
+        </author>
+        <published>2026-11-30T04:49:47.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Update web-features tags]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31311</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31311"/>
+        <updated>2026-11-30T04:39:43.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/108879845?u=eeb9306682180ab80521c80fd8f46609fe3c6770&v=4" width="64" height="64" alt=""/><br/><p dir="auto">The output of the <code class="notranslate">tag-web-features</code> script is:</p>
+<blockquote>
+<p dir="auto">@mdn/browser-compat-data@8.1.11 tag-web-features<br>
+node scripts/tag-web-features.js ..</p>
+</blockquote>
+<div class="highlight highlight-source-diff notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# css.properties.align-content.flow-end
+# css.properties.align-content.flow-start
+# css.properties.align-items.flow-end
+# css.properties.align-items.flow-start
+# css.properties.align-self.flow-end
+# css.properties.align-self.flow-start
+# css.properties.justify-content.flow-end
+# css.properties.justify-content.flow-start
+# css.properties.justify-items.flow-end
+# css.properties.justify-items.flow-start
+# css.properties.justify-self.flow-end
+# css.properties.justify-self.flow-start
+# css.properties.place-content.flow-end
+# css.properties.place-content.flow-start
+# css.properties.place-items.flow-end
+# css.properties.place-items.flow-start
+# css.properties.place-self.flow-end
+# css.properties.place-self.flow-start
++ web-features:flow-start-flow-end
+
+# api.CSSMixinRule
+# api.CSSMixinRule.name
+# css.at-rules.apply
+# css.at-rules.contents
+# css.at-rules.mixin
+# css.at-rules.private
++ web-features:mixin
+
+# css.properties.overflow-x.overlay
+# css.properties.overflow-y.overlay
+# css.properties.overflow.overlay
++ web-features:overflow-overlay
+
+# css.properties.writing-mode.vertical_oriented_table_cells
++ web-features:writing-mode"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> css.properties.align-content.flow-end</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.align-content.flow-start</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.align-items.flow-end</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.align-items.flow-start</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.align-self.flow-end</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.align-self.flow-start</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.justify-content.flow-end</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.justify-content.flow-start</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.justify-items.flow-end</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.justify-items.flow-start</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.justify-self.flow-end</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.justify-self.flow-start</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.place-content.flow-end</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.place-content.flow-start</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.place-items.flow-end</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.place-items.flow-start</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.place-self.flow-end</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.place-self.flow-start</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:flow-start-flow-end</span>
+
+<span class="pl-c"><span class="pl-c">#</span> api.CSSMixinRule</span>
+<span class="pl-c"><span class="pl-c">#</span> api.CSSMixinRule.name</span>
+<span class="pl-c"><span class="pl-c">#</span> css.at-rules.apply</span>
+<span class="pl-c"><span class="pl-c">#</span> css.at-rules.contents</span>
+<span class="pl-c"><span class="pl-c">#</span> css.at-rules.mixin</span>
+<span class="pl-c"><span class="pl-c">#</span> css.at-rules.private</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:mixin</span>
+
+<span class="pl-c"><span class="pl-c">#</span> css.properties.overflow-x.overlay</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.overflow-y.overlay</span>
+<span class="pl-c"><span class="pl-c">#</span> css.properties.overflow.overlay</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:overflow-overlay</span>
+
+<span class="pl-c"><span class="pl-c">#</span> css.properties.writing-mode.vertical_oriented_table_cells</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:writing-mode</span></pre></div>]]></content>
+        <author>
+            <name>mdn-bot</name>
+            <email>mdn-bot@noreply.github.com</email>
+            <uri>https://github.com/mdn-bot</uri>
+        </author>
+        <published>2026-11-30T04:39:12.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Update browser releases]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31310</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31310"/>
+        <updated>2026-11-30T04:38:46.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/108879845?u=eeb9306682180ab80521c80fd8f46609fe3c6770&v=4" width="64" height="64" alt=""/><br/><p dir="auto">The output of the <code class="notranslate">update-browser-releases</code> script is:</p>
+<blockquote>
+<p dir="auto">@mdn/browser-compat-data@8.1.11 update-browser-releases<br>
+node scripts/update-browser-releases/index.js --all</p>
+</blockquote>
+<div class="markdown-alert markdown-alert-note" dir="auto"><p class="markdown-alert-title" dir="auto"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p dir="auto"><strong>Chrome for Desktop</strong>: Ignoring current version 159, which is not yet released (stable date is 2026-12-08).</p>
+</div>
+<div class="markdown-alert markdown-alert-note" dir="auto"><p class="markdown-alert-title" dir="auto"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p dir="auto"><strong>Chrome for Android</strong>: Ignoring current version 159, which is not yet released (stable date is 2026-12-08).</p>
+</div>
+<div class="markdown-alert markdown-alert-note" dir="auto"><p class="markdown-alert-title" dir="auto"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p dir="auto"><strong>Webview for Android</strong>: Ignoring current version 159, which is not yet released (stable date is 2026-12-08).</p>
+</div>
+<h3 dir="auto">Updates for Opera for Desktop</h3>
+<ul dir="auto">
+<li>New status for opera 141: current, previously beta.</li>
+<li>New release date for opera 141: 2026-11-27, previously undefined.</li>
+<li>New release notes for opera 141: <a href="https://blogs.opera.com/desktop/2026/11/opera-141-stable/" rel="nofollow">https://blogs.opera.com/desktop/2026/11/opera-141-stable/</a>, previously undefined.</li>
+<li>New status for opera 140: retired, previously current.</li>
+<li>New status for opera 142: beta, previously nightly.</li>
+<li>New release detected for opera: Version 143 as a nightly release.</li>
+</ul>
+<div class="markdown-alert markdown-alert-note" dir="auto"><p class="markdown-alert-title" dir="auto"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p dir="auto"><strong>Opera for Android</strong>: No new release announcements found in <a href="https://forums.opera.com/category/20.rss" rel="nofollow">this RSS feed</a>.</p>
+</div>]]></content>
+        <author>
+            <name>mdn-bot</name>
+            <email>mdn-bot@noreply.github.com</email>
+            <uri>https://github.com/mdn-bot</uri>
+        </author>
+        <published>2026-11-30T04:38:14.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[[WebExt] Firefox bug link for any valid scheme for documentUrlPatterns]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31309</id>
@@ -631,67 +796,5 @@ console.log(sanitizer.get().processingInstructions);"><pre class="notranslate"><
             <uri>https://github.com/divdotdev</uri>
         </author>
         <published>2026-11-26T23:51:06.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add Safari 27 note for `@scope` slotted elements]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31277</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31277"/>
-        <updated>2026-11-27T11:12:47.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/495429?u=9d0bf7e5c07194485c7f81827005599ecced9712&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Adds a note that Safari before 27 does not apply <code class="notranslate">@scope</code> rules to slotted elements when the scoping root is outside the shadow host.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<ul dir="auto">
-<li>Adds a "Before Safari 27" note to the Safari 26.4 statement of <code class="notranslate">css.at-rules.scope</code>, linking WebKit <a href="https://webkit.org/b/307238" rel="nofollow">bug 307238</a> (duplicate of <a href="https://webkit.org/b/308330" rel="nofollow">bug 308330</a>, fixed by WebKit commit <a href="https://github.com/WebKit/WebKit/commit/00497eb486c0c28266aa0f53c0057cdc548e1a11"><code class="notranslate">00497eb</code></a>).</li>
-<li>Verified on BrowserStack with <a href="https://bcd-examples.gh.caugner.de/css/scope/" rel="nofollow">https://bcd-examples.gh.caugner.de/css/scope/</a>: Safari 18.4 passes, 26.4 fails, 27.0 passes.</li>
-<li>Uses a note without <code class="notranslate">partial_implementation</code>: only slotted children of a shadow host inside a scope root are affected, <code class="notranslate">@scope</code> otherwise works, and the only report is a single WebKit bug filed long after <code class="notranslate">@scope</code> shipped, so it falls short of the guideline's feature-detection and developer-impact criteria.</li>
-</ul>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #29476.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4261156847" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/29476" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/29476/hovercard" href="https://github.com/mdn/browser-compat-data/issues/29476">#29476</a>.</p>]]></content>
-        <author>
-            <name>caugner</name>
-            <email>caugner@noreply.github.com</email>
-            <uri>https://github.com/caugner</uri>
-        </author>
-        <published>2026-11-26T21:50:59.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Safari 27.3 supports justify-items on block layouts]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31276</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31276"/>
-        <updated>2026-11-26T19:10:55.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/1795135?u=8b4759f2d0964426ac6f2aeacf061ad1ee0e24db&v=4" width="64" height="64" alt=""/><br/><p dir="auto">It was added at the same time as justify-self on block layouts.</p>
-
-<h4 dir="auto">Summary</h4>
-
-<h4 dir="auto">Test results and supporting details</h4>
-
-
-<h4 dir="auto">Related issues</h4>
-
-]]></content>
-        <author>
-            <name>nt1m</name>
-            <email>nt1m@noreply.github.com</email>
-            <uri>https://github.com/nt1m</uri>
-        </author>
-        <published>2026-11-26T18:46:44.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add NodeRange and note moves for start/endContainer properties]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31273</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31273"/>
-        <updated>2026-11-26T14:37:10.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add a new <code class="notranslate">NodeRange</code> interface and note that the two properties <code class="notranslate">endContainer</code> and <code class="notranslate">startContainer</code> moved from <code class="notranslate">AbstractRange</code> to <code class="notranslate">NodeRange</code>.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Collector v 10.21.4.</p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">This is the part of <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5675327683" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30715" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/30715/hovercard" href="https://github.com/mdn/browser-compat-data/pull/30715">#30715</a> that made it into the specification. More specification PRs need to land for the remaining <code class="notranslate">OpaqueRange</code> pieces.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-11-26T14:36:32.000Z</published>
     </entry>
 </feed>
