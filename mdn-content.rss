@@ -2,123 +2,406 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-content.rss</id>
     <title>mdn/content update content</title>
-    <updated>2026-12-01T07:24:01.957Z</updated>
+    <updated>2026-12-02T05:08:46.229Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-content.rss"/>
     <subtitle>mdn/content update content on GitHub</subtitle>
     <rights>github-search-rss</rights>
     <entry>
-        <title type="html"><![CDATA[chore(deps): bump cross-spawn from 7.0.6 to 7.1.2]]></title>
-        <id>https://github.com/mdn/content/pull/46782</id>
-        <link href="https://github.com/mdn/content/pull/46782"/>
-        <updated>2026-12-01T07:13:25.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/in/29110?v=4" width="64" height="64" alt=""/><br/><p dir="auto">Bumps <a href="https://github.com/moxystudio/node-cross-spawn">cross-spawn</a> from 7.0.6 to 7.1.2.</p>
-<details>
-<summary>Release notes</summary>
-<p dir="auto"><em>Sourced from <a href="https://github.com/moxystudio/node-cross-spawn/releases">cross-spawn's releases</a>.</em></p>
-<blockquote>
-<h2 dir="auto">v7.1.2</h2>
-<h2 dir="auto">Bug fixes</h2>
+        <title type="html"><![CDATA[Remove the PushManager hasPermission, register, registrations and unregister pages]]></title>
+        <id>https://github.com/mdn/content/pull/46801</id>
+        <link href="https://github.com/mdn/content/pull/46801"/>
+        <updated>2026-12-02T01:09:02.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/71961814?u=22bb8a961289d1770b055e413497aa7d63c11d95&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Removes the <code class="notranslate">PushManager.hasPermission()</code>, <code class="notranslate">PushManager.register()</code>, <code class="notranslate">PushManager.registrations()</code> and <code class="notranslate">PushManager.unregister()</code> pages, with redirects to the <code class="notranslate">PushManager</code> interface page, and removes the remaining references to them:</p>
 <ul dir="auto">
-<li><strong>Batch files found in <code class="notranslate">PATH</code> see their own directory again</strong> (<a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/203">#203</a>, <a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/204">#204</a>). Since 7.1.0, a batch file run by its name, e.g. <code class="notranslate">gradle</code>, got the current directory in <code class="notranslate">%~dp0</code> on Windows, which broke batch files that use it to find their own files, such as Gradle's (<code class="notranslate">Unable to access jarfile</code>). Batch files are now run by the path they resolved to.</li>
+<li>The "Deprecated methods" list on the <code class="notranslate">PushManager</code> page, which held only these four.</li>
+<li>The link to <code class="notranslate">PushManager.hasPermission()</code> in the Firefox 42 release notes, which is now plain code, as <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5482464842" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/45747" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/45747/hovercard" href="https://github.com/mdn/content/pull/45747">#45747</a> did in the Firefox 65 release notes.</li>
 </ul>
-<h2 dir="auto">v7.1.1</h2>
-<h2 dir="auto">Security</h2>
-<p dir="auto">This release fixes a command injection vulnerability that affects Windows only (<a title="GHSA-w3gc-668g-rf8f" href="https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f">GHSA-w3gc-668g-rf8f</a>, high).</p>
-<p dir="auto">7.1.0 fixed how arguments are escaped for batch files, but that escaping only applied when cross-spawn detected that the command was a batch file. When the command wasn't written as a plain program name or path, e.g. it contained double quotes or a space, cross-spawn could miss that <code class="notranslate">cmd.exe</code> would run a batch file, and escape the arguments for a regular program instead, which allowed running arbitrary commands.</p>
-<p dir="auto">Please upgrade. <code class="notranslate">cross-spawn@6</code> users can upgrade to 6.0.8.</p>
-<h2 dir="auto">Behaviour change</h2>
-<p dir="auto">On Windows, commands that run through <code class="notranslate">cmd.exe</code> are now always quoted. As on other platforms, the command must be the name or path of a single program, with its arguments passed in <code class="notranslate">args</code>: <code class="notranslate">spawn('npm install')</code> now fails with <code class="notranslate">ENOENT</code> instead of running <code class="notranslate">npm</code> with <code class="notranslate">install</code>. Also, <code class="notranslate">cmd.exe</code>'s message for a command it can't find now shows the command in quotes, e.g. <code class="notranslate">'"foo"' is not recognized as an internal or external command</code>. See the <a href="https://github.com/moxystudio/node-cross-spawn#windows-argument-escaping">Windows argument escaping</a> section of the README.</p>
-<h2 dir="auto">v7.1.0</h2>
-<h2 dir="auto">Security</h2>
-<p dir="auto">This release fixes two vulnerabilities that affect Windows only:</p>
+<p dir="auto">The pages were removed with <code class="notranslate">npm run content delete</code>, which also added the redirects, pointed the existing <code class="notranslate">PushManager.register</code>, <code class="notranslate">PushManager.registrations</code> and <code class="notranslate">PushManager.unregister</code> redirects at the <code class="notranslate">PushManager</code> page, and updated <code class="notranslate">_wikihistory.json</code>.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">The four methods were removed from browser-compat-data as irrelevant in <a href="https://github.com/mdn/browser-compat-data/pull/31308" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31308/hovercard">mdn/browser-compat-data#31308</a>, so the <code class="notranslate">api.PushManager.*</code> keys these pages use go away with the next BCD release. BCD listed them from Chrome 42, Edge 17 and Firefox 44, but none of them was exposed to web pages by default in the Chrome and Firefox releases, and current browsers don't have them:</p>
 <ul dir="auto">
-<li><strong>Command injection when spawning batch files</strong> (<a title="GHSA-ghv9-86vm-4v8m" data-hovercard-type="advisory" data-hovercard-url="/advisories/GHSA-ghv9-86vm-4v8m/hovercard" href="https://github.com/advisories/GHSA-ghv9-86vm-4v8m">GHSA-ghv9-86vm-4v8m</a>, high). Arguments passed to batch files outside <code class="notranslate">node_modules/.bin</code>, such as <code class="notranslate">npm.cmd</code> or globally installed package shims, could break out of their quotes and run arbitrary commands. <code class="notranslate">%VAR%</code> and <code class="notranslate">!VAR!</code> could also be expanded in some environments.</li>
-<li><strong>Argument injection via backslashes before a double quote</strong> (<a title="GHSA-m6qr-m48x-3xhh" href="https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh">GHSA-m6qr-m48x-3xhh</a>, medium). Since 7.0.4, arguments with two or more backslashes before a double quote, or at their end, could split into extra arguments or swallow the following ones.</li>
+<li><code class="notranslate">hasPermission()</code> sat behind a test-only runtime flag in Chrome 42 and 43, and behind a preference that was off by default in Firefox 40 and 41 release builds. It was replaced by <code class="notranslate">permissionState()</code>.</li>
+<li><code class="notranslate">register()</code>, <code class="notranslate">registrations()</code> and <code class="notranslate">unregister()</code> are the old Firefox OS Simple Push methods, which returned <code class="notranslate">DOMRequest</code> objects. Firefox 40 moved them off <code class="notranslate">PushManager</code> to a separate <code class="notranslate">SimplePushManager</code> interface, and Firefox 51 removed Simple Push.</li>
 </ul>
-<p dir="auto">Please upgrade. <code class="notranslate">cross-spawn@6</code> users can upgrade to 6.0.7.</p>
-<p dir="auto">Thanks to Duong Bui Thai for privately reporting both, to <a href="https://github.com/mohd-akram"><code class="notranslate">@​mohd-akram</code></a> for reporting the batch file injection in <a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/171">#171</a>, and to <a href="https://github.com/trackoor"><code class="notranslate">@​trackoor</code></a> and <a href="https://github.com/ogffx"><code class="notranslate">@​ogffx</code></a> for independently reporting and fixing the backslash issue in <a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/188">#188</a> and <a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/190">#190</a>.</p>
-<h2 dir="auto">Behaviour changes</h2>
-<p dir="auto">These only affect Windows, when a command runs through <code class="notranslate">cmd.exe</code>, i.e. batch files and other non-executable commands:</p>
+<p dir="auto">The pages were already marked deprecated and non-standard, and each one pointed readers to its replacement.</p>
+<h3 dir="auto">Additional details</h3>
 <ul dir="auto">
-<li><strong>Line breaks now throw a <code class="notranslate">TypeError</code>.</strong> <code class="notranslate">cmd.exe</code> can't escape them, so arguments with line breaks used to be silently cut short. Both <code class="notranslate">spawn()</code> and <code class="notranslate">spawn.sync()</code> now throw synchronously instead.</li>
-<li><strong>Inner double quotes are escaped as <code class="notranslate">""</code> for batch files.</strong> Programs called by batch files that don't follow the Microsoft C runtime conventions, such as those written in Go or that use <code class="notranslate">CommandLineToArgvW</code>, may now split arguments containing double quotes differently.</li>
-<li><strong><code class="notranslate">cmd.exe</code> runs with <code class="notranslate">/e:on /v:off</code>.</strong> This also applies to the batch file itself, e.g. one relying on delayed expansion being enabled in the registry.</li>
-<li><strong>Batch files that read an argument unquoted with <code class="notranslate">%~1</code> remain unsafe</strong>, as they always were. Please quote it, e.g. <code class="notranslate">"%~1"</code>, or forward the arguments with <code class="notranslate">%*</code>.</li>
+<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6677407565" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31308" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31308/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31308">mdn/browser-compat-data#31308</a> has the evidence: the IDL files and the runtime flags and preferences in the Chrome and Firefox releases concerned, and a check of current Chromium, Firefox and WebKit, which expose only <code class="notranslate">subscribe()</code>, <code class="notranslate">getSubscription()</code> and <code class="notranslate">permissionState()</code>.</li>
+<li>This follows the same steps as <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6595817998" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46706" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46706/hovercard" href="https://github.com/mdn/content/pull/46706">#46706</a> (<code class="notranslate">PushSubscription.subscriptionId</code>) and <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5482464842" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/45747" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/45747/hovercard" href="https://github.com/mdn/content/pull/45747">#45747</a> (<code class="notranslate">FetchEvent.replacesClientId</code>).</li>
+<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6433830741" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46554" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46554/hovercard" href="https://github.com/mdn/content/pull/46554">#46554</a> also adds an example to the <code class="notranslate">hasPermission()</code> page. If this PR merges first, that hunk can just be dropped there.</li>
 </ul>
-<p dir="auto">Please see the new <a href="https://github.com/moxystudio/node-cross-spawn#windows-argument-escaping">Windows argument escaping</a> section of the README.</p>
-<h2 dir="auto">Other changes</h2>
-<ul dir="auto">
-<li>Close the file descriptor when reading a shebang fails (<a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/187">#187</a>). Thanks to <a href="https://github.com/xiehuanyi"><code class="notranslate">@​xiehuanyi</code></a>.</li>
-</ul>
-</blockquote>
-</details>
-<details>
-<summary>Changelog</summary>
-<p dir="auto"><em>Sourced from <a href="https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md">cross-spawn's changelog</a>.</em></p>
-<blockquote>
-<h3 dir="auto"><a href="https://github.com/moxystudio/node-cross-spawn/compare/v7.1.1...v7.1.2">7.1.2</a> (2026-11-29)</h3>
-<h3 dir="auto">Bug Fixes</h3>
-<ul dir="auto">
-<li>run batch files by their resolved path on Windows (<a href="https://github.com/moxystudio/node-cross-spawn/commit/fe027b8a594c1260c45b1d1d3e5c543f2d9e8c57">fe027b8</a>), closes <a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/203">#203</a></li>
-</ul>
-<h3 dir="auto"><a href="https://github.com/moxystudio/node-cross-spawn/compare/v7.1.0...v7.1.1">7.1.1</a> (2026-11-28)</h3>
-<h3 dir="auto">Bug Fixes</h3>
-<ul dir="auto">
-<li>always quote commands run through cmd.exe (<a href="https://github.com/moxystudio/node-cross-spawn/commit/d0ead352a7380492cbb0f6548fa86f19448323c9">d0ead35</a>)</li>
-</ul>
-<h2 dir="auto"><a href="https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.0">7.1.0</a> (2026-11-28)</h2>
-<h3 dir="auto">Bug Fixes</h3>
-<ul dir="auto">
-<li>close the file descriptor when reading a shebang fails (<a href="https://github.com/moxystudio/node-cross-spawn/commit/9924b880434f771b2bfdb341cb567ea0d2acbe9e">9924b88</a>)</li>
-<li>escape commands and arguments safely when running them through cmd.exe (<a href="https://github.com/moxystudio/node-cross-spawn/commit/244ffeaa8473de0080c93ebbf779bb953b94114b">244ffea</a>)</li>
-</ul>
-</blockquote>
-</details>
-<details>
-<summary>Commits</summary>
-<ul dir="auto">
-<li><a href="https://github.com/moxystudio/node-cross-spawn/commit/9bfd202a902078177b7e80d5eed4514ee6efc2d0"><code class="notranslate">9bfd202</code></a> chore(release): 7.1.2</li>
-<li><a href="https://github.com/moxystudio/node-cross-spawn/commit/fe027b8a594c1260c45b1d1d3e5c543f2d9e8c57"><code class="notranslate">fe027b8</code></a> fix: run batch files by their resolved path on Windows</li>
-<li><a href="https://github.com/moxystudio/node-cross-spawn/commit/f408280b07671b1c24d22c7282259016da80403a"><code class="notranslate">f408280</code></a> chore(release): 7.1.1</li>
-<li><a href="https://github.com/moxystudio/node-cross-spawn/commit/d0ead352a7380492cbb0f6548fa86f19448323c9"><code class="notranslate">d0ead35</code></a> fix: always quote commands run through cmd.exe</li>
-<li><a href="https://github.com/moxystudio/node-cross-spawn/commit/a03242e369749823a3c9fa120830da8e65b86c2c"><code class="notranslate">a03242e</code></a> chore: upgrade dev dependencies</li>
-<li><a href="https://github.com/moxystudio/node-cross-spawn/commit/515dc55a97592a3d96745b8ed47d084baff00f1f"><code class="notranslate">515dc55</code></a> chore(release): 7.1.0</li>
-<li><a href="https://github.com/moxystudio/node-cross-spawn/commit/4fcac7b265b9b3603e6a6bb9d2eefe0efa3472f4"><code class="notranslate">4fcac7b</code></a> docs: document Windows argument escaping and its limitations</li>
-<li><a href="https://github.com/moxystudio/node-cross-spawn/commit/244ffeaa8473de0080c93ebbf779bb953b94114b"><code class="notranslate">244ffea</code></a> fix: escape commands and arguments safely when running them through cmd.exe</li>
-<li><a href="https://github.com/moxystudio/node-cross-spawn/commit/9924b880434f771b2bfdb341cb567ea0d2acbe9e"><code class="notranslate">9924b88</code></a> fix: close the file descriptor when reading a shebang fails</li>
-<li><a href="https://github.com/moxystudio/node-cross-spawn/commit/462a846b96da92565b0ff62ace437b47ea63e75a"><code class="notranslate">462a846</code></a> test: support unit tests next to source files</li>
-<li>Additional commits viewable in <a href="https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2">compare view</a></li>
-</ul>
-</details>
-<details>
-<summary>Install script changes</summary>
-<p dir="auto">This version adds <code class="notranslate">prepare</code> script that runs during installation. Review the package contents before updating.</p>
-</details>
-<br>
-<p dir="auto"><a href="https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores"><img src="https://camo.githubusercontent.com/e9a65c203eb35e575814fa26651f8714b8167da40de5fc837ea33693b51be2a1/68747470733a2f2f646570656e6461626f742d6261646765732e6769746875626170702e636f6d2f6261646765732f636f6d7061746962696c6974795f73636f72653f646570656e64656e63792d6e616d653d63726f73732d737061776e267061636b6167652d6d616e616765723d6e706d5f616e645f7961726e2670726576696f75732d76657273696f6e3d372e302e36266e65772d76657273696f6e3d372e312e32" alt="Dependabot compatibility score" data-canonical-src="https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cross-spawn&amp;package-manager=npm_and_yarn&amp;previous-version=7.0.6&amp;new-version=7.1.2" style="max-width: 100%;"></a></p>
-<p dir="auto">Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting <code class="notranslate">@dependabot rebase</code>.</p>
-<hr>
-<details>
-<summary>Dependabot commands and options</summary>
-<br>
-<p dir="auto">You can trigger Dependabot actions by commenting on this PR:</p>
-<ul dir="auto">
-<li><code class="notranslate">@dependabot rebase</code> will rebase this PR</li>
-<li><code class="notranslate">@dependabot recreate</code> will recreate this PR, overwriting any edits that have been made to it</li>
-<li><code class="notranslate">@dependabot show &lt;dependency name&gt; ignore conditions</code> will show all of the ignore conditions of the specified dependency</li>
-<li><code class="notranslate">@dependabot ignore this major version</code> will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)</li>
-<li><code class="notranslate">@dependabot ignore this minor version</code> will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)</li>
-<li><code class="notranslate">@dependabot ignore this dependency</code> will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)<br>
-You can disable automated security fix PRs for this repo from the <a href="https://github.com/mdn/content/network/alerts">Security Alerts page</a>.</li>
-</ul>
-</details>]]></content>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto">Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6677407565" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31308" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31308/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31308">mdn/browser-compat-data#31308</a>.</p>]]></content>
         <author>
-            <name>dependabot</name>
-            <email>dependabot@noreply.github.com</email>
-            <uri>https://github.com/apps/dependabot</uri>
+            <name>alphaNumericEntity</name>
+            <email>alphaNumericEntity@noreply.github.com</email>
+            <uri>https://github.com/alphaNumericEntity</uri>
         </author>
-        <published>2026-12-01T07:12:59.000Z</published>
+        <published>2026-12-02T01:05:56.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Fix datetime-local example year mismatch]]></title>
+        <id>https://github.com/mdn/content/pull/46800</id>
+        <link href="https://github.com/mdn/content/pull/46800"/>
+        <updated>2026-12-01T23:00:28.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/91547826?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">The interactive example on line 54 uses <code class="notranslate">2017-06-01T08:30</code> as its value. However, the following prose claims the resulting value is <code class="notranslate">party-date=2024-06-01T08:30</code>. Note the two dates are 7 years apart.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">This confused me, as the example seemed to claim <code class="notranslate">&lt;input value="2017..."&gt;</code> could somehow become <code class="notranslate">party-date=2024...</code> due to locale-specific formatting. I wish to save future readers from that brief moment of dread; time zones are stressful enough as it is.</p>]]></content>
+        <author>
+            <name>dathegreat</name>
+            <email>dathegreat@noreply.github.com</email>
+            <uri>https://github.com/dathegreat</uri>
+        </author>
+        <published>2026-12-01T22:58:56.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Docs: caution against uppercase for uncased scripts]]></title>
+        <id>https://github.com/mdn/content/pull/46798</id>
+        <link href="https://github.com/mdn/content/pull/46798"/>
+        <updated>2026-12-01T21:04:43.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/199601925?u=2120f037031f25759325435c910f0db56e883261&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Description</h2>
+<p dir="auto">The <code class="notranslate">text-transform</code> reference now explains that uppercase styling can still change embedded cased text in writing systems without case distinctions, and advises checking the language's conventions before applying it to localized content.</p>
+<h2 dir="auto">Motivation</h2>
+<p dir="auto">This addresses the risk of applying uppercase styling indiscriminately to text in scripts such as Japanese.</p>
+<h2 dir="auto">Verification</h2>
+<ul dir="auto">
+<li>Focused Markdown lint: passed.</li>
+<li>Prettier check for the changed page: passed.</li>
+<li><code class="notranslate">git diff --check</code>: passed.</li>
+</ul>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #46753.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6679448751" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46753" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46753/hovercard" href="https://github.com/mdn/content/issues/46753">#46753</a></p>]]></content>
+        <author>
+            <name>pei711</name>
+            <email>pei711@noreply.github.com</email>
+            <uri>https://github.com/pei711</uri>
+        </author>
+        <published>2026-12-01T21:03:20.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Technical review: Document FontFace.width]]></title>
+        <id>https://github.com/mdn/content/pull/46797</id>
+        <link href="https://github.com/mdn/content/pull/46797"/>
+        <updated>2026-12-01T17:25:32.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
+
+<h3 dir="auto">Description</h3>
+<p dir="auto">Chrome 154 adds support for <code class="notranslate">@font-face</code> <code class="notranslate">font-width</code> descriptor and the <code class="notranslate">FontFace.width</code> property; see <a href="https://chromestatus.com/feature/5145402365050880" rel="nofollow">https://chromestatus.com/feature/5145402365050880</a>.</p>
+<p dir="auto">This PR documents <code class="notranslate">FontFace.width</code> and does some cleanup around the related pages, neatening up prose and making the width/stretch relationship clear.</p>
+
+<h3 dir="auto">Motivation</h3>
+
+<h3 dir="auto">Additional details</h3>
+
+<h3 dir="auto">Related issues and pull requests</h3>
+
+
+
+]]></content>
+        <author>
+            <name>chrisdavidmills</name>
+            <email>chrisdavidmills@noreply.github.com</email>
+            <uri>https://github.com/chrisdavidmills</uri>
+        </author>
+        <published>2026-12-01T17:24:02.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[Technical review] Add WebDriver Classic element state pages: Get Element CSS Value, Get Element Rect, Get Element Text, Is Element Enabled, Is Element Selected]]></title>
+        <id>https://github.com/mdn/content/pull/46796</id>
+        <link href="https://github.com/mdn/content/pull/46796"/>
+        <updated>2026-12-01T16:33:10.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/105274?u=173310b843e2751843265438af8cfb79eda02039&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Added pages for the following commands of the <a href="https://w3c.github.io/webdriver/#state" rel="nofollow">Element state</a> section of WebDriver Classic:</p>
+<ul dir="auto">
+<li>Get Element CSS Value</li>
+<li>Get Element Rect</li>
+<li>Get Element Text</li>
+<li>Is Element Enabled</li>
+<li>Is Element Selected</li>
+</ul>
+<h3 dir="auto">Spec links</h3>
+<ul dir="auto">
+<li><a href="https://w3c.github.io/webdriver/#get-element-css-value" rel="nofollow">https://w3c.github.io/webdriver/#get-element-css-value</a></li>
+<li><a href="https://w3c.github.io/webdriver/#get-element-rect" rel="nofollow">https://w3c.github.io/webdriver/#get-element-rect</a></li>
+<li><a href="https://w3c.github.io/webdriver/#get-element-text" rel="nofollow">https://w3c.github.io/webdriver/#get-element-text</a></li>
+<li><a href="https://w3c.github.io/webdriver/#is-element-enabled" rel="nofollow">https://w3c.github.io/webdriver/#is-element-enabled</a></li>
+<li><a href="https://w3c.github.io/webdriver/#is-element-selected" rel="nofollow">https://w3c.github.io/webdriver/#is-element-selected</a></li>
+</ul>
+<h3 dir="auto">Compat quirks worth looking into:</h3>
+<h4 dir="auto">Firefox</h4>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>XML documents:</strong></p>
+<ul dir="auto">
+<li>In an XHTML document (<code class="notranslate">application/xhtml+xml</code>), Is Element Enabled returned <code class="notranslate">true</code> for enabled elements in my test run, where the spec returns <code class="notranslate">false</code> for every element of an XML document. In an <code class="notranslate">application/xml</code> document, it returned <code class="notranslate">false</code>, as specified.</li>
+<li>In both an XHTML and an <code class="notranslate">application/xml</code> document, Get Element CSS Value returned the property's value (such as <code class="notranslate">"block"</code>), where the spec returns an empty string.</li>
+</ul>
+<p dir="auto">BCD shows both commands as supported since Firefox 55 with no note.</p>
+</li>
+</ul>
+<p dir="auto">/cc <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/whimboo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/whimboo">@whimboo</a> for the BCD update.</p>
+<h4 dir="auto">Chrome</h4>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>A disabled <code class="notranslate">&lt;fieldset&gt;</code>.</strong> Is Element Enabled returned <code class="notranslate">true</code> for a <code class="notranslate">&lt;fieldset disabled&gt;</code> element itself in my test run, where the spec returns <code class="notranslate">false</code>. Elements inside it were reported as disabled. BCD shows the command as supported since Chrome 65 with no note.</p>
+</li>
+<li>
+<p dir="auto"><strong>XML documents.</strong> Is Element Enabled returned <code class="notranslate">true</code> and Get Element CSS Value returned the property's value in both an XHTML and an <code class="notranslate">application/xml</code> document, where the spec returns <code class="notranslate">false</code> and an empty string. BCD shows both commands as supported since Chrome 65 with no note.</p>
+</li>
+<li>
+<p dir="auto"><strong>Get Element Rect:</strong></p>
+<ul dir="auto">
+<li>For an element rotated with <code class="notranslate">transform: rotate(45deg)</code>, <code class="notranslate">width</code> and <code class="notranslate">height</code> were the untransformed size (100×100), where the spec returns the size of the element's bounding rectangle (141.42×141.42). <code class="notranslate">x</code> and <code class="notranslate">y</code> were the bounding rectangle's.</li>
+<li>For an element with <code class="notranslate">display: none</code>, <code class="notranslate">width</code> and <code class="notranslate">height</code> were 47 and 18, where <code class="notranslate">getBoundingClientRect()</code> returns 0 for both.</li>
+</ul>
+<p dir="auto">BCD shows the command as supported since Chrome 65 with no note.</p>
+</li>
+<li>
+<p dir="auto"><strong>Commands after the current frame is removed.</strong> Once the selected frame was removed from its page, all five commands returned <code class="notranslate">no such element</code> in my test run, where the spec returns <code class="notranslate">no such window</code>. BCD shows the five commands as supported since Chrome 65 with no note.</p>
+</li>
+<li>
+<p dir="auto"><strong>Outdated <code class="notranslate">w3c</code> note.</strong> BCD's Chrome entries for all five commands say to include <code class="notranslate">{"goog:chromeOptions": {"w3c": true}}</code> in the capabilities. My test sessions didn't set it, and all five commands returned W3C responses.</p>
+</li>
+</ul>
+<p dir="auto">/cc <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/sadym-chromium/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/sadym-chromium">@sadym-chromium</a> for the BCD update.</p>]]></content>
+        <author>
+            <name>pepelsbey</name>
+            <email>pepelsbey@noreply.github.com</email>
+            <uri>https://github.com/pepelsbey</uri>
+        </author>
+        <published>2026-12-01T16:31:44.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[Technical review] Add WebDriver Classic contexts pages: Fullscreen Window, Get Window Handle, Maximize Window, Minimize Window, Switch To Frame, Switch To Parent Frame, Switch To Window]]></title>
+        <id>https://github.com/mdn/content/pull/46795</id>
+        <link href="https://github.com/mdn/content/pull/46795"/>
+        <updated>2026-12-01T16:06:34.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/105274?u=173310b843e2751843265438af8cfb79eda02039&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Added pages for the following commands of the <a href="https://w3c.github.io/webdriver/#contexts" rel="nofollow">Contexts</a> chapter of WebDriver Classic:</p>
+<ul dir="auto">
+<li>Fullscreen Window</li>
+<li>Get Window Handle</li>
+<li>Maximize Window</li>
+<li>Minimize Window</li>
+<li>Switch To Frame</li>
+<li>Switch To Parent Frame</li>
+<li>Switch To Window</li>
+</ul>
+<h3 dir="auto">Spec links</h3>
+<ul dir="auto">
+<li><a href="https://w3c.github.io/webdriver/#get-window-handle" rel="nofollow">https://w3c.github.io/webdriver/#get-window-handle</a></li>
+<li><a href="https://w3c.github.io/webdriver/#switch-to-window" rel="nofollow">https://w3c.github.io/webdriver/#switch-to-window</a></li>
+<li><a href="https://w3c.github.io/webdriver/#switch-to-frame" rel="nofollow">https://w3c.github.io/webdriver/#switch-to-frame</a></li>
+<li><a href="https://w3c.github.io/webdriver/#switch-to-parent-frame" rel="nofollow">https://w3c.github.io/webdriver/#switch-to-parent-frame</a></li>
+<li><a href="https://w3c.github.io/webdriver/#maximize-window" rel="nofollow">https://w3c.github.io/webdriver/#maximize-window</a></li>
+<li><a href="https://w3c.github.io/webdriver/#minimize-window" rel="nofollow">https://w3c.github.io/webdriver/#minimize-window</a></li>
+<li><a href="https://w3c.github.io/webdriver/#fullscreen-window" rel="nofollow">https://w3c.github.io/webdriver/#fullscreen-window</a></li>
+</ul>
+<h3 dir="auto">Compat quirks worth looking into:</h3>
+<h4 dir="auto">Firefox</h4>
+<ul dir="auto">
+<li><strong>Switch To Parent Frame and user prompts.</strong> With an alert open in a frame, the command returned <code class="notranslate">null</code> and left the alert open in my test run, where the spec handles the prompt first (by default, it dismisses the prompt and returns <code class="notranslate">unexpected alert open</code>). BCD shows Switch To Parent Frame as supported since Firefox 55 with no note.</li>
+<li><strong>Fullscreen Window and the Fullscreen API.</strong> After the command, <code class="notranslate">document.fullscreenElement</code> was <code class="notranslate">null</code> in my test run, where the spec makes the document element fullscreen (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1762622" rel="nofollow">bug 1762622</a>). BCD shows Fullscreen Window as supported since Firefox 55 with no note.</li>
+</ul>
+<p dir="auto">/cc <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/whimboo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/whimboo">@whimboo</a> for the BCD update.</p>
+<h4 dir="auto">Chrome</h4>
+<ul dir="auto">
+<li><strong>Switch To Frame after the frame is removed.</strong> Once the selected frame was removed from its page, commands ran in the top-level document instead, and Switch To Frame with <code class="notranslate">0</code> returned <code class="notranslate">no such frame</code>, where the spec returns <code class="notranslate">no such window</code> (seen in my test run). BCD shows Switch To Frame as supported since Chrome 65 with no note.</li>
+<li><strong>Outdated <code class="notranslate">w3c</code> note.</strong> BCD's Chrome entries for all seven commands say to include <code class="notranslate">{"goog:chromeOptions": {"w3c": true}}</code> in the capabilities. My test sessions didn't set it, and all seven commands returned W3C responses.</li>
+</ul>
+<p dir="auto">/cc <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/sadym-chromium/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/sadym-chromium">@sadym-chromium</a> for the BCD update.</p>]]></content>
+        <author>
+            <name>pepelsbey</name>
+            <email>pepelsbey@noreply.github.com</email>
+            <uri>https://github.com/pepelsbey</uri>
+        </author>
+        <published>2026-12-01T16:05:06.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[docs: replace broken web-safe font resource]]></title>
+        <id>https://github.com/mdn/content/pull/46794</id>
+        <link href="https://github.com/mdn/content/pull/46794"/>
+        <updated>2026-12-01T15:44:37.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/45842347?u=ea8a3299f459b18abf3085305f84a7d3959342ec&v=4" width="64" height="64" alt=""/><br/><p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #46760.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6687774485" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46760" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46760/hovercard" href="https://github.com/mdn/content/issues/46760">#46760</a>. Remove the note linking to the unavailable CSS Font Stack site and add the maintainer-approved font stacks and fallback checker to the Web Fonts guide's See also section.</p>]]></content>
+        <author>
+            <name>qq2514568380</name>
+            <email>qq2514568380@noreply.github.com</email>
+            <uri>https://github.com/qq2514568380</uri>
+        </author>
+        <published>2026-12-01T15:41:38.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Document Geolocation accuracyMode option]]></title>
+        <id>https://github.com/mdn/content/pull/46793</id>
+        <link href="https://github.com/mdn/content/pull/46793"/>
+        <updated>2026-12-01T15:52:36.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
+
+<h3 dir="auto">Description</h3>
+<p dir="auto">Chrome Android 153 adds support for the Geolocation <code class="notranslate">accuracyMode</code> option, which can be used in <code class="notranslate">getCurrentPosition()</code> and <code class="notranslate">watchPosition()</code> calls; see <a href="https://chromestatus.com/feature/5143609755828224" rel="nofollow">https://chromestatus.com/feature/5143609755828224</a>.</p>
+<ul dir="auto">
+<li>This PR documents the option on the <code class="notranslate">getCurrentPosition()</code> page (the<code class="notranslate">watchPosition()</code> page point to it for options info)</li>
+<li>I've also improved the description of the <code class="notranslate">enableHighAccuracy</code> option in a couple of places.</li>
+</ul>
+<p dir="auto">I tested that it works in CxA using the following demo: <a href="https://codepen.io/editor/Chris-Mills/pen/01a231ab-cb06-7a0f-aec6-e20c16715980" rel="nofollow">https://codepen.io/editor/Chris-Mills/pen/01a231ab-cb06-7a0f-aec6-e20c16715980</a>.</p>
+
+<h3 dir="auto">Motivation</h3>
+
+<h3 dir="auto">Additional details</h3>
+
+<h3 dir="auto">Related issues and pull requests</h3>
+
+
+
+]]></content>
+        <author>
+            <name>chrisdavidmills</name>
+            <email>chrisdavidmills@noreply.github.com</email>
+            <uri>https://github.com/chrisdavidmills</uri>
+        </author>
+        <published>2026-12-01T15:36:16.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[docs: fix Sauce Labs test metadata example]]></title>
+        <id>https://github.com/mdn/content/pull/46792</id>
+        <link href="https://github.com/mdn/content/pull/46792"/>
+        <updated>2026-12-01T15:24:34.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/45842347?u=ea8a3299f459b18abf3085305f84a7d3959342ec&v=4" width="64" height="64" alt=""/><br/><p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #32401.">Closes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2150093684" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/32401" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/32401/hovercard" href="https://github.com/mdn/content/issues/32401">#32401</a>. Uses Selenium Session.getId() instead of the internal id_ field and passes the required username to saucelabs.updateJob(). Static check: git diff --check passed. No tests run; the example was not exercised against a Sauce Labs account.</p>]]></content>
+        <author>
+            <name>qq2514568380</name>
+            <email>qq2514568380@noreply.github.com</email>
+            <uri>https://github.com/qq2514568380</uri>
+        </author>
+        <published>2026-12-01T15:21:31.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Compression Dictionary Transport isn't experimental anymore]]></title>
+        <id>https://github.com/mdn/content/pull/46791</id>
+        <link href="https://github.com/mdn/content/pull/46791"/>
+        <updated>2026-12-01T15:08:45.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/105274?u=173310b843e2751843265438af8cfb79eda02039&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<ul dir="auto">
+<li>Moved the Compression Dictionary Transport headers out of "Experimental headers", since Chrome and Firefox both support them by default</li>
+<li>Replaced the links to the draft with RFC 9842</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<ul dir="auto">
+<li>Working on <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6486636943" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46593" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46593/hovercard" href="https://github.com/mdn/content/issues/46593">#46593</a></li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<ul dir="auto">
+<li><a href="https://bugzil.la/2039320" rel="nofollow">Firefox bug 2039320</a></li>
+<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6723385619" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31338" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31338/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31338">mdn/browser-compat-data#31338</a></li>
+</ul>]]></content>
+        <author>
+            <name>pepelsbey</name>
+            <email>pepelsbey@noreply.github.com</email>
+            <uri>https://github.com/pepelsbey</uri>
+        </author>
+        <published>2026-12-01T15:05:17.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Document the effect of meta color-scheme on prefers-color-scheme]]></title>
+        <id>https://github.com/mdn/content/pull/46790</id>
+        <link href="https://github.com/mdn/content/pull/46790"/>
+        <updated>2026-12-01T14:30:44.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/105274?u=173310b843e2751843265438af8cfb79eda02039&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<ul dir="auto">
+<li>Documented that <code class="notranslate">&lt;meta name="color-scheme"&gt;</code> with a single color scheme makes <code class="notranslate">prefers-color-scheme</code> match that scheme.</li>
+<li>Added a theme switcher example (non-interactive for now) that picks a logo with <code class="notranslate">&lt;picture&gt;</code> and <code class="notranslate">&lt;source media&gt;</code>.</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<ul dir="auto">
+<li>Working on <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6311673410" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46470" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46470/hovercard" href="https://github.com/mdn/content/issues/46470">#46470</a></li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<ul dir="auto">
+<li><a href="https://bugzil.la/2085572" rel="nofollow">Firefox bug 2085572</a></li>
+<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6311673410" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46470" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46470/hovercard" href="https://github.com/mdn/content/issues/46470">#46470</a></li>
+</ul>]]></content>
+        <author>
+            <name>pepelsbey</name>
+            <email>pepelsbey@noreply.github.com</email>
+            <uri>https://github.com/pepelsbey</uri>
+        </author>
+        <published>2026-12-01T14:29:01.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Using media queries: mention the viewport meta element]]></title>
+        <id>https://github.com/mdn/content/pull/46789</id>
+        <link href="https://github.com/mdn/content/pull/46789"/>
+        <updated>2026-12-02T03:22:45.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/92501357?u=80022c8cc148ca645ff247859c0526f6a3336031&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">This adds a short note after the first width example and two "See also" links: the viewport meta reference and the Learn area's "Media query fundamentals" page, which already explains the tag.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">I ran into this while doing an assignment on responsive layouts. I was following this guide, but I could not understand why my breakpoints weren't kicking in at the widths I had set.</p>
+<p dir="auto">The article itself never mentions the viewport meta element — which is, on mobile devices, a necessary first step to enabling the use of the media queries presented in this article, as mobile browsers may lay pages out in a virtual viewport wider than the screen (e.g. 980px), causing width-based queries to not behave as readers expect.</p>
+<h3 dir="auto">Additional details</h3>
+<p dir="auto"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport#viewport_width_and_screen_width" rel="nofollow">https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport#viewport_width_and_screen_width</a></p>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto">None.</p>]]></content>
+        <author>
+            <name>ebbmango</name>
+            <email>ebbmango@noreply.github.com</email>
+            <uri>https://github.com/ebbmango</uri>
+        </author>
+        <published>2026-12-01T13:56:40.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Document nested substitution functions in var(), env() and attr()]]></title>
+        <id>https://github.com/mdn/content/pull/46788</id>
+        <link href="https://github.com/mdn/content/pull/46788"/>
+        <updated>2026-12-01T11:32:19.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/105274?u=173310b843e2751843265438af8cfb79eda02039&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<ul dir="auto">
+<li>Documented nested substitution functions in the first argument of <code class="notranslate">var()</code>, <code class="notranslate">env()</code> and <code class="notranslate">attr()</code></li>
+<li>Added an example to <code class="notranslate">var()</code> that picks the custom property name through another custom property</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<ul dir="auto">
+<li>Working on <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6311669502" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46468" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46468/hovercard" href="https://github.com/mdn/content/issues/46468">#46468</a></li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<ul dir="auto">
+<li><a href="https://bugzil.la/2080511" rel="nofollow">Firefox bug 2080511</a></li>
+<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6566741679" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46674" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46674/hovercard" href="https://github.com/mdn/content/pull/46674">#46674</a></li>
+</ul>]]></content>
+        <author>
+            <name>pepelsbey</name>
+            <email>pepelsbey@noreply.github.com</email>
+            <uri>https://github.com/pepelsbey</uri>
+        </author>
+        <published>2026-12-01T11:30:57.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Technical review: Add CSSPseudoElement.selectorText reference]]></title>
+        <id>https://github.com/mdn/content/pull/46787</id>
+        <link href="https://github.com/mdn/content/pull/46787"/>
+        <updated>2026-12-01T22:34:25.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
+
+<h3 dir="auto">Description</h3>
+<p dir="auto">Chrome 160 adds support for the <code class="notranslate">CSSPseudoElement.selectorText</code> property; see <a href="https://chromestatus.com/feature/5071155760332800" rel="nofollow">https://chromestatus.com/feature/5071155760332800</a>.</p>
+<p dir="auto">It also expands the example description on a few pages, as the example wasn't particularly clear.</p>
+
+<h3 dir="auto">Motivation</h3>
+
+<h3 dir="auto">Additional details</h3>
+
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #895.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6608564108" data-permission-text="Title is private" data-url="https://github.com/mdn/mdn/issues/895" data-hovercard-type="issue" data-hovercard-url="/mdn/mdn/issues/895/hovercard" href="https://github.com/mdn/mdn/issues/895">mdn/mdn#895</a></p>
+
+
+
+]]></content>
+        <author>
+            <name>chrisdavidmills</name>
+            <email>chrisdavidmills@noreply.github.com</email>
+            <uri>https://github.com/chrisdavidmills</uri>
+        </author>
+        <published>2026-12-01T10:47:45.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[FF162 Mouse back and forward buttons: MouseEvent.button, mouseup, auxclick]]></title>
@@ -149,7 +432,7 @@ You can disable automated security fix PRs for this repo from the <a href="https
         <title type="html"><![CDATA[FF162 Relnote: Mouse back and forward buttons fire events]]></title>
         <id>https://github.com/mdn/content/pull/46778</id>
         <link href="https://github.com/mdn/content/pull/46778"/>
-        <updated>2026-12-01T06:30:28.000Z</updated>
+        <updated>2026-12-01T17:12:23.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 fires <code class="notranslate">mousedown</code>, <code class="notranslate">mouseup</code> and <code class="notranslate">auxclick</code> events for the back and forward mouse buttons on desktop in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2073171" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2073171</a></p>
 <p dir="auto">The previous note said <code class="notranslate">click</code> was fired (it isn't), and didn't say that this is desktop only, or how to stop the navigation.<br>
 This updates the note, and adds <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2094975" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2094975</a>, which was uplifted to 162 so that only <code class="notranslate">mouseup</code> can cancel the navigation (to match Chrome).</p>
@@ -161,30 +444,6 @@ This updates the note, and adds <a href="https://bugzilla.mozilla.org/show_bug.c
             <uri>https://github.com/hamishwillee</uri>
         </author>
         <published>2026-12-01T06:20:38.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Update broken `example.com` URI text fragment example]]></title>
-        <id>https://github.com/mdn/content/pull/46777</id>
-        <link href="https://github.com/mdn/content/pull/46777"/>
-        <updated>2026-12-01T06:20:33.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/688617?u=cc6e78aa6fe390afd8c21489629638045eec17f0&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">The text at <a href="https://example.com" rel="nofollow">https://example.com</a> has changed, making it so the associated <code class="notranslate">prefix-</code> example does not highlight any text:</p>
-<p dir="auto"><a href="https://example.com/#:~:text=avoid-,use" rel="nofollow">https://example.com/#:~:text=avoid-,use</a></p>
-<a target="_blank" rel="noopener noreferrer" href="https://private-user-images.githubusercontent.com/688617/724561508-6803a648-6fb3-431e-8199-eedad3f0419c.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYxMTAxNDEsIm5iZiI6MTc5NjEwOTg0MSwicGF0aCI6Ii82ODg2MTcvNzI0NTYxNTA4LTY4MDNhNjQ4LTZmYjMtNDMxZS04MTk5LWVlZGFkM2YwNDE5Yy5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjAxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIwMVQwNzI0MDFaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1iMGU0YWYyM2NjZWNkYWQ4ZjhhYzFlMDdkZDQzODYyN2VkNDUxNWI5MjhjZTc3MGI2NTMyMGRlMGU3MTQzZDViJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ._6W_Bar4SEYLqBjnP4P9vzlm2F-3thjuVqy6m5U3Rb0"><img width="587" height="144" alt="Screenshot 2026-12-01 at 1 16 07 AM" src="https://private-user-images.githubusercontent.com/688617/724561508-6803a648-6fb3-431e-8199-eedad3f0419c.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYxMTAxNDEsIm5iZiI6MTc5NjEwOTg0MSwicGF0aCI6Ii82ODg2MTcvNzI0NTYxNTA4LTY4MDNhNjQ4LTZmYjMtNDMxZS04MTk5LWVlZGFkM2YwNDE5Yy5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjAxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIwMVQwNzI0MDFaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1iMGU0YWYyM2NjZWNkYWQ4ZjhhYzFlMDdkZDQzODYyN2VkNDUxNWI5MjhjZTc3MGI2NTMyMGRlMGU3MTQzZDViJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ._6W_Bar4SEYLqBjnP4P9vzlm2F-3thjuVqy6m5U3Rb0" style="max-width: 100%; height: auto; max-height: 144px;; aspect-ratio: 587 / 144; background-color: var(--bgColor-muted); border-radius: 6px" class="js-gh-image-fallback"></a>
-<p dir="auto">There is no longer the word "use" preceeded by the word "avoid."</p>
-<p dir="auto">This updates the example — along with the initial example, for consistency — to use the first and second instance of the word "for":</p>
-<ul dir="auto">
-<li><a href="https://example.com/#:~:text=for" rel="nofollow">https://example.com/#:~:text=for</a> (initial example)</li>
-<li><a href="https://example.com/#:~:text=it-,for" rel="nofollow">https://example.com/#:~:text=it-,for</a> (example with prefix)</li>
-</ul>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">Broken example.</p>]]></content>
-        <author>
-            <name>plmrry</name>
-            <email>plmrry@noreply.github.com</email>
-            <uri>https://github.com/plmrry</uri>
-        </author>
-        <published>2026-12-01T06:19:13.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[SVG element template: update Attributes section for ARIA and global attributes]]></title>
@@ -206,32 +465,6 @@ This updates the note, and adds <a href="https://bugzilla.mozilla.org/show_bug.c
             <uri>https://github.com/hamishwillee</uri>
         </author>
         <published>2026-12-01T04:58:29.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Revert "Fix padding and clarify selectors in Styling tables (#46745)"]]></title>
-        <id>https://github.com/mdn/content/pull/46775</id>
-        <link href="https://github.com/mdn/content/pull/46775"/>
-        <updated>2026-12-01T04:26:09.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/356051285?v=4" width="64" height="64" alt=""/><br/><p dir="auto">This reverts commit <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/mdn/content/commit/369d5bee61f35000c07a81bcd8aa3c4c202a1fcc/hovercard" href="https://github.com/mdn/content/commit/369d5bee61f35000c07a81bcd8aa3c4c202a1fcc"><tt>369d5be</tt></a>.</p>
-
-
-<h3 dir="auto">Description</h3>
-
-<h3 dir="auto">Motivation</h3>
-
-<h3 dir="auto">Additional details</h3>
-
-<h3 dir="auto">Related issues and pull requests</h3>
-
-
-
-]]></content>
-        <author>
-            <name>hkmyramyy-ops</name>
-            <email>hkmyramyy-ops@noreply.github.com</email>
-            <uri>https://github.com/hkmyramyy-ops</uri>
-        </author>
-        <published>2026-12-01T04:25:39.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[Close unclosed CSS rules in two examples]]></title>
@@ -271,7 +504,7 @@ This updates the note, and adds <a href="https://bugzilla.mozilla.org/show_bug.c
         <title type="html"><![CDATA[build(deps-dev): bump the npm-dev group across 1 directory with 4 updates]]></title>
         <id>https://github.com/mdn/content/pull/46770</id>
         <link href="https://github.com/mdn/content/pull/46770"/>
-        <updated>2026-12-01T07:06:26.000Z</updated>
+        <updated>2026-12-01T14:31:27.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/in/29110?v=4" width="64" height="64" alt=""/><br/><p dir="auto">Bumps the npm-dev group with 4 updates in the / directory: <a href="https://github.com/streetsidesoftware/cspell/tree/HEAD/packages/cspell">cspell</a>, <a href="https://github.com/evilmartians/lefthook">lefthook</a>, <a href="https://github.com/DavidAnson/markdownlint-cli2">markdownlint-cli2</a> and <a href="https://github.com/sergeyt/parse-diff">parse-diff</a>.</p>
 <p dir="auto">Updates <code class="notranslate">cspell</code> from 10.5.1 to 10.5.2</p>
 <details>
@@ -537,256 +770,5 @@ CSpell: Files checked: 2, Issues found: 2 in 1 file.
             <uri>https://github.com/apps/dependabot</uri>
         </author>
         <published>2026-11-30T14:04:09.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add setWindowRect capability page]]></title>
-        <id>https://github.com/mdn/content/pull/46769</id>
-        <link href="https://github.com/mdn/content/pull/46769"/>
-        <updated>2026-12-01T02:51:49.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/50447833?u=d812f11c3d7e0e9f25d36a8e1ded913ed24c6896&v=4" width="64" height="64" alt=""/><br/><p dir="auto">This adds the missing page for the <code class="notranslate">setWindowRect</code> capability and points the link in the capabilities introduction at it.</p>
-<p dir="auto">The capabilities list already links to <code class="notranslate">setWindowRect</code>, but the page was never written, so the link leads nowhere. The new page follows the same shape as the other capability pages, such as <code class="notranslate">acceptInsecureCerts</code>: what the capability means, that it is a boolean, and a short example of requesting it when creating a session.</p>
-<p dir="auto">This follows up on <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6678425237" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46752" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46752/hovercard" href="https://github.com/mdn/content/pull/46752">#46752</a>, where I pointed the introduction link at the Set Window Rect command so it would not lead nowhere in the meantime. Now that the capability has its own page, the introduction link goes there instead.</p>
-<p dir="auto">I plan to work through the other missing capability pages (browserName, browserVersion, platformName, pageLoadStrategy, proxy) the same way, one at a time.</p>]]></content>
-        <author>
-            <name>omollohzack</name>
-            <email>omollohzack@noreply.github.com</email>
-            <uri>https://github.com/omollohzack</uri>
-        </author>
-        <published>2026-11-30T13:57:34.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[FF162 HTMLElement.headingOffset and headingReset, and heading offset fixes]]></title>
-        <id>https://github.com/mdn/content/pull/46766</id>
-        <link href="https://github.com/mdn/content/pull/46766"/>
-        <updated>2026-11-30T07:26:57.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 enables the <code class="notranslate">headingoffset</code> and <code class="notranslate">headingreset</code> attributes, their <code class="notranslate">HTMLElement</code> properties, and the <code class="notranslate">:heading</code> and <code class="notranslate">:heading()</code> pseudo-classes by default in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2044348" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2044348</a></p>
-<p dir="auto">This adds pages for <code class="notranslate">HTMLElement.headingOffset</code> and <code class="notranslate">HTMLElement.headingReset</code>, and fixes the related docs.</p>
-<ul dir="auto">
-<li>Add the <code class="notranslate">headingOffset</code> and <code class="notranslate">headingReset</code> pages, list them on the <code class="notranslate">HTMLElement</code> page, and link them from the See also of the <code class="notranslate">headingoffset</code> and <code class="notranslate">headingreset</code> attribute pages.</li>
-<li><code class="notranslate">headingoffset</code>: remove the claim that an offset doesn't change a heading's default styling (the spec's default styles size headings by computed level), and separate the computed heading level from the <code class="notranslate">aria-level</code> level.</li>
-<li><code class="notranslate">headingreset</code>: say that headings in reset content aren't affected by offsets from the page around it, rather than that they "take the level of their element name" (the element's own offset still applies).</li>
-<li><code class="notranslate">:heading()</code>: explain matching by computed heading level, including <code class="notranslate">headingoffset</code> and <code class="notranslate">headingreset</code>, fix the <code class="notranslate">aria-level</code> claim, simplify Parameters, rename Usage notes to Description, and add an example with an offset heading.</li>
-</ul>
-<p dir="auto">Note:</p>
-<ul dir="auto">
-<li>The live examples need Firefox 162, or Firefox 161 with <code class="notranslate">dom.headingoffset.enabled</code> set to <code class="notranslate">true</code>.</li>
-</ul>
-<p dir="auto">The release note is in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6689399230" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46765" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46765/hovercard" href="https://github.com/mdn/content/pull/46765">#46765</a>, and the BCD update for the selectors is in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6689102266" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31312" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31312/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31312">mdn/browser-compat-data#31312</a></p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558778948" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46653" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46653/hovercard" href="https://github.com/mdn/content/issues/46653">#46653</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-11-30T07:24:25.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[FF162 Relnote/ExprF: headingoffset, headingreset, :heading and :heading()]]></title>
-        <id>https://github.com/mdn/content/pull/46765</id>
-        <link href="https://github.com/mdn/content/pull/46765"/>
-        <updated>2026-11-30T05:18:10.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 enables the <code class="notranslate">headingoffset</code> and <code class="notranslate">headingreset</code> attributes (and corresponing HTML properties), and the <code class="notranslate">:heading</code> and <code class="notranslate">:heading()</code> pseudo-classes, by default in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2044348" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2044348</a></p>
-<p dir="auto">This updates the HTML release note to cover <code class="notranslate">headingreset</code> and the <code class="notranslate">HTMLElement.headingOffset</code>/<code class="notranslate">headingReset</code> properties, adds a CSS release note for <code class="notranslate">:heading</code> and <code class="notranslate">:heading()</code>, and removes both experimental features notes.<br>
-The pseudo-classes are gated on the same <code class="notranslate">dom.headingoffset.enabled</code> pref, which replaced <code class="notranslate">layout.css.heading-selector.enabled</code> in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1974383" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=1974383</a> (153).</p>
-<p dir="auto">The BCD update for the selectors is in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6689102266" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31312" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31312/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31312">mdn/browser-compat-data#31312</a></p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558778948" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46653" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46653/hovercard" href="https://github.com/mdn/content/issues/46653">#46653</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-11-30T05:15:07.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[FF162 Relnote: Gamepad hand, hapticActuators, pose deprecated]]></title>
-        <id>https://github.com/mdn/content/pull/46764</id>
-        <link href="https://github.com/mdn/content/pull/46764"/>
-        <updated>2026-11-30T03:49:16.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 deprecates the non-standard <code class="notranslate">Gamepad.hand</code>, <code class="notranslate">Gamepad.hapticActuators</code>, and <code class="notranslate">Gamepad.pose</code> properties in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2089662" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2089662</a></p>
-<p dir="auto">Note that the old release not is very imprecise.</p>
-<p dir="auto">This updates the release note to name the deprecated properties, and to say that they are expected to be removed (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2091012" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2091012</a>).</p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558793155" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46660" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46660/hovercard" href="https://github.com/mdn/content/issues/46660">#46660</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-11-30T03:42:48.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[FF162 Relnote: RTCPeerConnection iceCandidatePoolSize]]></title>
-        <id>https://github.com/mdn/content/pull/46763</id>
-        <link href="https://github.com/mdn/content/pull/46763"/>
-        <updated>2026-11-30T03:13:58.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 adds support for <code class="notranslate">iceCandidatePoolSize</code> in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1529398" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=1529398</a></p>
-<p dir="auto">This moves the release note to the WebRTC section and updates it.</p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558768283" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46648" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46648/hovercard" href="https://github.com/mdn/content/issues/46648">#46648</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-11-30T03:08:53.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[FF162 Relnote: RTCAudioSourceStats.audioLevel, totalAudioEnergy, totalSamplesDuration]]></title>
-        <id>https://github.com/mdn/content/pull/46762</id>
-        <link href="https://github.com/mdn/content/pull/46762"/>
-        <updated>2026-11-30T03:18:52.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 adds support for the <code class="notranslate">audioLevel</code>, <code class="notranslate">totalAudioEnergy</code>, and <code class="notranslate">totalSamplesDuration</code> properties of <code class="notranslate">RTCAudioSourceStats</code> in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1728364" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=1728364</a></p>
-<p dir="auto">The previous note implied full support, which is incorrect.</p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558770479" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46649" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46649/hovercard" href="https://github.com/mdn/content/issues/46649">#46649</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-11-30T03:07:33.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Sticky activation: document carry-over across same-origin navigations]]></title>
-        <id>https://github.com/mdn/content/pull/46759</id>
-        <link href="https://github.com/mdn/content/pull/46759"/>
-        <updated>2026-12-01T02:59:50.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">The HTML spec now carries sticky activation over to a page for same-origin navigations, reloads, and traversals, in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3230789302" data-permission-text="Title is private" data-url="https://github.com/whatwg/html/issues/11454" data-hovercard-type="pull_request" data-hovercard-url="/whatwg/html/pull/11454/hovercard" href="https://github.com/whatwg/html/pull/11454">whatwg/html#11454</a></p>
-<p dir="auto">This updates the sticky activation docs to match.</p>
-<ul dir="auto">
-<li>Add the carry-over rules to <code class="notranslate">UserActivation</code> (also split its Description into Transient activation and Sticky activation sections) to give me somewhere to put that.</li>
-<li>Mention carry-over in the Sticky activation glossary entry and in Features gated by user activation.</li>
-<li>Add a Description to <code class="notranslate">hasBeenActive</code>, since its value can now be <code class="notranslate">true</code> for a page the user hasn't interacted with.</li>
-<li>Fix "since page load" wording that carry-over makes inaccurate.</li>
-</ul>
-<p dir="auto">This replaces <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5845548350" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46137" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46137/hovercard" href="https://github.com/mdn/content/pull/46137">#46137</a> and <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6677031802" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46750" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46750/hovercard" href="https://github.com/mdn/content/pull/46750">#46750</a>. Neither of these quite captured all the rules - to the point where it was easier/better to try do this myself.</p>
-<hr>
-<p dir="auto">Claude states this, but I have not verified it:</p>
-<ul dir="auto">
-<li>Chrome ships this from version 142 (enabled by default). Firefox (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1989152" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=1989152</a>) and Safari (<a href="https://bugs.webkit.org/show_bug.cgi?id=313716" rel="nofollow">https://bugs.webkit.org/show_bug.cgi?id=313716</a>) don't support it yet.</li>
-<li>A reviewer on <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5845548350" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46137" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46137/hovercard" href="https://github.com/mdn/content/pull/46137">#46137</a> reported that Chrome still carries the state over after a cross-origin redirect, which the spec doesn't allow. The docs follow the spec.</li>
-</ul>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #41241.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3440197115" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/41241" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/41241/hovercard" href="https://github.com/mdn/content/issues/41241">#41241</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-11-30T01:58:38.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Remove broken canvas download live sample]]></title>
-        <id>https://github.com/mdn/content/pull/46758</id>
-        <link href="https://github.com/mdn/content/pull/46758"/>
-        <updated>2026-11-30T01:20:05.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/104433268?u=dcb7da5bf2e3480d8dd3135b846576533c64a74a&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Remove only the <code class="notranslate">Result</code> heading and live-sample macro for the painting-app download example on the <code class="notranslate">&lt;a&gt;</code> element reference. The HTML, CSS, JavaScript, explanatory text, and every other live sample remain unchanged.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">The embedded canvas download is reported to fail in Firefox and Safari under the current content security policy. This follows the maintainer's recommendation in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4375307854" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/43998" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/43998/hovercard" href="https://github.com/mdn/content/issues/43998">#43998</a> to remove the live sample while retaining the example code, without relaxing the CSP or sandbox policy.</p>
-<h3 dir="auto">Additional details</h3>
-<p dir="auto">Checked the current MDN page and its CSP, and compared the edited source against upstream: one file, zero additions, four deleted lines (including blank lines). I did not independently reproduce the download in Firefox or Safari, run the full local MDN build/lint suite, or test the rendered MDN preview. The existing failure reports and maintainer direction are the basis for this limited change.</p>
-<p dir="auto">AI assistance: ChatGPT helped research the issue, verify the scope, apply the deletion, and draft this description. The account owner reviewed the proposed change and explicitly approved its submission.</p>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #43998.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4375307854" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/43998" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/43998/hovercard" href="https://github.com/mdn/content/issues/43998">#43998</a></p>]]></content>
-        <author>
-            <name>AKzar1el</name>
-            <email>AKzar1el@noreply.github.com</email>
-            <uri>https://github.com/AKzar1el</uri>
-        </author>
-        <published>2026-11-30T01:16:58.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Technical review: WebMCP docs]]></title>
-        <id>https://github.com/mdn/content/pull/46754</id>
-        <link href="https://github.com/mdn/content/pull/46754"/>
-        <updated>2026-11-29T16:52:22.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
-
-<h3 dir="auto">Description</h3>
-<p dir="auto">Chrome will add support for the <a href="https://webmachinelearning.github.io/webmcp/" rel="nofollow">WebMCP API</a> and its associated declarative features (the <a href="https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md">explainer</a> is the closest we have to a spec right now for these) around version 162; see <a href="https://chromestatus.com/feature/5117755740913664" rel="nofollow">https://chromestatus.com/feature/5117755740913664</a>.</p>
-<p dir="auto">This PR adds documentation for WebMCP.</p>
-<p dir="auto">Specifically:</p>
-<markdown-accessiblity-table><table role="table">
-<thead>
-<tr>
-<th>Written</th>
-<th>Tech review</th>
-<th>Approved</th>
-<th>Editorial review</th>
-<th>Approved</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Main landing page ✅</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
-
-<h3 dir="auto">Motivation</h3>
-
-<h3 dir="auto">Additional details</h3>
-
-<h3 dir="auto">Related issues and pull requests</h3>
-
-
-
-]]></content>
-        <author>
-            <name>chrisdavidmills</name>
-            <email>chrisdavidmills@noreply.github.com</email>
-            <uri>https://github.com/chrisdavidmills</uri>
-        </author>
-        <published>2026-11-29T16:43:16.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[docs: correct Web Storage partitioning by top-level site]]></title>
-        <id>https://github.com/mdn/content/pull/46749</id>
-        <link href="https://github.com/mdn/content/pull/46749"/>
-        <updated>2026-12-01T04:04:50.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/53037469?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Corrects the Web Storage pages, which stated that <code class="notranslate">localStorage</code> is partitioned by origin only. Both <code class="notranslate">localStorage</code> and <code class="notranslate">sessionStorage</code> are also partitioned by the top-level site: a document embedded in a cross-site iframe gets a separate storage area for each site that embeds it.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">The pages told readers that <code class="notranslate">localStorage</code> is keyed by origin alone. That is misleading for anyone working with embedded third-party content, because the same origin embedded in two different top-level sites sees two different <code class="notranslate">localStorage</code> areas. Following review, the text is now browser-neutral and does not describe partitioning as a setting that can be enabled, since Chrome, Firefox, and Safari all partition both mechanisms by the top-level site.</p>
-<h3 dir="auto">Additional details</h3>
-<ul dir="auto">
-<li>Applies the review suggestions to all three original files.</li>
-<li>Also corrects the same same-origin assumption in the "Using the Web Storage API" guide and on the <code class="notranslate">Window: storage</code> event page, so <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3994738752" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/43255" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/43255/hovercard" href="https://github.com/mdn/content/issues/43255">#43255</a> is fixed completely.</li>
-<li>A BCD note for Safari's non-persistent partitioned <code class="notranslate">localStorage</code> is still needed. That will be a separate PR to mdn/browser-compat-data.</li>
-</ul>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #43255.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3994738752" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/43255" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/43255/hovercard" href="https://github.com/mdn/content/issues/43255">#43255</a></p>]]></content>
-        <author>
-            <name>AnghanTech</name>
-            <email>AnghanTech@noreply.github.com</email>
-            <uri>https://github.com/AnghanTech</uri>
-        </author>
-        <published>2026-11-29T09:10:22.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[docs: mention StaticRange for CSS Custom Highlight API ranges]]></title>
-        <id>https://github.com/mdn/content/pull/46748</id>
-        <link href="https://github.com/mdn/content/pull/46748"/>
-        <updated>2026-11-29T09:08:19.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/53037469?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Adds a note and a short example to the "Create ranges" section of the CSS Custom Highlight API page explaining that <code class="notranslate">StaticRange</code> objects can be registered in a <code class="notranslate">Highlight</code> as well, and when to prefer them over live <code class="notranslate">Range</code> objects.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">The page only used live <code class="notranslate">Range</code> objects. Live ranges are updated on every DOM mutation, so holding thousands of them is expensive, which is exactly the situation in the page's own search-highlighting example. Readers who run into that cost had no pointer to the cheaper option, even though the spec explicitly recommends <code class="notranslate">StaticRange</code> for authors who react to DOM changes.</p>
-<p dir="auto">The added text says both things a reader needs: static ranges stay cheap because they are not updated, and they must be recreated after the content changes because their offsets go stale.</p>
-<h3 dir="auto">Additional details</h3>
-<ul dir="auto">
-<li>Spec reference for range invalidation: <a href="https://drafts.csswg.org/css-highlight-api-1/#range-invalidation" rel="nofollow">https://drafts.csswg.org/css-highlight-api-1/#range-invalidation</a></li>
-<li><code class="notranslate">StaticRange</code> is an <code class="notranslate">AbstractRange</code>, so <code class="notranslate">new Highlight(...)</code> accepts it without any other change.</li>
-<li>The "Highlighting search results" example is deliberately left alone: it rebuilds its ranges on every <code class="notranslate">input</code> event, so switching it to <code class="notranslate">StaticRange</code> would not change what it demonstrates.</li>
-</ul>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #46513.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6372010114" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46513" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46513/hovercard" href="https://github.com/mdn/content/issues/46513">#46513</a></p>]]></content>
-        <author>
-            <name>AnghanTech</name>
-            <email>AnghanTech@noreply.github.com</email>
-            <uri>https://github.com/AnghanTech</uri>
-        </author>
-        <published>2026-11-29T09:05:06.000Z</published>
     </entry>
 </feed>

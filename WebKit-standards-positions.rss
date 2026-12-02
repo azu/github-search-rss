@@ -2,11 +2,55 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/WebKit-standards-positions.rss</id>
     <title>WebKit/standards-positions Issues</title>
-    <updated>2026-12-01T07:23:57.590Z</updated>
+    <updated>2026-12-02T05:08:41.451Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/WebKit-standards-positions.rss"/>
     <subtitle>WebKit/standards-positions Issues on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Web Haptics API]]></title>
+        <id>https://github.com/WebKit/standards-positions/issues/747</id>
+        <link href="https://github.com/WebKit/standards-positions/issues/747"/>
+        <updated>2026-12-01T11:02:38.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/23500353?u=e2e1d736f924d9be81e8bfc565b6d8836ba99773&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">WebKittens</h3>
+<p dir="auto"><em>No response</em></p>
+<h3 dir="auto">Title of the proposal</h3>
+<p dir="auto">Web Haptics API</p>
+<h3 dir="auto">URL to the spec</h3>
+<p dir="auto"><a href="https://github.com/WICG/web-haptics">https://github.com/WICG/web-haptics</a></p>
+<h3 dir="auto">URL to the spec's repository</h3>
+<p dir="auto"><a href="https://github.com/WICG/web-haptics">https://github.com/WICG/web-haptics</a></p>
+<h3 dir="auto">Issue Tracker URL</h3>
+<p dir="auto"><em>No response</em></p>
+<h3 dir="auto">Explainer URL</h3>
+<p dir="auto"><a href="https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/Haptics/explainer.md">https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/Haptics/explainer.md</a></p>
+<h3 dir="auto">TAG Design Review URL</h3>
+<p dir="auto"><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5574504974" data-permission-text="Title is private" data-url="https://github.com/w3ctag/design-reviews/issues/1284" data-hovercard-type="issue" data-hovercard-url="/w3ctag/design-reviews/issues/1284/hovercard" href="https://github.com/w3ctag/design-reviews/issues/1284">w3ctag/design-reviews#1284</a></p>
+<h3 dir="auto">Mozilla standards-positions issue URL</h3>
+<p dir="auto"><em>No response</em></p>
+<h3 dir="auto">WebKit Bugzilla URL</h3>
+<p dir="auto"><em>No response</em></p>
+<h3 dir="auto">Radar URL</h3>
+<p dir="auto">FB25805560 (Feedback Assistant)</p>
+<h3 dir="auto">Description</h3>
+<p dir="auto">The Web Haptics API (incubating in WICG, from Microsoft) is a small, semantic haptics API: <code class="notranslate">navigator.playHaptics(effect, intensity)</code> and a nested CSS <code class="notranslate">@haptic</code> at-rule, with four named effects (<code class="notranslate">hint</code>, <code class="notranslate">edge</code>, <code class="notranslate">tick</code>, <code class="notranslate">align</code>). It needs sticky user activation, can't query hardware, and leaves the native mapping to the user agent (on iOS, the explainer maps <code class="notranslate">tick</code> to a selection feedback and <code class="notranslate">align</code> to a rigid impact). It's aimed at feedback immediately after user input, not notifications.</p>
+<p dir="auto">We'd like WebKit's position on it. WebKit opposed the Vibration API (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1943559580" data-permission-text="Title is private" data-url="https://github.com/WebKit/standards-positions/issues/267" data-hovercard-type="issue" data-hovercard-url="/WebKit/standards-positions/issues/267/hovercard" href="https://github.com/WebKit/standards-positions/issues/267">#267</a>) over device independence, unclear use cases, power, annoyance and portability. This proposal seems to answer most of those: named intents rather than raw durations, no notification use, user activation required, and the platform's own haptics and settings underneath.</p>
+<p dir="auto"><strong>Our use case.</strong> We build a web app whose iOS app uses UIKit's feedback generators for a handful of moments. We'd like the web version to feel the same on an iPhone:</p>
+<ul dir="auto">
+<li>a tick as a pull-down crosses its threshold, then an impact as the page snaps (<code class="notranslate">tick</code>, <code class="notranslate">align</code>);</li>
+<li>an impact when a swipe on a list row is let go past its line (<code class="notranslate">align</code>);</li>
+<li>an impact when pull-to-refresh is let go (<code class="notranslate">edge</code>);</li>
+<li>a tick when a switch is flipped (<code class="notranslate">tick</code>).</li>
+</ul>
+<p dir="auto">All but the last happen during a drag or as a finger lifts, so no click event is involved.</p>
+<p dir="auto"><strong>Why now.</strong> Until iOS 26.5, sites approximated this by calling <code class="notranslate">click()</code> on a <code class="notranslate">&lt;label&gt;</code> for a hidden <code class="notranslate">&lt;input type=checkbox switch&gt;</code>. WebKit rightly closed that hole (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4489979985" data-permission-text="Title is private" data-url="https://github.com/WebKit/WebKit/issues/65327" data-hovercard-type="pull_request" data-hovercard-url="/WebKit/WebKit/pull/65327/hovercard" href="https://github.com/WebKit/WebKit/pull/65327">WebKit/WebKit#65327</a>). Today a site can only get the switch's system tick on a direct tap on a switch, and gesture feedback on iOS isn't possible from the web. Libraries such as web-haptics, and the apps using them (Flarum, for one), lost iOS haptics. A sanctioned, gesture-gated API would replace those hacks with something the user agent controls.</p>]]></content>
+        <author>
+            <name>ghandic</name>
+            <email>ghandic@noreply.github.com</email>
+            <uri>https://github.com/ghandic</uri>
+        </author>
+        <published>2026-12-01T10:58:45.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[CSS block-step-size]]></title>
         <id>https://github.com/WebKit/standards-positions/issues/746</id>
@@ -418,7 +462,7 @@ This is a minor addition to AudioWorklet which has already shipped.</p>]]></cont
         <title type="html"><![CDATA[Service Worker Capability Delegation for Pop-ups]]></title>
         <id>https://github.com/WebKit/standards-positions/issues/735</id>
         <link href="https://github.com/WebKit/standards-positions/issues/735"/>
-        <updated>2026-10-27T19:38:38.000Z</updated>
+        <updated>2026-12-02T00:20:02.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/294026?u=dffd6aeb79682c4cc6d2b4a10c2605bbed80ebfb&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">WebKittens</h3>
 <p dir="auto"><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/annevk/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/annevk">@annevk</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/youennf/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/youennf">@youennf</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/cdumez/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/cdumez">@cdumez</a></p>
 <h3 dir="auto">Title of the proposal</h3>
@@ -742,39 +786,5 @@ CSS Custom Highlight API Module Level 1</p>
             <uri>https://github.com/DevSDK</uri>
         </author>
         <published>2026-09-30T07:20:33.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[CSS-Mixins-1]]></title>
-        <id>https://github.com/WebKit/standards-positions/issues/727</id>
-        <link href="https://github.com/WebKit/standards-positions/issues/727"/>
-        <updated>2026-09-29T23:58:57.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/2119039?u=4de38890668f78abb048d0ef594ecd21ce1a2f4d&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">WebKittens</h3>
-<p dir="auto"><em>No response</em></p>
-<h3 dir="auto">Title of the proposal</h3>
-<p dir="auto">CSS-Mixins-1</p>
-<h3 dir="auto">URL to the spec</h3>
-<p dir="auto"><a href="https://www.w3.org/TR/css-mixins-1/" rel="nofollow">https://www.w3.org/TR/css-mixins-1/</a></p>
-<h3 dir="auto">URL to the spec's repository</h3>
-<p dir="auto"><a href="https://github.com/w3c/csswg-drafts/tree/main/css-mixins-1">https://github.com/w3c/csswg-drafts/tree/main/css-mixins-1</a></p>
-<h3 dir="auto">Issue Tracker URL</h3>
-<p dir="auto"><em>No response</em></p>
-<h3 dir="auto">Explainer URL</h3>
-<p dir="auto"><a href="https://css.oddbird.net/sasslike/mixins-functions/" rel="nofollow">https://css.oddbird.net/sasslike/mixins-functions/</a></p>
-<h3 dir="auto">TAG Design Review URL</h3>
-<p dir="auto"><em>No response</em></p>
-<h3 dir="auto">Mozilla standards-positions issue URL</h3>
-<p dir="auto"><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5638651704" data-permission-text="Title is private" data-url="https://github.com/mozilla/standards-positions/issues/1459" data-hovercard-type="issue" data-hovercard-url="/mozilla/standards-positions/issues/1459/hovercard" href="https://github.com/mozilla/standards-positions/issues/1459">mozilla/standards-positions#1459</a></p>
-<h3 dir="auto">WebKit Bugzilla URL</h3>
-<p dir="auto"><em>No response</em></p>
-<h3 dir="auto">Radar URL</h3>
-<p dir="auto"><em>No response</em></p>
-<h3 dir="auto">Description</h3>
-<p dir="auto">Defines a reusable, parameterized block of style declarations and nested style rules with the <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mixin/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mixin">@mixin</a> rule, then expands them in place within a style rule via <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/apply/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/apply">@apply</a> as if the mixin's contents had been written there directly. The mixin body puts the declarations and rules to emit inside an <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Result/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Result">@Result</a> block, while any local custom properties used to compute them stay private and never reach the element; parameters can be typed and given defaults, and <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Result/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Result">@Result</a> can contain conditional rules such as <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/supports/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/supports">@supports</a> and <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/media/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/media">@media</a>. This lets authors package consistent patterns – component styles, effects like gradient text, responsive shorthands – once and reuse them across a stylesheet without a CSS pre-processor.</p>]]></content>
-        <author>
-            <name>thejohnjansen</name>
-            <email>thejohnjansen@noreply.github.com</email>
-            <uri>https://github.com/thejohnjansen</uri>
-        </author>
-        <published>2026-09-29T23:58:57.000Z</published>
     </entry>
 </feed>
