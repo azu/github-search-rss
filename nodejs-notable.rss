@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/nodejs-notable.rss</id>
     <title>Node.js notable changes</title>
-    <updated>2026-12-02T05:08:47.029Z</updated>
+    <updated>2026-12-03T05:49:27.799Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/nodejs-notable.rss"/>
     <subtitle>Node.js notable changes on GitHub</subtitle>
@@ -218,6 +218,22 @@ the index does not cover) makes the new tests fail.</li>
             <uri>https://github.com/pimterry</uri>
         </author>
         <published>2026-11-16T22:26:15.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[async_hooks: runtime deprecate createHook()]]></title>
+        <id>https://github.com/nodejs/node/pull/67271</id>
+        <link href="https://github.com/nodejs/node/pull/67271"/>
+        <updated>2026-12-02T16:39:08.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/52195?v=4" width="64" height="64" alt=""/><br/><p dir="auto"><code class="notranslate">async_hooks.createHook()</code> now emits a DEP0212 deprecation warning. This is the first step of the deprecation cycle suggested in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3723185585" data-permission-text="Title is private" data-url="https://github.com/nodejs/node/issues/61030" data-hovercard-type="pull_request" data-hovercard-url="/nodejs/node/pull/61030/hovercard?comment_id=6631035884&amp;comment_type=issue_comment" href="https://github.com/nodejs/node/pull/61030#issuecomment-6631035884">#61030 (comment)</a>: warn in the 27 alpha, then require <code class="notranslate">--enable-async-hooks</code> in 27 current.</p>
+<p dir="auto">The public <code class="notranslate">AsyncHook</code> class is unchanged. The inspector and the <code class="notranslate">node.async_hooks</code> trace event category switch to a minimal <code class="notranslate">InternalAsyncHook</code> in <code class="notranslate">internal/async_hooks</code>, so enabling them does not emit the warning. Trace events still track promises (it emits the <code class="notranslate">PROMISE</code> events from JavaScript), so that is now covered in <code class="notranslate">test-trace-events-async-hooks.js</code>.</p>
+<p dir="auto">Printing the warning schedules a tick that a freshly enabled hook sees without a matching <code class="notranslate">init</code>, so the tests that check exact hook invocations now run with <code class="notranslate">--no-deprecation</code>.</p>
+<p dir="auto">Refs: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3723185585" data-permission-text="Title is private" data-url="https://github.com/nodejs/node/issues/61030" data-hovercard-type="pull_request" data-hovercard-url="/nodejs/node/pull/61030/hovercard" href="https://github.com/nodejs/node/pull/61030">#61030</a></p>]]></content>
+        <author>
+            <name>mcollina</name>
+            <email>mcollina@noreply.github.com</email>
+            <uri>https://github.com/mcollina</uri>
+        </author>
+        <published>2026-11-05T09:38:07.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[module: remove async module customization hooks]]></title>
@@ -775,21 +791,5 @@ Refs: <a class="issue-link js-issue-link" data-error-text="Failed to load title"
             <uri>https://github.com/jasnell</uri>
         </author>
         <published>2026-08-20T14:32:42.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[perf_hooks: add statistical hypothesis testing to histogram]]></title>
-        <id>https://github.com/nodejs/node/pull/65416</id>
-        <link href="https://github.com/nodejs/node/pull/65416"/>
-        <updated>2026-08-23T20:29:49.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/439929?u=88483145a53c3d594ab68146c1a8bdecc3bcd1d3&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Continue expanding the capabilities of the <code class="notranslate">Histogram</code> API... and use it to enable a dependency-free <code class="notranslate">benchmark/compare.js</code> option... i.e. no longer requiring R-script to show benchmark analysis... just run <code class="notranslate">benchmark/compare.js</code> with the <code class="notranslate">--analyze</code> option.</p>
-<p dir="auto">The added algorithms cover analysis calculations that would be fairly common in perf analysis (latency, burn rates, detecting regressions, etc). Prior to this, really the only way to get these were to use aging outside dependencies (5+ years old) or R-script.</p>
-<p dir="auto">Just scratching an old itch I've been wanting since I added <code class="notranslate">Histogram</code> back in v11. I've been doing a bunch of benchmarking lately with the QUIC and DTLS impls and just got tired of having to use outside deps for this stuff.</p>
-<p dir="auto">/cc <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mcollina/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mcollina">@mcollina</a></p>]]></content>
-        <author>
-            <name>jasnell</name>
-            <email>jasnell@noreply.github.com</email>
-            <uri>https://github.com/jasnell</uri>
-        </author>
-        <published>2026-08-20T06:25:48.000Z</published>
     </entry>
 </feed>

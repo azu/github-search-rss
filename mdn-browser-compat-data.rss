@@ -2,11 +2,213 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-12-02T05:08:45.204Z</updated>
+    <updated>2026-12-03T05:49:25.510Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Chrome 108 and Safari 17.4 inbound-rtp freeze and pause stats]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31357</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31357"/>
+        <updated>2026-12-03T05:17:04.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/71961814?u=22bb8a961289d1770b055e413497aa7d63c11d95&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto"><code class="notranslate">api.RTCStatsReport.type_inbound-rtp.{freezeCount,pauseCount,totalFreezesDuration,totalPausesDuration}</code> list only Firefox 142. This sets Chrome to 108 and Safari to 17.4, from the source of each engine as asked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4878796563" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30039" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/30039/hovercard" href="https://github.com/mdn/browser-compat-data/issues/30039">#30039</a>, and drops <code class="notranslate">experimental</code> now that three engines ship them.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">Chrome 108:</p>
+<ul dir="auto">
+<li>libwebrtc <a href="https://webrtc.googlesource.com/src/+/c57a28c46bd2" rel="nofollow">c57a28c46bd2</a> (2022-10-06, "Move pause and freeze metrics to standardized location.") added the four members to <code class="notranslate">RTCInboundRTPStreamStats</code> as standardized <code class="notranslate">RTCStatsMember</code>s. Before it, they were non-standard members of the track stats.</li>
+<li><a href="https://webrtc.googlesource.com/src/+/branch-heads/5359/api/stats/rtcstats_objects.h" rel="nofollow"><code class="notranslate">rtcstats_objects.h</code> on <code class="notranslate">branch-heads/5359</code></a> (M108) has them on <code class="notranslate">RTCInboundRTPStreamStats</code>, and its <a href="https://webrtc.googlesource.com/src/+/branch-heads/5359/pc/rtc_stats_collector.cc" rel="nofollow"><code class="notranslate">rtc_stats_collector.cc</code></a> sets <code class="notranslate">inbound_video-&gt;freeze_count</code>, <code class="notranslate">pause_count</code>, <code class="notranslate">total_freezes_duration</code> and <code class="notranslate">total_pauses_duration</code>. <a href="https://webrtc.googlesource.com/src/+/branch-heads/5304/api/stats/rtcstats_objects.h" rel="nofollow"><code class="notranslate">branch-heads/5304</code></a> (M107) does not have them on inbound-rtp.</li>
+<li>In Chrome 108, Blink's <a href="https://chromium.googlesource.com/chromium/src/+/refs/branch-heads/5359/third_party/blink/renderer/platform/peerconnection/rtc_stats.cc" rel="nofollow"><code class="notranslate">FilterMembers</code></a> passes every member with <code class="notranslate">is_standardized()</code> to <code class="notranslate">getStats()</code>, with no flag or origin trial needed.</li>
+</ul>
+<p dir="auto">Safari 17.4:</p>
+<ul dir="auto">
+<li>WebKit <a href="https://github.com/WebKit/WebKit/commit/066a9fc870b0">066a9fc870b0</a> (2023-10-16, <a href="https://bugs.webkit.org/show_bug.cgi?id=262881" rel="nofollow">bug 262881</a>) adds the four attributes to the inbound-rtp dictionary in <code class="notranslate">RTCStatsReport.idl</code> and fills them from libwebrtc in <code class="notranslate">LibWebRTCStatsCollector.cpp</code>.</li>
+<li><code class="notranslate">RTCStatsReport.idl</code> at tag <a href="https://github.com/WebKit/WebKit/blob/WebKit-7618.1.15.10.1/Source/WebCore/Modules/mediastream/RTCStatsReport.idl"><code class="notranslate">WebKit-7618.1.15.10.1</code></a> has the four attributes, and at <a href="https://github.com/WebKit/WebKit/blob/WebKit-7617.2.4.13.3/Source/WebCore/Modules/mediastream/RTCStatsReport.idl"><code class="notranslate">WebKit-7617.2.4.13.3</code></a> it does not. In <code class="notranslate">browsers/safari.json</code>, 17.4 is WebKit 618.1.15 and 17.3 is 617.2.4.</li>
+<li>Safari on iOS: as noted in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4878796563" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30039" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/30039/hovercard" href="https://github.com/mdn/browser-compat-data/issues/30039">#30039</a>, wpt.fyi only runs Safari on macOS, so iOS is from the source. It stays a mirror of Safari. Both the IDL and <code class="notranslate">LibWebRTCStatsCollector.cpp</code> are shared WebKit code, and the only guards are the file-wide <code class="notranslate">WEB_RTC</code> / <code class="notranslate">LIBWEBRTC</code> ones that cover all of WebRTC, with no platform check around these members.</li>
+</ul>
+<p dir="auto">wpt.fyi runs of <a href="https://github.com/web-platform-tests/wpt/blob/master/webrtc-stats/supported-stats.https.html"><code class="notranslate">webrtc-stats/supported-stats.https.html</code></a> show the same versions. The four <code class="notranslate">inbound-rtp's</code> subtests for these stats fail with "Is freezeCount present expected true got false" (and the same for the other three) before, and pass after:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Browser</th>
+<th>Before (FAIL)</th>
+<th>After (PASS)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome</td>
+<td><a href="https://wpt.fyi/results/webrtc-stats/supported-stats.https.html?run_id=5119725898563584" rel="nofollow">107.0.5304.110</a></td>
+<td><a href="https://wpt.fyi/results/webrtc-stats/supported-stats.https.html?run_id=5123174501449728" rel="nofollow">108.0.5359.124</a></td>
+</tr>
+<tr>
+<td>Safari</td>
+<td><a href="https://wpt.fyi/results/webrtc-stats/supported-stats.https.html?run_id=6228499425132544" rel="nofollow">17.3.1</a></td>
+<td><a href="https://wpt.fyi/results/webrtc-stats/supported-stats.https.html?run_id=6614495270535168" rel="nofollow">17.4</a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">In the failing runs, other inbound-rtp members such as <code class="notranslate">jitter</code> pass, so the call connected and only these four were missing.</p>
+<p dir="auto">I also ran a loopback video call in Playwright: Chromium 156 and Firefox 157 return all four stats on inbound-rtp video.</p>
+<p dir="auto"><code class="notranslate">npm run lint -- api/RTCStatsReport.json</code> and <code class="notranslate">npm test</code> pass.</p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #30039.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4878796563" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30039" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/30039/hovercard" href="https://github.com/mdn/browser-compat-data/issues/30039">#30039</a>.</p>]]></content>
+        <author>
+            <name>alphaNumericEntity</name>
+            <email>alphaNumericEntity@noreply.github.com</email>
+            <uri>https://github.com/alphaNumericEntity</uri>
+        </author>
+        <published>2026-12-03T05:16:19.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Oculus 156.0 supports WebXR WebGPU Binding]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31355</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31355"/>
+        <updated>2026-12-02T21:49:58.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Oculus 156.0 supports WebXR WebGPU Binding, <a href="https://immersive-web.github.io/webxr-webgpu-binding/" rel="nofollow">https://immersive-web.github.io/webxr-webgpu-binding/</a></p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">Release notes: <a href="https://developers.meta.com/vr/downloads/package/browser/156.0/" rel="nofollow">https://developers.meta.com/vr/downloads/package/browser/156.0/</a></p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">Depends on <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6754074468" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31353" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31353/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31353">#31353</a></p>]]></content>
+        <author>
+            <name>Elchi3</name>
+            <email>Elchi3@noreply.github.com</email>
+            <uri>https://github.com/Elchi3</uri>
+        </author>
+        <published>2026-12-02T21:49:14.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Add WebXR Body Tracking]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31354</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31354"/>
+        <updated>2026-12-02T21:13:51.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Add WebXR Body Tracking, <a href="https://immersive-web.github.io/body-tracking/" rel="nofollow">https://immersive-web.github.io/body-tracking/</a></p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto"><a href="https://bsky.app/profile/cabanier.bsky.social/post/3lxx6zvrqnk22" rel="nofollow">https://bsky.app/profile/cabanier.bsky.social/post/3lxx6zvrqnk22</a></p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">Depends on <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6754074468" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31353" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31353/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31353">#31353</a></p>]]></content>
+        <author>
+            <name>Elchi3</name>
+            <email>Elchi3@noreply.github.com</email>
+            <uri>https://github.com/Elchi3</uri>
+        </author>
+        <published>2026-12-02T21:13:08.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Update Meta Quest release data]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31353</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31353"/>
+        <updated>2026-12-02T21:05:18.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Update the list of Meta Quest releases.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">See <a href="https://developers.meta.com/vr/downloads/package/browser/157.0/" rel="nofollow">https://developers.meta.com/vr/downloads/package/browser/157.0/</a></p>
+<p dir="auto">I've added major versions where a new Chromium happened.</p>
+<p dir="auto">The exception is that I also added 40.2 which is needed for WebXR Body Tracking, per <a href="https://bsky.app/profile/cabanier.bsky.social/post/3lxx6zvrqnk22" rel="nofollow">https://bsky.app/profile/cabanier.bsky.social/post/3lxx6zvrqnk22</a></p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">None.</p>]]></content>
+        <author>
+            <name>Elchi3</name>
+            <email>Elchi3@noreply.github.com</email>
+            <uri>https://github.com/Elchi3</uri>
+        </author>
+        <published>2026-12-02T20:39:55.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[46663 random item]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31351</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31351"/>
+        <updated>2026-12-02T15:34:23.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/286386?u=bc4894b945491e0834d2306dade7fef748ddf698&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<ul dir="auto">
+<li>Added Firefox Nightly support for <code class="notranslate">random-item()</code></li>
+</ul>
+<h4 dir="auto">Test results and supporting details</h4>
+<ul dir="auto">
+<li>Tested in Nightly with the following pens:
+<ul dir="auto">
+<li><a href="https://codepen.io/editor/CodeRedDigital/pen/01a21386-ab38-7544-908b-9eb557f7b7be" rel="nofollow">random-item() paragraphs</a></li>
+<li><a href="https://codepen.io/editor/CodeRedDigital/pen/01a23160-7828-7618-9030-94f2fc1404be" rel="nofollow">Random cards</a></li>
+<li><a href="https://codepen.io/editor/CodeRedDigital/pen/01a21395-b3d6-79c4-95e9-c0fe48a9cf62" rel="nofollow">Kilian's poem</a></li>
+</ul>
+</li>
+</ul>
+<h4 dir="auto">Related Pull Requests</h4>
+<ul dir="auto">
+<li><a href="https://github.com/mdn/content/pull/46822" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46822/hovercard">Content PR</a></li>
+<li><a href="https://github.com/mdn/data/pull/1129" data-hovercard-type="pull_request" data-hovercard-url="/mdn/data/pull/1129/hovercard">Data PR</a></li>
+<li><a href="https://github.com/mdn/content/pull/46823" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46823/hovercard">Firefox Release PR</a></li>
+</ul>]]></content>
+        <author>
+            <name>dletorey</name>
+            <email>dletorey@noreply.github.com</email>
+            <uri>https://github.com/dletorey</uri>
+        </author>
+        <published>2026-12-02T15:21:33.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Add data for WebSocket() constructor options object]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31350</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31350"/>
+        <updated>2026-12-02T13:58:33.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
+<h4 dir="auto">Summary</h4>
+<p dir="auto">Chrome 154 adds support for adding an options object as an optional third parameter of the <code class="notranslate">WebSocket()</code> constructor, which can currently take two properties: <code class="notranslate">protocols</code> and <code class="notranslate">targetAddressSpace</code>. See <a href="https://chromestatus.com/feature/5080055102439424" rel="nofollow">https://chromestatus.com/feature/5080055102439424</a> and <a href="https://chromestatus.com/feature/4779920606756864" rel="nofollow">https://chromestatus.com/feature/4779920606756864</a>.</p>
+<p dir="auto">This PR adds a data point for each of the two options. I wasn't sure if I was supposed to also add a data point for the options object itself.</p>
+<p dir="auto">Note: it's behind the Experimental web platform features pref.</p>
+
+<h4 dir="auto">Test results and supporting details</h4>
+
+
+<h4 dir="auto">Related issues</h4>
+
+]]></content>
+        <author>
+            <name>chrisdavidmills</name>
+            <email>chrisdavidmills@noreply.github.com</email>
+            <uri>https://github.com/chrisdavidmills</uri>
+        </author>
+        <published>2026-12-02T13:53:42.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Add overscroll areas (in Chrome behind a flag)]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31349</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31349"/>
+        <updated>2026-12-02T12:04:25.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Add overscroll areas (in Chrome behind a flag), <a href="https://drafts.csswg.org/css-overscroll-2/" rel="nofollow">https://drafts.csswg.org/css-overscroll-2/</a></p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">Chromestatus: <a href="https://chromestatus.com/feature/5261280285949952" rel="nofollow">https://chromestatus.com/feature/5261280285949952</a></p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">None.</p>]]></content>
+        <author>
+            <name>Elchi3</name>
+            <email>Elchi3@noreply.github.com</email>
+            <uri>https://github.com/Elchi3</uri>
+        </author>
+        <published>2026-12-02T12:03:50.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Add Promise.isPromise]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31348</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31348"/>
+        <updated>2026-12-02T11:25:10.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Add Promise.isPromise, <a href="https://tc39.es/proposal-native-promise-predicate/#sec-promise.ispromise" rel="nofollow">https://tc39.es/proposal-native-promise-predicate/#sec-promise.ispromise</a></p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">Behind a flag in Safari. <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/WebKit/WebKit/commit/a3250c92026a3f8b4599037aaf1eed7babdce062/hovercard" href="https://github.com/WebKit/WebKit/commit/a3250c92026a3f8b4599037aaf1eed7babdce062">WebKit/WebKit@<tt>a3250c9</tt></a></p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">Awaiting <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6644049410" data-permission-text="Title is private" data-url="https://github.com/w3c/browser-specs/issues/2740" data-hovercard-type="pull_request" data-hovercard-url="/w3c/browser-specs/pull/2740/hovercard" href="https://github.com/w3c/browser-specs/pull/2740">w3c/browser-specs#2740</a> to be in xref.</p>]]></content>
+        <author>
+            <name>Elchi3</name>
+            <email>Elchi3@noreply.github.com</email>
+            <uri>https://github.com/Elchi3</uri>
+        </author>
+        <published>2026-12-02T11:21:01.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[StaticRange support note in Firefox]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31341</id>
@@ -23,28 +225,6 @@
             <uri>https://github.com/jamesnw</uri>
         </author>
         <published>2026-12-01T19:47:04.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Firefox 161 enables Compression Dictionary Transport by default]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31338</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31338"/>
-        <updated>2026-12-01T14:59:31.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/105274?u=173310b843e2751843265438af8cfb79eda02039&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Firefox 161 supports Compression Dictionary Transport by default, so it's no longer experimental.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<ul dir="auto">
-<li>Firefox 161 enables <code class="notranslate">network.http.dictionaries.enable</code> by default: <a href="https://bugzil.la/2039320" rel="nofollow">https://bugzil.la/2039320</a></li>
-</ul>
-<h4 dir="auto">Related issues</h4>
-<ul dir="auto">
-<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6486636943" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46593" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46593/hovercard" href="https://github.com/mdn/content/issues/46593">mdn/content#46593</a></li>
-</ul>]]></content>
-        <author>
-            <name>pepelsbey</name>
-            <email>pepelsbey@noreply.github.com</email>
-            <uri>https://github.com/pepelsbey</uri>
-        </author>
-        <published>2026-12-01T14:58:55.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[Add PerformanceEventTiming.targetSelector]]></title>
@@ -152,31 +332,6 @@
             <uri>https://github.com/Elchi3</uri>
         </author>
         <published>2026-12-01T14:01:47.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[CxA support for Geolocation accuracyMode option]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31333</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31333"/>
-        <updated>2026-12-01T13:32:38.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
-<h4 dir="auto">Summary</h4>
-<p dir="auto">Chrome Android 153 adds support for the Geolocation <code class="notranslate">accuracyMode</code> option, which can be used in <code class="notranslate">getCurrentPosition()</code> and <code class="notranslate">watchPosition()</code> calls; see <a href="https://chromestatus.com/feature/5143609755828224" rel="nofollow">https://chromestatus.com/feature/5143609755828224</a>.</p>
-<p dir="auto">This PR adds data points for the new option in both places it can be used.</p>
-<p dir="auto">The spec PR isn't yet merged (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4882218750" data-permission-text="Title is private" data-url="https://github.com/w3c/geolocation/issues/233" data-hovercard-type="pull_request" data-hovercard-url="/w3c/geolocation/pull/233/hovercard" href="https://github.com/w3c/geolocation/pull/233">w3c/geolocation#233</a>), so I've set it as non-standard for now.</p>
-<p dir="auto">I tested that it works in CxA using the following demo: <a href="https://codepen.io/editor/Chris-Mills/pen/01a231ab-cb06-7a0f-aec6-e20c16715980" rel="nofollow">https://codepen.io/editor/Chris-Mills/pen/01a231ab-cb06-7a0f-aec6-e20c16715980</a>.</p>
-
-<h4 dir="auto">Test results and supporting details</h4>
-
-
-<h4 dir="auto">Related issues</h4>
-
-]]></content>
-        <author>
-            <name>chrisdavidmills</name>
-            <email>chrisdavidmills@noreply.github.com</email>
-            <uri>https://github.com/chrisdavidmills</uri>
-        </author>
-        <published>2026-12-01T13:31:49.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[Fx161 css nested substitution]]></title>
@@ -385,288 +540,5 @@ This sets Firefox to 162 for <code class="notranslate">api.MouseEvent.button</co
             <uri>https://github.com/caugner</uri>
         </author>
         <published>2026-11-27T21:39:16.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Safari on iOS supports `Notification` `lang`, `title` and `silent`]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31297</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31297"/>
-        <updated>2026-11-27T18:47:56.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/495429?u=9d0bf7e5c07194485c7f81827005599ecced9712&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Safari on iOS supports <code class="notranslate">Notification.lang</code> and <code class="notranslate">Notification.title</code> since 16.4, and <code class="notranslate">Notification.silent</code> since 16.6.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<ul dir="auto">
-<li>Tested in a home screen web app on an iPhone with Safari 26.6 using <a href="https://bcd-examples.gh.caugner.de/api/notification-properties/" rel="nofollow">https://bcd-examples.gh.caugner.de/api/notification-properties/</a>: a notification shown via <code class="notranslate">ServiceWorkerRegistration.showNotification()</code> reads back <code class="notranslate">title</code>, <code class="notranslate">lang</code>, <code class="notranslate">silent</code>, <code class="notranslate">body</code> and <code class="notranslate">dir</code> with the values passed.</li>
-<li>Versions come from WebKit sources: <code class="notranslate">Notification.idl</code> declares <code class="notranslate">title</code> and <code class="notranslate">lang</code> together with <code class="notranslate">dir</code> and <code class="notranslate">body</code> at <code class="notranslate">WebKit-7615.1.26</code> (16.4), and <code class="notranslate">silent</code> at <code class="notranslate">WebKit-7615.3.12</code> (16.6, bb5a5fbce2e9), matching desktop.</li>
-<li>Keeps <code class="notranslate">webview_ios</code> as unsupported, like <code class="notranslate">body</code> and <code class="notranslate">dir</code>.</li>
-</ul>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #27262.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3213645005" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/27262" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/27262/hovercard" href="https://github.com/mdn/browser-compat-data/issues/27262">#27262</a>.</p>]]></content>
-        <author>
-            <name>caugner</name>
-            <email>caugner@noreply.github.com</email>
-            <uri>https://github.com/caugner</uri>
-        </author>
-        <published>2026-11-27T17:52:00.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add SanitizerConfig]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31295</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31295"/>
-        <updated>2026-11-27T16:43:10.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/10931297?u=600cfcb4c4e709dfbc66b328147d846ee87b1e51&v=4" width="64" height="64" alt=""/><br/>
-<h4 dir="auto">Summary</h4>
-
-<p dir="auto">Add <code class="notranslate">SanitizerConfig</code> supported by Chrome and Firefox as part of the Sanitizer API.</p>
-<p dir="auto">Not sure why this wasn't added before, but with Processing Instructions being supported later I think it would be good to add it.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-
-<p dir="auto">Can run this in the console:</p>
-<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="const sanitizer = new Sanitizer({
-  elements: [&quot;div&quot;, &quot;p&quot;, &quot;script&quot;],
-  attributes: [&quot;id&quot;],
-  processingInstructions: [&quot;start&quot;,&quot;end&quot;],
-  replaceWithChildrenElements: [&quot;b&quot;],
-  comments: true,
-  dataAttributes: false,
-});
-
-console.log(sanitizer.get().processingInstructions);
-sanitizer.allowProcessingInstruction('marker');
-sanitizer.removeProcessingInstruction('start');
-console.log(sanitizer.get().processingInstructions);"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-s1">sanitizer</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Sanitizer</span><span class="pl-kos">(</span><span class="pl-kos">{</span>
-  <span class="pl-c1">elements</span>: <span class="pl-kos">[</span><span class="pl-s">"div"</span><span class="pl-kos">,</span> <span class="pl-s">"p"</span><span class="pl-kos">,</span> <span class="pl-s">"script"</span><span class="pl-kos">]</span><span class="pl-kos">,</span>
-  <span class="pl-c1">attributes</span>: <span class="pl-kos">[</span><span class="pl-s">"id"</span><span class="pl-kos">]</span><span class="pl-kos">,</span>
-  <span class="pl-c1">processingInstructions</span>: <span class="pl-kos">[</span><span class="pl-s">"start"</span><span class="pl-kos">,</span><span class="pl-s">"end"</span><span class="pl-kos">]</span><span class="pl-kos">,</span>
-  <span class="pl-c1">replaceWithChildrenElements</span>: <span class="pl-kos">[</span><span class="pl-s">"b"</span><span class="pl-kos">]</span><span class="pl-kos">,</span>
-  <span class="pl-c1">comments</span>: <span class="pl-c1">true</span><span class="pl-kos">,</span>
-  <span class="pl-c1">dataAttributes</span>: <span class="pl-c1">false</span><span class="pl-kos">,</span>
-<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-
-<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">sanitizer</span><span class="pl-kos">.</span><span class="pl-en">get</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-c1">processingInstructions</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-<span class="pl-s1">sanitizer</span><span class="pl-kos">.</span><span class="pl-en">allowProcessingInstruction</span><span class="pl-kos">(</span><span class="pl-s">'marker'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-<span class="pl-s1">sanitizer</span><span class="pl-kos">.</span><span class="pl-en">removeProcessingInstruction</span><span class="pl-kos">(</span><span class="pl-s">'start'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">sanitizer</span><span class="pl-kos">.</span><span class="pl-en">get</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-c1">processingInstructions</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
-<p dir="auto">This shows Chrome supports this by default, and Firefox only when the flag is set</p>
-
-<h4 dir="auto">Related issues</h4>
-
-<p dir="auto">Documenting as part of <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5831776401" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46127" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46127/hovercard" href="https://github.com/mdn/content/pull/46127">mdn/content#46127</a></p>
-]]></content>
-        <author>
-            <name>tunetheweb</name>
-            <email>tunetheweb@noreply.github.com</email>
-            <uri>https://github.com/tunetheweb</uri>
-        </author>
-        <published>2026-11-27T16:41:43.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add `display: list-item` multi-keyword values subfeature]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31294</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31294"/>
-        <updated>2026-11-27T22:08:37.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/495429?u=9d0bf7e5c07194485c7f81827005599ecced9712&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add <code class="notranslate">css.properties.display.list-item.multi-keyword_values</code> for the multi-keyword <code class="notranslate">&lt;display-listitem&gt;</code> syntax.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Adds a <code class="notranslate">multi-keyword_values</code> subfeature to <code class="notranslate">css.properties.display.list-item</code> that covers <code class="notranslate">&lt;display-outside&gt;? &amp;&amp; [ flow | flow-root ]? &amp;&amp; list-item</code> (e.g. <code class="notranslate">inline list-item</code>, <code class="notranslate">block flow list-item</code>), which the single-keyword <code class="notranslate">list-item</code> support doesn't imply. It sits below <code class="notranslate">list-item</code>, like <code class="notranslate">legend-support</code>, so it shows on the MDN <code class="notranslate">&lt;display-listitem&gt;</code> page, and <code class="notranslate">display.multi-keyword_values</code> (inner and outer pairs) stays as is:</p>
-<ul dir="auto">
-<li>Chrome: 115</li>
-<li>Firefox: 70</li>
-<li>Safari: <code class="notranslate">false</code> (<a href="https://webkit.org/b/224809" rel="nofollow">bug 224809</a>)</li>
-</ul>
-<p dir="auto">WebKit's <code class="notranslate">consumeDisplay</code> still accepts only the single <code class="notranslate">list-item</code> keyword (<code class="notranslate">FIXME: Add support for the full &lt;display-listitem&gt; syntax</code>), in WebKit <code class="notranslate">main</code> and in the Safari 27 sources, and WebKit's own WPT expectations for <code class="notranslate">css/css-display/parsing/display-valid.html</code> fail every multi-keyword <code class="notranslate">list-item</code> value. Verified on BrowserStack Automate with a <a href="https://bcd-examples.gh.caugner.de/css/display-list-item/" rel="nofollow">testcase</a> (<a href="https://github.com/caugner/bcd-examples/tree/main/css/display-list-item">source</a>) that sets 9 multi-keyword values plus a <code class="notranslate">list-item</code> control and checks <code class="notranslate">CSS.supports()</code> and the computed <code class="notranslate">display</code>:</p>
-<markdown-accessiblity-table><table role="table">
-<thead>
-<tr>
-<th>Browser</th>
-<th>Version</th>
-<th>Tested</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Chrome</td>
-<td>115</td>
-<td>115 parses all values, 114 parses none</td>
-</tr>
-<tr>
-<td>Firefox</td>
-<td>70</td>
-<td>70 and 80 parse all values, 69 parses none</td>
-</tr>
-<tr>
-<td>Safari</td>
-<td><code class="notranslate">false</code></td>
-<td>26.4 and 27.0 (macOS) parse none</td>
-</tr>
-<tr>
-<td>Safari iOS</td>
-<td><code class="notranslate">false</code></td>
-<td>26.6 and 27.0 (iPhone 15) parse none</td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
-<p dir="auto">The control <code class="notranslate">list-item</code> passed in every run.</p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #29257.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4071877393" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/29257" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/29257/hovercard" href="https://github.com/mdn/browser-compat-data/issues/29257">#29257</a>.</p>]]></content>
-        <author>
-            <name>caugner</name>
-            <email>caugner@noreply.github.com</email>
-            <uri>https://github.com/caugner</uri>
-        </author>
-        <published>2026-11-27T16:17:46.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Mark background-clip: text as partial in Chromium before version 150]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31293</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31293"/>
-        <updated>2026-11-27T14:26:11.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/185269030?u=1fc22565ccf4566b6f734fabaa87e03d9a31cfe4&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Summary</h2>
-<p dir="auto">Mark <code class="notranslate">background-clip: text</code> as partially implemented in Chrome and Edge 120–149 due to missing stacking-context descendants in the text mask.</p>
-<p dir="auto">Full support is recorded from version 150, following the Chromium fix for <a href="https://crbug.com/41385122" rel="nofollow">bug 41385122</a>.</p>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #27303.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3232601231" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/27303" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/27303/hovercard" href="https://github.com/mdn/browser-compat-data/issues/27303">#27303</a>.</p>]]></content>
-        <author>
-            <name>BHUVANSH855</name>
-            <email>BHUVANSH855@noreply.github.com</email>
-            <uri>https://github.com/BHUVANSH855</uri>
-        </author>
-        <published>2026-11-27T14:25:32.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add `text-top` and `text-bottom` to SVG `dominant-baseline`]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31291</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31291"/>
-        <updated>2026-11-27T15:50:05.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/495429?u=9d0bf7e5c07194485c7f81827005599ecced9712&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add <code class="notranslate">text-top</code> and <code class="notranslate">text-bottom</code> subfeatures to <code class="notranslate">svg.global_attributes.dominant-baseline</code>.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Adds <code class="notranslate">svg.global_attributes.dominant-baseline.text-bottom</code> and <code class="notranslate">.text-top</code>, so the compat table of the SVG attribute (<code class="notranslate">browser-compat: svg.global_attributes.dominant-baseline</code> on MDN) no longer suggests full support for these values.</p>
-<p dir="auto">SVG 2 defines <code class="notranslate">dominant-baseline</code> by reference to <a href="https://drafts.csswg.org/css-inline/#propdef-dominant-baseline" rel="nofollow">css-inline-3</a>, so the versions match <code class="notranslate">css.properties.dominant-baseline.text-top</code> and <code class="notranslate">.text-bottom</code> (added in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3995050060" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/29135" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/29135/hovercard" href="https://github.com/mdn/browser-compat-data/pull/29135">#29135</a>). Verified on BrowserStack Automate with a <a href="https://bcd-examples.gh.caugner.de/svg/dominant-baseline/" rel="nofollow">testcase</a> (<a href="https://github.com/caugner/bcd-examples/tree/main/svg/dominant-baseline">source</a>) that renders each value as attribute and as CSS property next to a reference without the value, plus a <code class="notranslate">middle</code> control. In every run, the attribute and the property behaved the same:</p>
-<markdown-accessiblity-table><table role="table">
-<thead>
-<tr>
-<th>Browser</th>
-<th>Version</th>
-<th>Tested</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Chrome</td>
-<td><code class="notranslate">false</code></td>
-<td>150 and 158 (Windows 11) ignore both values</td>
-</tr>
-<tr>
-<td>Firefox</td>
-<td>149</td>
-<td>149 (Windows 11) honors both values, 148 ignores them</td>
-</tr>
-<tr>
-<td>Safari</td>
-<td><code class="notranslate">false</code></td>
-<td>26.4 (macOS Tahoe) and 27.0 (macOS Golden Gate) ignore both values</td>
-</tr>
-<tr>
-<td>Safari iOS</td>
-<td><code class="notranslate">false</code></td>
-<td>26.6 and 27.0 (iPhone 15) ignore both values</td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
-<p dir="auto">WebKit added the values on <code class="notranslate">main</code> in <a href="https://webkit.org/b/321612" rel="nofollow">https://webkit.org/b/321612</a>, but not yet in a release. Safari Technology Preview was not tested.</p>
-<p dir="auto">There is limited precedent for mirroring CSS values under an SVG attribute: <code class="notranslate">svg.global_attributes.color-interpolation.sRGB</code> and <code class="notranslate">.linearGradient</code> mirror the values of the CSS property, with separately determined versions. The same gap exists for <code class="notranslate">alignment-baseline</code> and <code class="notranslate">baseline-shift</code>, which this PR does not touch.</p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #29784.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4567734924" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/29784" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/29784/hovercard" href="https://github.com/mdn/browser-compat-data/issues/29784">#29784</a>.</p>]]></content>
-        <author>
-            <name>caugner</name>
-            <email>caugner@noreply.github.com</email>
-            <uri>https://github.com/caugner</uri>
-        </author>
-        <published>2026-11-27T13:37:25.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[css.at-rules.media.resolution: Safari doesn't account for page zoom]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31282</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31282"/>
-        <updated>2026-11-27T10:07:28.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/12778398?u=4519d00f1c7b946201a23872921e38879b3db9c4&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Media Queries 4 says the <code class="notranslate">resolution</code> media feature takes page zoom into account (<a href="https://drafts.csswg.org/mediaqueries-4/#resolution" rel="nofollow">https://drafts.csswg.org/mediaqueries-4/#resolution</a>). Safari doesn't. Since Safari 26.4, page zoom changes <code class="notranslate">window.devicePixelRatio</code> (already recorded in <code class="notranslate">api.Window.devicePixelRatio</code>), but <code class="notranslate">resolution</code> media queries still use the unzoomed value.</p>
-<p dir="auto">This breaks the pattern MDN recommends for detecting <code class="notranslate">devicePixelRatio</code> changes (<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#monitoring_screen_resolution_or_zoom_level_changes" rel="nofollow">Window.devicePixelRatio § Monitoring screen resolution or zoom level changes</a>). Zooming fires no <code class="notranslate">change</code> event. Once the page is zoomed, the query built from <code class="notranslate">devicePixelRatio</code> never matches, so moving the window between displays stops firing too.</p>
-<p dir="auto">This PR marks Safari's <code class="notranslate">resolution</code> support as partial, with a note.</p>
-<p dir="auto">This PR was LLM-generated, but verified by me. Let me know if something is missing/should be updated as I'm not too familiar with contributing to MDN.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">WebKit bug: <a href="https://webkit.org/b/317839" rel="nofollow">https://webkit.org/b/317839</a>. It includes a reproduction (<a href="https://bugs.webkit.org/attachment.cgi?id=480210" rel="nofollow">https://bugs.webkit.org/attachment.cgi?id=480210</a>).</p>
-<p dir="auto">I tested Safari 27.2 on macOS with a 1× and a 2× display, using a page that finds the media query engine's resolution by binary search on <code class="notranslate">min-resolution</code>:</p>
-<markdown-accessiblity-table><table role="table">
-<thead>
-<tr>
-<th></th>
-<th><code class="notranslate">devicePixelRatio</code></th>
-<th>media query resolution</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>100%, 1× display</td>
-<td>1</td>
-<td>1dppx</td>
-</tr>
-<tr>
-<td>100%, 2× display</td>
-<td>2</td>
-<td>2dppx</td>
-</tr>
-<tr>
-<td>115%, 1× display</td>
-<td>1.15</td>
-<td>1dppx</td>
-</tr>
-<tr>
-<td>115%, 2× display</td>
-<td>2.3</td>
-<td>2dppx</td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
-<p dir="auto">Zooming fired no <code class="notranslate">change</code> event on any <code class="notranslate">resolution</code> query. After zooming, MDN's listener fired once more (from the query it set up before the zoom) and then stopped firing on display changes. Queries on whole values (<code class="notranslate">1dppx</code>, <code class="notranslate">2dppx</code>) kept firing on display changes.</p>
-<p dir="auto">I couldn't test Safari 16–26.x. I kept <code class="notranslate">version_added: "16"</code> because before 26.4 <code class="notranslate">devicePixelRatio</code> didn't reflect zoom either, so <code class="notranslate">resolution</code> most likely never did.</p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>bernardobelchior</name>
-            <email>bernardobelchior@noreply.github.com</email>
-            <uri>https://github.com/bernardobelchior</uri>
-        </author>
-        <published>2026-11-27T09:40:19.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Note the macOS requirement for Safari scrollbar-color]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31280</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31280"/>
-        <updated>2026-11-27T00:04:43.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/246824099?u=429ca46c2e933bc833f5e4235362008f87548e3d&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Document the macOS 26 requirement for Safari's <code class="notranslate">scrollbar-color</code> support. Keep the Safari 26.2 release version for both the property and its <code class="notranslate">auto</code> value, and give iOS Safari an explicit version so it does not inherit the macOS note.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<ul dir="auto">
-<li>
-<p dir="auto"><a href="https://github.com/WebKit/WebKit/commit/9efb2f30da2dce7d150cbd05eb67e94330d65388">WebKit's macOS implementation</a> requires the AppKit scrollbar-color API and defines it for macOS 26 and later.</p>
-</li>
-<li>
-<p dir="auto"><a href="https://github.com/WebKit/WebKit/commit/102e55a24491d695148eb5453a5607b66bb8602b">WebKit's enablement change</a> ties default support to the presence of the AppKit or UIKit API. <a href="https://developer.apple.com/documentation/safari-release-notes/safari-26_2-release-notes" rel="nofollow">Apple's Safari 26.2 release notes</a> list the property and show that the same Safari release also shipped on older versions of macOS.</p>
-</li>
-<li>
-<p dir="auto">This follows the <a href="https://github.com/mdn/browser-compat-data/issues/29315#issuecomment-4118548161" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/29315/hovercard">maintainer's recommendation in the issue</a> to note the operating system requirement.</p>
-</li>
-<li>
-<p dir="auto"><code class="notranslate">npm test</code> passed, including 349 unit tests.</p>
-</li>
-</ul>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #29315.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4116982692" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/29315" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/29315/hovercard" href="https://github.com/mdn/browser-compat-data/issues/29315">#29315</a>.</p>]]></content>
-        <author>
-            <name>divdotdev</name>
-            <email>divdotdev@noreply.github.com</email>
-            <uri>https://github.com/divdotdev</uri>
-        </author>
-        <published>2026-11-27T00:04:13.000Z</published>
     </entry>
 </feed>
