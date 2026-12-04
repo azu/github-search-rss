@@ -2,70 +2,118 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-12-03T05:49:25.510Z</updated>
+    <updated>2026-12-04T06:31:04.763Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
     <entry>
-        <title type="html"><![CDATA[Chrome 108 and Safari 17.4 inbound-rtp freeze and pause stats]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31357</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31357"/>
-        <updated>2026-12-03T05:17:04.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/71961814?u=22bb8a961289d1770b055e413497aa7d63c11d95&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto"><code class="notranslate">api.RTCStatsReport.type_inbound-rtp.{freezeCount,pauseCount,totalFreezesDuration,totalPausesDuration}</code> list only Firefox 142. This sets Chrome to 108 and Safari to 17.4, from the source of each engine as asked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4878796563" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30039" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/30039/hovercard" href="https://github.com/mdn/browser-compat-data/issues/30039">#30039</a>, and drops <code class="notranslate">experimental</code> now that three engines ship them.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Chrome 108:</p>
+        <title type="html"><![CDATA[Add missing SharedStorage worklet-only members]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31366</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31366"/>
+        <updated>2026-12-03T19:41:40.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/185269030?u=1fc22565ccf4566b6f734fabaa87e03d9a31cfe4&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Summary</h2>
 <ul dir="auto">
-<li>libwebrtc <a href="https://webrtc.googlesource.com/src/+/c57a28c46bd2" rel="nofollow">c57a28c46bd2</a> (2022-10-06, "Move pause and freeze metrics to standardized location.") added the four members to <code class="notranslate">RTCInboundRTPStreamStats</code> as standardized <code class="notranslate">RTCStatsMember</code>s. Before it, they were non-standard members of the track stats.</li>
-<li><a href="https://webrtc.googlesource.com/src/+/branch-heads/5359/api/stats/rtcstats_objects.h" rel="nofollow"><code class="notranslate">rtcstats_objects.h</code> on <code class="notranslate">branch-heads/5359</code></a> (M108) has them on <code class="notranslate">RTCInboundRTPStreamStats</code>, and its <a href="https://webrtc.googlesource.com/src/+/branch-heads/5359/pc/rtc_stats_collector.cc" rel="nofollow"><code class="notranslate">rtc_stats_collector.cc</code></a> sets <code class="notranslate">inbound_video-&gt;freeze_count</code>, <code class="notranslate">pause_count</code>, <code class="notranslate">total_freezes_duration</code> and <code class="notranslate">total_pauses_duration</code>. <a href="https://webrtc.googlesource.com/src/+/branch-heads/5304/api/stats/rtcstats_objects.h" rel="nofollow"><code class="notranslate">branch-heads/5304</code></a> (M107) does not have them on inbound-rtp.</li>
-<li>In Chrome 108, Blink's <a href="https://chromium.googlesource.com/chromium/src/+/refs/branch-heads/5359/third_party/blink/renderer/platform/peerconnection/rtc_stats.cc" rel="nofollow"><code class="notranslate">FilterMembers</code></a> passes every member with <code class="notranslate">is_standardized()</code> to <code class="notranslate">getStats()</code>, with no flag or origin trial needed.</li>
+<li>Add missing <code class="notranslate">SharedStorage.length</code>, <code class="notranslate">SharedStorage.remainingBudget</code>, and <code class="notranslate">SharedStorage.@@asyncIterator</code> compatibility data.</li>
+<li>Restore worklet-specific compatibility information lost during the <code class="notranslate">WorkletSharedStorage</code> consolidation.</li>
 </ul>
-<p dir="auto">Safari 17.4:</p>
+<h2 dir="auto">Additional details</h2>
 <ul dir="auto">
-<li>WebKit <a href="https://github.com/WebKit/WebKit/commit/066a9fc870b0">066a9fc870b0</a> (2023-10-16, <a href="https://bugs.webkit.org/show_bug.cgi?id=262881" rel="nofollow">bug 262881</a>) adds the four attributes to the inbound-rtp dictionary in <code class="notranslate">RTCStatsReport.idl</code> and fills them from libwebrtc in <code class="notranslate">LibWebRTCStatsCollector.cpp</code>.</li>
-<li><code class="notranslate">RTCStatsReport.idl</code> at tag <a href="https://github.com/WebKit/WebKit/blob/WebKit-7618.1.15.10.1/Source/WebCore/Modules/mediastream/RTCStatsReport.idl"><code class="notranslate">WebKit-7618.1.15.10.1</code></a> has the four attributes, and at <a href="https://github.com/WebKit/WebKit/blob/WebKit-7617.2.4.13.3/Source/WebCore/Modules/mediastream/RTCStatsReport.idl"><code class="notranslate">WebKit-7617.2.4.13.3</code></a> it does not. In <code class="notranslate">browsers/safari.json</code>, 17.4 is WebKit 618.1.15 and 17.3 is 617.2.4.</li>
-<li>Safari on iOS: as noted in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4878796563" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30039" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/30039/hovercard" href="https://github.com/mdn/browser-compat-data/issues/30039">#30039</a>, wpt.fyi only runs Safari on macOS, so iOS is from the source. It stays a mirror of Safari. Both the IDL and <code class="notranslate">LibWebRTCStatsCollector.cpp</code> are shared WebKit code, and the only guards are the file-wide <code class="notranslate">WEB_RTC</code> / <code class="notranslate">LIBWEBRTC</code> ones that cover all of WebRTC, with no platform check around these members.</li>
+<li>Chrome 117 support is based on the historical <code class="notranslate">WorkletSharedStorage</code> data removed in <a href="https://github.com/mdn/browser-compat-data/pull/25450" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/25450/hovercard">#25450</a>.</li>
+<li>Worklet-only exposure is verified against the <a href="https://wicg.github.io/shared-storage/" rel="nofollow">Shared Storage specification</a>.</li>
+<li>Chrome 152 removal is based on the <a href="https://github.com/mdn/browser-compat-data/commit/6c75d9bac352ec1e784bf774f90e9bac7b7befd6">upstream BCD change</a>.</li>
 </ul>
-<p dir="auto">wpt.fyi runs of <a href="https://github.com/web-platform-tests/wpt/blob/master/webrtc-stats/supported-stats.https.html"><code class="notranslate">webrtc-stats/supported-stats.https.html</code></a> show the same versions. The four <code class="notranslate">inbound-rtp's</code> subtests for these stats fail with "Is freezeCount present expected true got false" (and the same for the other three) before, and pass after:</p>
-<markdown-accessiblity-table><table role="table">
-<thead>
-<tr>
-<th>Browser</th>
-<th>Before (FAIL)</th>
-<th>After (PASS)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Chrome</td>
-<td><a href="https://wpt.fyi/results/webrtc-stats/supported-stats.https.html?run_id=5119725898563584" rel="nofollow">107.0.5304.110</a></td>
-<td><a href="https://wpt.fyi/results/webrtc-stats/supported-stats.https.html?run_id=5123174501449728" rel="nofollow">108.0.5359.124</a></td>
-</tr>
-<tr>
-<td>Safari</td>
-<td><a href="https://wpt.fyi/results/webrtc-stats/supported-stats.https.html?run_id=6228499425132544" rel="nofollow">17.3.1</a></td>
-<td><a href="https://wpt.fyi/results/webrtc-stats/supported-stats.https.html?run_id=6614495270535168" rel="nofollow">17.4</a></td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
-<p dir="auto">In the failing runs, other inbound-rtp members such as <code class="notranslate">jitter</code> pass, so the call connected and only these four were missing.</p>
-<p dir="auto">I also ran a loopback video call in Playwright: Chromium 156 and Firefox 157 return all four stats on inbound-rtp video.</p>
-<p dir="auto"><code class="notranslate">npm run lint -- api/RTCStatsReport.json</code> and <code class="notranslate">npm test</code> pass.</p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #30039.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4878796563" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30039" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/30039/hovercard" href="https://github.com/mdn/browser-compat-data/issues/30039">#30039</a>.</p>]]></content>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #25586.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2770943151" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/25586" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/25586/hovercard" href="https://github.com/mdn/browser-compat-data/issues/25586">#25586</a></p>]]></content>
         <author>
-            <name>alphaNumericEntity</name>
-            <email>alphaNumericEntity@noreply.github.com</email>
-            <uri>https://github.com/alphaNumericEntity</uri>
+            <name>BHUVANSH855</name>
+            <email>BHUVANSH855@noreply.github.com</email>
+            <uri>https://github.com/BHUVANSH855</uri>
         </author>
-        <published>2026-12-03T05:16:19.000Z</published>
+        <published>2026-12-03T19:41:08.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Add release notes link for WebView Android 117]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31365</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31365"/>
+        <updated>2026-12-03T19:40:42.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/218029241?u=0239e356bea62c1518a3e57c1f584a6735e30146&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">WebView Android 117 was the only recent release without a <code class="notranslate">release_notes</code> link. This adds the Chrome Releases post for Chrome 117 on Android.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">The link, <a href="https://chromereleases.googleblog.com/2023/09/chrome-for-android-update_01794690103.html" rel="nofollow">https://chromereleases.googleblog.com/2023/09/chrome-for-android-update_01794690103.html</a>, is dated Tuesday, September 12, 2023 (the same as the entry's <code class="notranslate">release_date</code>) and announces Chrome 117 (117.0.5938.60) for Android.</p>
+<p dir="auto">WebView 109 is also missing a link, but I left it out: Chrome Releases has no post for the 109 launch on Android (January 10, 2023). The first Android post for 109 is the January 24 point release.</p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">None.</p>]]></content>
+        <author>
+            <name>ArnabDutta01</name>
+            <email>ArnabDutta01@noreply.github.com</email>
+            <uri>https://github.com/ArnabDutta01</uri>
+        </author>
+        <published>2026-12-03T19:40:09.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Chrome 152 getDisplayMedia() audioSelection option]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31364</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31364"/>
+        <updated>2026-12-03T17:18:53.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
+<h4 dir="auto">Summary</h4>
+<p dir="auto">Chrome 152 adds support for the <code class="notranslate">MediaDevices.getDisplayMedia()</code> <code class="notranslate">audioSelection</code> option; see <a href="https://chromestatus.com/feature/5085785343787008" rel="nofollow">https://chromestatus.com/feature/5085785343787008</a> (it was originally called <code class="notranslate">audioPreferred</code>, but it got changed).</p>
+<p dir="auto">This PR adds a data point for the new option.</p>
+
+<h4 dir="auto">Test results and supporting details</h4>
+
+
+<h4 dir="auto">Related issues</h4>
+
+]]></content>
+        <author>
+            <name>chrisdavidmills</name>
+            <email>chrisdavidmills@noreply.github.com</email>
+            <uri>https://github.com/chrisdavidmills</uri>
+        </author>
+        <published>2026-12-03T17:17:58.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Require descriptions for static API members]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31363</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31363"/>
+        <updated>2026-12-03T15:27:06.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/163548207?u=3748f54ec4a09b885130d81c3fa2286b3dfba219&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Report a lint error when a static API member has a missing or blank description. Authors supply the description because the <code class="notranslate">_static</code> suffix covers both methods and properties. Add the three missing method descriptions for <code class="notranslate">LanguageModel.availability()</code>, <code class="notranslate">LanguageModel.create()</code>, and <code class="notranslate">SubtleCrypto.supports()</code>.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">All 12 description-linter tests passed locally, including the new regression test.</p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #29537.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4322414306" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/29537" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/29537/hovercard" href="https://github.com/mdn/browser-compat-data/issues/29537">#29537</a>.</p>]]></content>
+        <author>
+            <name>Mohamed-El-Mouhib</name>
+            <email>Mohamed-El-Mouhib@noreply.github.com</email>
+            <uri>https://github.com/Mohamed-El-Mouhib</uri>
+        </author>
+        <published>2026-12-03T15:26:19.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Fix WebView Android 103 release notes link]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31361</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31361"/>
+        <updated>2026-12-03T14:37:43.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/218029241?u=0239e356bea62c1518a3e57c1f584a6735e30146&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">The <code class="notranslate">release_notes</code> link for WebView Android 103 was a copy of the 102 link, which points to the May 24, 2022 post about Chrome 102. This changes it to the Chrome Releases post for Chrome 103 on Android.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">The new link, <a href="https://chromereleases.googleblog.com/2022/06/chrome-for-android-update_01675415440.html" rel="nofollow">https://chromereleases.googleblog.com/2022/06/chrome-for-android-update_01675415440.html</a>, is dated Tuesday, June 21, 2022 (the same as the entry's <code class="notranslate">release_date</code>) and announces Chrome 103 (103.0.5060.53) for Android.</p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">None.</p>]]></content>
+        <author>
+            <name>ArnabDutta01</name>
+            <email>ArnabDutta01@noreply.github.com</email>
+            <uri>https://github.com/ArnabDutta01</uri>
+        </author>
+        <published>2026-12-03T14:37:03.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[Oculus 156.0 supports WebXR WebGPU Binding]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31355</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31355"/>
-        <updated>2026-12-02T21:49:58.000Z</updated>
+        <updated>2026-12-03T13:40:06.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
 <p dir="auto">Oculus 156.0 supports WebXR WebGPU Binding, <a href="https://immersive-web.github.io/webxr-webgpu-binding/" rel="nofollow">https://immersive-web.github.io/webxr-webgpu-binding/</a></p>
 <h4 dir="auto">Test results and supporting details</h4>
@@ -83,7 +131,7 @@
         <title type="html"><![CDATA[Add WebXR Body Tracking]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31354</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31354"/>
-        <updated>2026-12-02T21:13:51.000Z</updated>
+        <updated>2026-12-03T13:40:20.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
 <p dir="auto">Add WebXR Body Tracking, <a href="https://immersive-web.github.io/body-tracking/" rel="nofollow">https://immersive-web.github.io/body-tracking/</a></p>
 <h4 dir="auto">Test results and supporting details</h4>
@@ -96,58 +144,6 @@
             <uri>https://github.com/Elchi3</uri>
         </author>
         <published>2026-12-02T21:13:08.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Update Meta Quest release data]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31353</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31353"/>
-        <updated>2026-12-02T21:05:18.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Update the list of Meta Quest releases.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">See <a href="https://developers.meta.com/vr/downloads/package/browser/157.0/" rel="nofollow">https://developers.meta.com/vr/downloads/package/browser/157.0/</a></p>
-<p dir="auto">I've added major versions where a new Chromium happened.</p>
-<p dir="auto">The exception is that I also added 40.2 which is needed for WebXR Body Tracking, per <a href="https://bsky.app/profile/cabanier.bsky.social/post/3lxx6zvrqnk22" rel="nofollow">https://bsky.app/profile/cabanier.bsky.social/post/3lxx6zvrqnk22</a></p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-12-02T20:39:55.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[46663 random item]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31351</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31351"/>
-        <updated>2026-12-02T15:34:23.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/286386?u=bc4894b945491e0834d2306dade7fef748ddf698&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<ul dir="auto">
-<li>Added Firefox Nightly support for <code class="notranslate">random-item()</code></li>
-</ul>
-<h4 dir="auto">Test results and supporting details</h4>
-<ul dir="auto">
-<li>Tested in Nightly with the following pens:
-<ul dir="auto">
-<li><a href="https://codepen.io/editor/CodeRedDigital/pen/01a21386-ab38-7544-908b-9eb557f7b7be" rel="nofollow">random-item() paragraphs</a></li>
-<li><a href="https://codepen.io/editor/CodeRedDigital/pen/01a23160-7828-7618-9030-94f2fc1404be" rel="nofollow">Random cards</a></li>
-<li><a href="https://codepen.io/editor/CodeRedDigital/pen/01a21395-b3d6-79c4-95e9-c0fe48a9cf62" rel="nofollow">Kilian's poem</a></li>
-</ul>
-</li>
-</ul>
-<h4 dir="auto">Related Pull Requests</h4>
-<ul dir="auto">
-<li><a href="https://github.com/mdn/content/pull/46822" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46822/hovercard">Content PR</a></li>
-<li><a href="https://github.com/mdn/data/pull/1129" data-hovercard-type="pull_request" data-hovercard-url="/mdn/data/pull/1129/hovercard">Data PR</a></li>
-<li><a href="https://github.com/mdn/content/pull/46823" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46823/hovercard">Firefox Release PR</a></li>
-</ul>]]></content>
-        <author>
-            <name>dletorey</name>
-            <email>dletorey@noreply.github.com</email>
-            <uri>https://github.com/dletorey</uri>
-        </author>
-        <published>2026-12-02T15:21:33.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[Add data for WebSocket() constructor options object]]></title>
@@ -174,24 +170,6 @@
         <published>2026-12-02T13:53:42.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Add overscroll areas (in Chrome behind a flag)]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31349</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31349"/>
-        <updated>2026-12-02T12:04:25.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add overscroll areas (in Chrome behind a flag), <a href="https://drafts.csswg.org/css-overscroll-2/" rel="nofollow">https://drafts.csswg.org/css-overscroll-2/</a></p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Chromestatus: <a href="https://chromestatus.com/feature/5261280285949952" rel="nofollow">https://chromestatus.com/feature/5261280285949952</a></p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-12-02T12:03:50.000Z</published>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Add Promise.isPromise]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31348</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31348"/>
@@ -208,42 +186,6 @@
             <uri>https://github.com/Elchi3</uri>
         </author>
         <published>2026-12-02T11:21:01.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[StaticRange support note in Firefox]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31341</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31341"/>
-        <updated>2026-12-01T19:47:43.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/167908?u=4b3b552a9cf0fbca671a70443d5d1f791eeb5189&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">The note for StaticRange in Firefox implies it still is internal-only, but that isn't correct. This note clarifies that the limitation was removed when the constructor was added in version 71.</p>
-<p dir="auto">I think a note update suffices, rather than a partial implementation for 69-70, but I can adjust if preferred.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">StaticRange is usable in Firefox.</p>]]></content>
-        <author>
-            <name>jamesnw</name>
-            <email>jamesnw@noreply.github.com</email>
-            <uri>https://github.com/jamesnw</uri>
-        </author>
-        <published>2026-12-01T19:47:04.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add PerformanceEventTiming.targetSelector]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31337</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31337"/>
-        <updated>2026-12-01T14:47:00.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add PerformanceEventTiming.targetSelector, <a href="https://w3c.github.io/event-timing/#dom-performanceeventtiming-targetselector" rel="nofollow">https://w3c.github.io/event-timing/#dom-performanceeventtiming-targetselector</a></p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Still behind a flag: <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/timing/performance_event_timing.idl;l=12?q=PerformanceEventTiming%20idl&amp;ss=chromium" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/timing/performance_event_timing.idl;l=12?q=PerformanceEventTiming%20idl&amp;ss=chromium</a></p>
-<p dir="auto">Since v143: <a href="https://chromiumdash.appspot.com/commits?commit=a78e97631b7f2aef67b851e3fa81af02a9a044ca&amp;platform=Mac" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=a78e97631b7f2aef67b851e3fa81af02a9a044ca&amp;platform=Mac</a></p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-12-01T14:46:29.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[Add prefers-color-scheme respects-meta-color-scheme for Firefox 161]]></title>
@@ -268,70 +210,6 @@
             <uri>https://github.com/pepelsbey</uri>
         </author>
         <published>2026-12-01T14:17:47.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add Bluetooth features which are behind a flag in Chromiums]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31334</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31334"/>
-        <updated>2026-12-01T14:02:22.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add Bluetooth features which are behind a flag in Chromiums with specifications at</p>
-<ul dir="auto">
-<li><a href="https://bluetooth.spec.whatwg.org" rel="nofollow">https://bluetooth.spec.whatwg.org</a></li>
-<li><a href="https://bluetooth.spec.whatwg.org/scanning.html" rel="nofollow">https://bluetooth.spec.whatwg.org/scanning.html</a></li>
-</ul>
-<h4 dir="auto">Test results and supporting details</h4>
-<ul dir="auto">
-<li><code class="notranslate">api.Bluetooth.advertisementreceived_event</code> &amp; <code class="notranslate">api.BluetoothDevice.advertisementreceived_event</code>
-<ul dir="auto">
-<li>Still behind a flag today: <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth.idl;l=20" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth.idl;l=20</a></li>
-<li>Blame goes back to the original file, so lets record the earliest version which is v56</li>
-</ul>
-</li>
-<li><code class="notranslate">api.Bluetooth.requestLEScan</code>
-<ul dir="auto">
-<li>Still behind a flag today: <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth.idl;l=18" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth.idl;l=18</a></li>
-<li>Part of Bluetooth scanning which landed in v73: <a href="https://chromiumdash.appspot.com/commits?commit=23a658b9e59a3b170184bc17f2de97cdb1f225ec" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=23a658b9e59a3b170184bc17f2de97cdb1f225ec</a></li>
-</ul>
-</li>
-<li><code class="notranslate">api.BluetoothDevice.forget</code>
-<ul dir="auto">
-<li>Still behind a flag today: <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth_device.idl;l=25" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth_device.idl;l=25</a></li>
-<li>Landed in v101: <a href="https://chromiumdash.appspot.com/commits?commit=f100253a8279ef71a9ce84430744a4b951b98bc2" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=f100253a8279ef71a9ce84430744a4b951b98bc2</a></li>
-</ul>
-</li>
-<li><code class="notranslate">api.BluetoothDevice.watchAdvertisements/watchingAdvertisements</code>
-<ul dir="auto">
-<li>Still behind a flag today: <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth_device.idl;l=19" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth_device.idl;l=19</a></li>
-<li>Landed in v85: <a href="https://chromiumdash.appspot.com/commits?commit=887bb131f35ab2ff4283d06aaf79050e0648d7c4" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=887bb131f35ab2ff4283d06aaf79050e0648d7c4</a></li>
-</ul>
-</li>
-<li><code class="notranslate">api.BluetoothAdvertisingEvent</code>
-<ul dir="auto">
-<li>Also part of Bluetooth Scanning, so also v73 behind a flag <a href="https://chromiumdash.appspot.com/commits?commit=23a658b9e59a3b170184bc17f2de97cdb1f225ec" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=23a658b9e59a3b170184bc17f2de97cdb1f225ec</a></li>
-<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth_advertising_event.idl;drc=d8d4606674de1a21bfb66d2e0e4cee778eec5464" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth_advertising_event.idl;drc=d8d4606674de1a21bfb66d2e0e4cee778eec5464</a></li>
-</ul>
-</li>
-<li><code class="notranslate">api.BluetoothManufacturerDataMap</code>
-<ul dir="auto">
-<li>Same story: behind a flag since v73 <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth_manufacturer_data_map.idl" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth_manufacturer_data_map.idl</a></li>
-</ul>
-</li>
-<li><code class="notranslate">api.BluetoothServiceDataMap</code>
-<ul dir="auto">
-<li>Same story: behind a flag since v73 <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth_service_data_map.idl" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/bluetooth/bluetooth_service_data_map.idl</a></li>
-</ul>
-</li>
-</ul>
-<p dir="auto">Note: Chromestatus says that <code class="notranslate">requestLEScan</code> has shipped in 79... IDK, it seems wrong to me <a href="https://chromestatus.com/feature/5346724402954240" rel="nofollow">https://chromestatus.com/feature/5346724402954240</a></p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-12-01T14:01:47.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[Fx161 css nested substitution]]></title>
@@ -540,5 +418,127 @@ This sets Firefox to 162 for <code class="notranslate">api.MouseEvent.button</co
             <uri>https://github.com/caugner</uri>
         </author>
         <published>2026-11-27T21:39:16.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Add Sanitizer constructor support]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31295</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31295"/>
+        <updated>2026-12-02T15:26:19.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/10931297?u=600cfcb4c4e709dfbc66b328147d846ee87b1e51&v=4" width="64" height="64" alt=""/><br/>
+<h4 dir="auto">Summary</h4>
+
+<p dir="auto">Add sanitizer constructor options supported by Chrome and Firefox as part of the Sanitizer API.</p>
+<p dir="auto">With Processing Instructions being supported later I think it would be good to add it.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+
+<p dir="auto">Can run this in the console:</p>
+<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="const sanitizer = new Sanitizer({
+  elements: [&quot;div&quot;, &quot;p&quot;, &quot;script&quot;],
+  attributes: [&quot;id&quot;],
+  processingInstructions: [&quot;start&quot;,&quot;end&quot;],
+  replaceWithChildrenElements: [&quot;b&quot;],
+  comments: true,
+  dataAttributes: false,
+});
+
+console.log(sanitizer.get().processingInstructions);
+sanitizer.allowProcessingInstruction('marker');
+sanitizer.removeProcessingInstruction('start');
+console.log(sanitizer.get().processingInstructions);"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-s1">sanitizer</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Sanitizer</span><span class="pl-kos">(</span><span class="pl-kos">{</span>
+  <span class="pl-c1">elements</span>: <span class="pl-kos">[</span><span class="pl-s">"div"</span><span class="pl-kos">,</span> <span class="pl-s">"p"</span><span class="pl-kos">,</span> <span class="pl-s">"script"</span><span class="pl-kos">]</span><span class="pl-kos">,</span>
+  <span class="pl-c1">attributes</span>: <span class="pl-kos">[</span><span class="pl-s">"id"</span><span class="pl-kos">]</span><span class="pl-kos">,</span>
+  <span class="pl-c1">processingInstructions</span>: <span class="pl-kos">[</span><span class="pl-s">"start"</span><span class="pl-kos">,</span><span class="pl-s">"end"</span><span class="pl-kos">]</span><span class="pl-kos">,</span>
+  <span class="pl-c1">replaceWithChildrenElements</span>: <span class="pl-kos">[</span><span class="pl-s">"b"</span><span class="pl-kos">]</span><span class="pl-kos">,</span>
+  <span class="pl-c1">comments</span>: <span class="pl-c1">true</span><span class="pl-kos">,</span>
+  <span class="pl-c1">dataAttributes</span>: <span class="pl-c1">false</span><span class="pl-kos">,</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">sanitizer</span><span class="pl-kos">.</span><span class="pl-en">get</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-c1">processingInstructions</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-s1">sanitizer</span><span class="pl-kos">.</span><span class="pl-en">allowProcessingInstruction</span><span class="pl-kos">(</span><span class="pl-s">'marker'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-s1">sanitizer</span><span class="pl-kos">.</span><span class="pl-en">removeProcessingInstruction</span><span class="pl-kos">(</span><span class="pl-s">'start'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">sanitizer</span><span class="pl-kos">.</span><span class="pl-en">get</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-c1">processingInstructions</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p dir="auto">This shows Chrome supports this by default, and Firefox only when the flag is set</p>
+
+<h4 dir="auto">Related issues</h4>
+
+<p dir="auto">Documenting as part of <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5831776401" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46127" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46127/hovercard" href="https://github.com/mdn/content/pull/46127">mdn/content#46127</a></p>
+]]></content>
+        <author>
+            <name>tunetheweb</name>
+            <email>tunetheweb@noreply.github.com</email>
+            <uri>https://github.com/tunetheweb</uri>
+        </author>
+        <published>2026-11-27T16:41:43.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Mark background-clip: text as partial in Chromium before version 150]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31293</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31293"/>
+        <updated>2026-11-27T14:26:11.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/185269030?u=1fc22565ccf4566b6f734fabaa87e03d9a31cfe4&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Summary</h2>
+<p dir="auto">Mark <code class="notranslate">background-clip: text</code> as partially implemented in Chrome and Edge 120–149 due to missing stacking-context descendants in the text mask.</p>
+<p dir="auto">Full support is recorded from version 150, following the Chromium fix for <a href="https://crbug.com/41385122" rel="nofollow">bug 41385122</a>.</p>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #27303.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3232601231" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/27303" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/27303/hovercard" href="https://github.com/mdn/browser-compat-data/issues/27303">#27303</a>.</p>]]></content>
+        <author>
+            <name>BHUVANSH855</name>
+            <email>BHUVANSH855@noreply.github.com</email>
+            <uri>https://github.com/BHUVANSH855</uri>
+        </author>
+        <published>2026-11-27T14:25:32.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[css.at-rules.media.resolution: Safari doesn't account for page zoom]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31282</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31282"/>
+        <updated>2026-11-27T10:07:28.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/12778398?u=4519d00f1c7b946201a23872921e38879b3db9c4&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Media Queries 4 says the <code class="notranslate">resolution</code> media feature takes page zoom into account (<a href="https://drafts.csswg.org/mediaqueries-4/#resolution" rel="nofollow">https://drafts.csswg.org/mediaqueries-4/#resolution</a>). Safari doesn't. Since Safari 26.4, page zoom changes <code class="notranslate">window.devicePixelRatio</code> (already recorded in <code class="notranslate">api.Window.devicePixelRatio</code>), but <code class="notranslate">resolution</code> media queries still use the unzoomed value.</p>
+<p dir="auto">This breaks the pattern MDN recommends for detecting <code class="notranslate">devicePixelRatio</code> changes (<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#monitoring_screen_resolution_or_zoom_level_changes" rel="nofollow">Window.devicePixelRatio § Monitoring screen resolution or zoom level changes</a>). Zooming fires no <code class="notranslate">change</code> event. Once the page is zoomed, the query built from <code class="notranslate">devicePixelRatio</code> never matches, so moving the window between displays stops firing too.</p>
+<p dir="auto">This PR marks Safari's <code class="notranslate">resolution</code> support as partial, with a note.</p>
+<p dir="auto">This PR was LLM-generated, but verified by me. Let me know if something is missing/should be updated as I'm not too familiar with contributing to MDN.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">WebKit bug: <a href="https://webkit.org/b/317839" rel="nofollow">https://webkit.org/b/317839</a>. It includes a reproduction (<a href="https://bugs.webkit.org/attachment.cgi?id=480210" rel="nofollow">https://bugs.webkit.org/attachment.cgi?id=480210</a>).</p>
+<p dir="auto">I tested Safari 27.2 on macOS with a 1× and a 2× display, using a page that finds the media query engine's resolution by binary search on <code class="notranslate">min-resolution</code>:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th></th>
+<th><code class="notranslate">devicePixelRatio</code></th>
+<th>media query resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100%, 1× display</td>
+<td>1</td>
+<td>1dppx</td>
+</tr>
+<tr>
+<td>100%, 2× display</td>
+<td>2</td>
+<td>2dppx</td>
+</tr>
+<tr>
+<td>115%, 1× display</td>
+<td>1.15</td>
+<td>1dppx</td>
+</tr>
+<tr>
+<td>115%, 2× display</td>
+<td>2.3</td>
+<td>2dppx</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Zooming fired no <code class="notranslate">change</code> event on any <code class="notranslate">resolution</code> query. After zooming, MDN's listener fired once more (from the query it set up before the zoom) and then stopped firing on display changes. Queries on whole values (<code class="notranslate">1dppx</code>, <code class="notranslate">2dppx</code>) kept firing on display changes.</p>
+<p dir="auto">I couldn't test Safari 16–26.x. I kept <code class="notranslate">version_added: "16"</code> because before 26.4 <code class="notranslate">devicePixelRatio</code> didn't reflect zoom either, so <code class="notranslate">resolution</code> most likely never did.</p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">None.</p>]]></content>
+        <author>
+            <name>bernardobelchior</name>
+            <email>bernardobelchior@noreply.github.com</email>
+            <uri>https://github.com/bernardobelchior</uri>
+        </author>
+        <published>2026-11-27T09:40:19.000Z</published>
     </entry>
 </feed>
