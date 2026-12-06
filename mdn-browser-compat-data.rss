@@ -2,11 +2,33 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-12-05T20:59:52.171Z</updated>
+    <updated>2026-12-06T02:05:29.401Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Add compatibility data for the `:host:has()` selector]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31377</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31377"/>
+        <updated>2026-12-05T22:51:02.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/70092128?u=a16baca1e0f4d45139b86afd20b843769ce2e877&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Add a compatibility row for <code class="notranslate">:host:has()</code> in the CSS <code class="notranslate">:has()</code> selector data. The compound selector can match a shadow host based on an element in its shadow tree, and its support differs from plain <code class="notranslate">:has()</code>.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<ul dir="auto">
+<li><a href="https://drafts.csswg.org/selectors/#featureless" rel="nofollow">Selectors Level 4 describes this compound selector</a>. In a reduced case based on <a href="https://github.com/web-platform-tests/wpt/blob/master/css/css-shadow/host-has-internal-001.html">the Web Platform Test</a>, Chromium 159 matched after inserting the matching element into the shadow tree and stopped matching after removing it. Firefox 148 never matched. <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1979910" rel="nofollow">Firefox issue 1979910</a> tracks the missing support, and <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2071757" rel="nofollow">Mozilla's WPT sync</a> records failures for the matching tests.</li>
+<li>The <a href="https://chromium.googlesource.com/chromium/src/+/56e5715dfd9e9eeb6ce779faec347623b2b3e1b6" rel="nofollow">Chromium implementation commit</a> shipped in <a href="https://chromiumdash.appspot.com/commit/56e5715dfd9e9eeb6ce779faec347623b2b3e1b6" rel="nofollow">Chrome 131</a>. <a href="https://webkit.org/blog/18325/webkit-features-for-safari-27-0/" rel="nofollow">WebKit's Safari 27 release notes</a> list this selector explicitly.</li>
+<li>The repository unit tests, formatting and changed-data lint passed. The full data lint reports the same two obsolete <code class="notranslate">background-repeat-x</code> and <code class="notranslate">background-repeat-y</code> errors on the base revision and this branch.</li>
+</ul>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto">Addresses the <code class="notranslate">:host:has()</code> part of <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6759992680" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31356" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/31356/hovercard" href="https://github.com/mdn/browser-compat-data/issues/31356">#31356</a>.</p>]]></content>
+        <author>
+            <name>aslanmuradov</name>
+            <email>aslanmuradov@noreply.github.com</email>
+            <uri>https://github.com/aslanmuradov</uri>
+        </author>
+        <published>2026-12-05T22:50:33.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Add FaceDetector and TextDetector APIs]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31375</id>
@@ -402,98 +424,5 @@ This sets Firefox to 162 for <code class="notranslate">api.MouseEvent.button</co
             <uri>https://github.com/AnghanTech</uri>
         </author>
         <published>2026-11-30T04:50:16.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add data for WebMCP API]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31306</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31306"/>
-        <updated>2026-12-01T11:53:03.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
-<h4 dir="auto">Summary</h4>
-<p dir="auto">Chrome will add support for the <a href="https://webmachinelearning.github.io/webmcp/" rel="nofollow">WebMCP API</a> and its associated declarative features (the <a href="https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md">explainer</a> is the closest we have to a spec right now for these) around version 162; see <a href="https://chromestatus.com/feature/5117755740913664" rel="nofollow">https://chromestatus.com/feature/5117755740913664</a>.</p>
-<p dir="auto">At the moment, all features are supported by default only in Chrome Canary (I've tested them), so this PR adds data points for them in the "preview" version.</p>
-<p dir="auto">WebMCP imperative API features (these have a spec, so <code class="notranslate">"standard_track": true</code>):</p>
-<p dir="auto">API:</p>
-<ul dir="auto">
-<li>Document
-<ul dir="auto">
-<li>modelContext</li>
-</ul>
-</li>
-<li>ModelContext
-<ul dir="auto">
-<li>registerTool()</li>
-<li>waitForToolsUntil()</li>
-<li>getTools()</li>
-<li>executeTool()</li>
-<li>ontoolchange</li>
-<li>ontoolactivated</li>
-<li>ontoolcancel</li>
-</ul>
-</li>
-<li>Tool
-<ul dir="auto">
-<li>name</li>
-<li>title</li>
-<li>description</li>
-<li>inputSchema</li>
-<li>outputSchema</li>
-<li>source</li>
-<li>origin</li>
-<li>annotations</li>
-</ul>
-</li>
-<li>ToolActivatedEvent
-<ul dir="auto">
-<li>constructor()</li>
-<li>toolName</li>
-</ul>
-</li>
-<li>ToolCancelEvent
-<ul dir="auto">
-<li>constructor()</li>
-<li>toolName</li>
-</ul>
-</li>
-</ul>
-<p dir="auto">HTTP:</p>
-<ul dir="auto">
-<li>tools Permission-Policy directive</li>
-</ul>
-<p dir="auto">WebMCP declarative features (these are not currently in a spec, so <code class="notranslate">"standard_track": false</code>):</p>
-<p dir="auto">HTML:</p>
-<ul dir="auto">
-<li>toolname <code class="notranslate">&lt;form&gt;</code> attribute</li>
-<li>tooldescription <code class="notranslate">&lt;form&gt;</code> attribute</li>
-<li>toolautosubmit <code class="notranslate">&lt;form&gt;</code> attribute</li>
-<li>toolparamdescription global HTML attribute</li>
-</ul>
-<p dir="auto">API:</p>
-<ul dir="auto">
-<li>SubmitEvent
-<ul dir="auto">
-<li>agentInvoked</li>
-<li>respondWith()</li>
-</ul>
-</li>
-</ul>
-<p dir="auto">CSS:</p>
-<ul dir="auto">
-<li>:tool-form-active</li>
-<li>:tool-submit-active</li>
-</ul>
-
-<h4 dir="auto">Test results and supporting details</h4>
-
-
-<h4 dir="auto">Related issues</h4>
-
-]]></content>
-        <author>
-            <name>chrisdavidmills</name>
-            <email>chrisdavidmills@noreply.github.com</email>
-            <uri>https://github.com/chrisdavidmills</uri>
-        </author>
-        <published>2026-11-28T15:44:06.000Z</published>
     </entry>
 </feed>
