@@ -2,11 +2,84 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-content.rss</id>
     <title>mdn/content update content</title>
-    <updated>2026-12-06T11:04:52.996Z</updated>
+    <updated>2026-12-06T19:37:21.271Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-content.rss"/>
     <subtitle>mdn/content update content on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[webRequest.HttpHeaders: document duplicate header name behavior]]></title>
+        <id>https://github.com/mdn/content/pull/46884</id>
+        <link href="https://github.com/mdn/content/pull/46884"/>
+        <updated>2026-12-06T11:14:00.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/250858921?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Adds a "Duplicate header names" section to the <code class="notranslate">webRequest.HttpHeaders</code> page explaining how Chrome, Firefox, and Safari handle multiple HTTP header fields that share the same <code class="notranslate">name</code>.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">The page previously did not clarify whether <code class="notranslate">name</code> values in a <code class="notranslate">webRequest.HttpHeaders</code> array are unique. Because HTTP responses can repeat headers (such as <code class="notranslate">Set-Cookie</code>), extension authors need to know that Chrome keeps separate array entries while Firefox and Safari deduplicate header names by joining their values.</p>
+<h3 dir="auto">Additional details</h3>
+<p dir="auto">Verified against browser behavior and source code:</p>
+<ul dir="auto">
+<li>Chromium (<code class="notranslate">extensions/browser/api/web_request/web_request_event_details.cc</code>) enumerates raw header lines via <code class="notranslate">EnumerateHeaderLines</code> and appends a separate object per header line.</li>
+<li>Firefox (<code class="notranslate">netwerk/protocol/http/nsHttpHeaderArray.h</code> <code class="notranslate">MergeHeader</code>) merges duplicate headers with <code class="notranslate">", "</code>, except <code class="notranslate">Set-Cookie</code>, <code class="notranslate">WWW-Authenticate</code>, and <code class="notranslate">Proxy-Authenticate</code>, which are joined with <code class="notranslate">"\n"</code>.</li>
+<li>Safari merges duplicate header values with a comma.</li>
+</ul>
+<p dir="auto">Verified formatting, front-matter, markdownlint, and cspell locally with zero issues.</p>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #46472.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6314069197" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46472" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46472/hovercard" href="https://github.com/mdn/content/issues/46472">#46472</a></p>]]></content>
+        <author>
+            <name>chandak-Shubham</name>
+            <email>chandak-Shubham@noreply.github.com</email>
+            <uri>https://github.com/chandak-Shubham</uri>
+        </author>
+        <published>2026-12-06T11:12:42.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[importmap: document dynamic script insertion]]></title>
+        <id>https://github.com/mdn/content/pull/46883</id>
+        <link href="https://github.com/mdn/content/pull/46883"/>
+        <updated>2026-12-06T11:13:06.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/250858921?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Adds a "Dynamically inserting an import map" subsection to the <code class="notranslate">&lt;script type="importmap"&gt;</code> reference page with a JavaScript example and a note explaining that the import map script must run before any module load or preload that uses its specifiers starts.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">Developers sometimes need to construct and inject import maps dynamically at runtime, but the page previously only showed static <code class="notranslate">&lt;script type="importmap"&gt;</code> HTML markup. Documenting scripted insertion alongside the timing constraint helps prevent runtime errors and ignored maps, particularly in browsers that only support a single import map per document.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li>Addresses the remaining documentation task noted in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6605119912" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46713" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46713/hovercard" href="https://github.com/mdn/content/issues/46713">#46713</a> (after BCD <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1714873752" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/26830" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/26830/hovercard" href="https://github.com/mdn/content/issues/26830">#26830</a> and multiple import maps docs <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2801889769" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/37739" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/37739/hovercard" href="https://github.com/mdn/content/pull/37739">#37739</a> were merged).</li>
+<li>Verified formatting, front-matter, markdownlint, and cspell locally with zero issues.</li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #46713.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6605119912" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46713" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46713/hovercard" href="https://github.com/mdn/content/issues/46713">#46713</a></p>]]></content>
+        <author>
+            <name>chandak-Shubham</name>
+            <email>chandak-Shubham@noreply.github.com</email>
+            <uri>https://github.com/chandak-Shubham</uri>
+        </author>
+        <published>2026-12-06T11:11:55.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Text styling: remove broken cssfontstack link and add font-stacks resource]]></title>
+        <id>https://github.com/mdn/content/pull/46882</id>
+        <link href="https://github.com/mdn/content/pull/46882"/>
+        <updated>2026-12-06T11:12:46.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/250858921?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Removes the note linking to the broken <code class="notranslate">cssfontstack.com</code> site from the "Fundamental text and font styling" article and adds a link to <a href="https://susnet.co.uk/resources/font-stacks/" rel="nofollow">Font stacks &amp; fallback checker</a> in the "See also" section of the "Web fonts" guide.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto"><code class="notranslate">cssfontstack.com</code> no longer resolves, leaving learners with a dead link in the web-safe fonts section. Moving the replacement font-stack resource to the "See also" section of the web fonts guide follows the maintainer triage guidance in the issue.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li>Verified <code class="notranslate">https://susnet.co.uk/resources/font-stacks/</code> returns HTTP 200.</li>
+<li>Checked formatting, front-matter, markdownlint, and cspell locally with zero issues.</li>
+<li>cc <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/chrisdavidmills/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/chrisdavidmills">@chrisdavidmills</a></li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #46760.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6687774485" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46760" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46760/hovercard" href="https://github.com/mdn/content/issues/46760">#46760</a></p>]]></content>
+        <author>
+            <name>chandak-Shubham</name>
+            <email>chandak-Shubham@noreply.github.com</email>
+            <uri>https://github.com/chandak-Shubham</uri>
+        </author>
+        <published>2026-12-06T11:11:33.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Fix preposition errors in Closures guide]]></title>
         <id>https://github.com/mdn/content/pull/46881</id>
@@ -275,7 +348,7 @@ Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load t
         <title type="html"><![CDATA[Add HTMLAreaElement.hreflang and HTMLAreaElement.type pages]]></title>
         <id>https://github.com/mdn/content/pull/46866</id>
         <link href="https://github.com/mdn/content/pull/46866"/>
-        <updated>2026-12-05T19:33:36.000Z</updated>
+        <updated>2026-12-06T13:09:47.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/201158231?v=4" width="64" height="64" alt=""/><br/>
 
 <h3 dir="auto">Description</h3>
@@ -453,60 +526,5 @@ TypeError Cannot convert a Symbol value to a string"><pre class="notranslate">&g
             <uri>https://github.com/zaccesss</uri>
         </author>
         <published>2026-12-05T04:35:41.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Remove note about trusted type support]]></title>
-        <id>https://github.com/mdn/content/pull/46857</id>
-        <link href="https://github.com/mdn/content/pull/46857"/>
-        <updated>2026-12-04T19:01:29.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/432915?v=4" width="64" height="64" alt=""/><br/><p dir="auto">The TT API does now have good support 🎉</p>
-<p dir="auto">The guide should also talk about the sanitizer API, but that's not in this PR.</p>]]></content>
-        <author>
-            <name>wbamberg</name>
-            <email>wbamberg@noreply.github.com</email>
-            <uri>https://github.com/wbamberg</uri>
-        </author>
-        <published>2026-12-04T18:51:08.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Technical review: Document aria-actions]]></title>
-        <id>https://github.com/mdn/content/pull/46855</id>
-        <link href="https://github.com/mdn/content/pull/46855"/>
-        <updated>2026-12-05T00:42:32.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
-
-<h3 dir="auto">Description</h3>
-<p dir="auto">Chrome 151 desktop adds support for the <code class="notranslate">aria-actions</code> attribute and the corresponding <code class="notranslate">Element.ariaActionsElements</code> property; see <a href="https://chromestatus.com/feature/5161589307867136" rel="nofollow">https://chromestatus.com/feature/5161589307867136</a>.</p>
-<p dir="auto">This PR documents both features.</p>
-
-<h3 dir="auto">Motivation</h3>
-
-<h3 dir="auto">Additional details</h3>
-
-<h3 dir="auto">Related issues and pull requests</h3>
-
-
-
-]]></content>
-        <author>
-            <name>chrisdavidmills</name>
-            <email>chrisdavidmills@noreply.github.com</email>
-            <uri>https://github.com/chrisdavidmills</uri>
-        </author>
-        <published>2026-12-04T18:09:34.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[fix: auto-cleanup by bot]]></title>
-        <id>https://github.com/mdn/content/pull/46849</id>
-        <link href="https://github.com/mdn/content/pull/46849"/>
-        <updated>2026-12-06T00:09:12.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/108879845?u=eeb9306682180ab80521c80fd8f46609fe3c6770&v=4" width="64" height="64" alt=""/><br/><p dir="auto">This PR was generated by <a href="https://github.com/mdn/content/actions/runs/47585792350">this run</a> of the <a href="https://github.com/mdn/content/blob/main/.github/workflows/auto-cleanup-bot.yml"><code class="notranslate">auto-cleanup-bot</code></a> workflow.</p>
-<p dir="auto">All issues were auto-fixed.</p>]]></content>
-        <author>
-            <name>mdn-bot</name>
-            <email>mdn-bot@noreply.github.com</email>
-            <uri>https://github.com/mdn-bot</uri>
-        </author>
-        <published>2026-12-04T00:11:05.000Z</published>
     </entry>
 </feed>

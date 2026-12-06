@@ -6,6 +6,39 @@
     "description": "mdn/content update content on GitHub",
     "items": [
         {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/250858921?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Adds a \"Duplicate header names\" section to the <code class=\"notranslate\">webRequest.HttpHeaders</code> page explaining how Chrome, Firefox, and Safari handle multiple HTTP header fields that share the same <code class=\"notranslate\">name</code>.</p>\n<h3 dir=\"auto\">Motivation</h3>\n<p dir=\"auto\">The page previously did not clarify whether <code class=\"notranslate\">name</code> values in a <code class=\"notranslate\">webRequest.HttpHeaders</code> array are unique. Because HTTP responses can repeat headers (such as <code class=\"notranslate\">Set-Cookie</code>), extension authors need to know that Chrome keeps separate array entries while Firefox and Safari deduplicate header names by joining their values.</p>\n<h3 dir=\"auto\">Additional details</h3>\n<p dir=\"auto\">Verified against browser behavior and source code:</p>\n<ul dir=\"auto\">\n<li>Chromium (<code class=\"notranslate\">extensions/browser/api/web_request/web_request_event_details.cc</code>) enumerates raw header lines via <code class=\"notranslate\">EnumerateHeaderLines</code> and appends a separate object per header line.</li>\n<li>Firefox (<code class=\"notranslate\">netwerk/protocol/http/nsHttpHeaderArray.h</code> <code class=\"notranslate\">MergeHeader</code>) merges duplicate headers with <code class=\"notranslate\">\", \"</code>, except <code class=\"notranslate\">Set-Cookie</code>, <code class=\"notranslate\">WWW-Authenticate</code>, and <code class=\"notranslate\">Proxy-Authenticate</code>, which are joined with <code class=\"notranslate\">\"\\n\"</code>.</li>\n<li>Safari merges duplicate header values with a comma.</li>\n</ul>\n<p dir=\"auto\">Verified formatting, front-matter, markdownlint, and cspell locally with zero issues.</p>\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n<p dir=\"auto\"><span class=\"issue-keyword tooltipped tooltipped-se\" aria-label=\"This pull request closes issue #46472.\">Fixes</span> <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6314069197\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/46472\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/46472/hovercard\" href=\"https://github.com/mdn/content/issues/46472\">#46472</a></p>",
+            "url": "https://github.com/mdn/content/pull/46884",
+            "title": "webRequest.HttpHeaders: document duplicate header name behavior",
+            "date_modified": "2026-12-06T11:14:00.000Z",
+            "date_published": "2026-12-06T11:12:42.000Z",
+            "author": {
+                "name": "chandak-Shubham",
+                "url": "https://github.com/chandak-Shubham"
+            }
+        },
+        {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/250858921?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Adds a \"Dynamically inserting an import map\" subsection to the <code class=\"notranslate\">&lt;script type=\"importmap\"&gt;</code> reference page with a JavaScript example and a note explaining that the import map script must run before any module load or preload that uses its specifiers starts.</p>\n<h3 dir=\"auto\">Motivation</h3>\n<p dir=\"auto\">Developers sometimes need to construct and inject import maps dynamically at runtime, but the page previously only showed static <code class=\"notranslate\">&lt;script type=\"importmap\"&gt;</code> HTML markup. Documenting scripted insertion alongside the timing constraint helps prevent runtime errors and ignored maps, particularly in browsers that only support a single import map per document.</p>\n<h3 dir=\"auto\">Additional details</h3>\n<ul dir=\"auto\">\n<li>Addresses the remaining documentation task noted in <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6605119912\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/46713\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/46713/hovercard\" href=\"https://github.com/mdn/content/issues/46713\">#46713</a> (after BCD <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"1714873752\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/26830\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/26830/hovercard\" href=\"https://github.com/mdn/content/issues/26830\">#26830</a> and multiple import maps docs <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"2801889769\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/37739\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/mdn/content/pull/37739/hovercard\" href=\"https://github.com/mdn/content/pull/37739\">#37739</a> were merged).</li>\n<li>Verified formatting, front-matter, markdownlint, and cspell locally with zero issues.</li>\n</ul>\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n<p dir=\"auto\"><span class=\"issue-keyword tooltipped tooltipped-se\" aria-label=\"This pull request closes issue #46713.\">Fixes</span> <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6605119912\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/46713\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/46713/hovercard\" href=\"https://github.com/mdn/content/issues/46713\">#46713</a></p>",
+            "url": "https://github.com/mdn/content/pull/46883",
+            "title": "importmap: document dynamic script insertion",
+            "date_modified": "2026-12-06T11:13:06.000Z",
+            "date_published": "2026-12-06T11:11:55.000Z",
+            "author": {
+                "name": "chandak-Shubham",
+                "url": "https://github.com/chandak-Shubham"
+            }
+        },
+        {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/250858921?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Removes the note linking to the broken <code class=\"notranslate\">cssfontstack.com</code> site from the \"Fundamental text and font styling\" article and adds a link to <a href=\"https://susnet.co.uk/resources/font-stacks/\" rel=\"nofollow\">Font stacks &amp; fallback checker</a> in the \"See also\" section of the \"Web fonts\" guide.</p>\n<h3 dir=\"auto\">Motivation</h3>\n<p dir=\"auto\"><code class=\"notranslate\">cssfontstack.com</code> no longer resolves, leaving learners with a dead link in the web-safe fonts section. Moving the replacement font-stack resource to the \"See also\" section of the web fonts guide follows the maintainer triage guidance in the issue.</p>\n<h3 dir=\"auto\">Additional details</h3>\n<ul dir=\"auto\">\n<li>Verified <code class=\"notranslate\">https://susnet.co.uk/resources/font-stacks/</code> returns HTTP 200.</li>\n<li>Checked formatting, front-matter, markdownlint, and cspell locally with zero issues.</li>\n<li>cc <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/chrisdavidmills/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/chrisdavidmills\">@chrisdavidmills</a></li>\n</ul>\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n<p dir=\"auto\"><span class=\"issue-keyword tooltipped tooltipped-se\" aria-label=\"This pull request closes issue #46760.\">Fixes</span> <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6687774485\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/46760\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/46760/hovercard\" href=\"https://github.com/mdn/content/issues/46760\">#46760</a></p>",
+            "url": "https://github.com/mdn/content/pull/46882",
+            "title": "Text styling: remove broken cssfontstack link and add font-stacks resource",
+            "date_modified": "2026-12-06T11:12:46.000Z",
+            "date_published": "2026-12-06T11:11:33.000Z",
+            "author": {
+                "name": "chandak-Shubham",
+                "url": "https://github.com/chandak-Shubham"
+            }
+        },
+        {
             "content_html": "<img src=\"https://avatars.githubusercontent.com/u/140956295?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/>\n\n<h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Fixes two preposition errors in the Closures guide (files/en-us/web/javascript/guide/closures/index.md): 'associated to' → 'associated with' and 'defined into' → 'defined in'.</p>\n<h3 dir=\"auto\">Motivation</h3>\n\n<h3 dir=\"auto\">Additional details</h3>\n\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n\n\n\n",
             "url": "https://github.com/mdn/content/pull/46881",
             "title": "Fix preposition errors in Closures guide",
@@ -130,7 +163,7 @@
             "content_html": "<img src=\"https://avatars.githubusercontent.com/u/201158231?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/>\n\n<h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Adds reference pages for <code class=\"notranslate\">HTMLAreaElement.hreflang</code> and <code class=\"notranslate\">HTMLAreaElement.type</code>, lists them on the <code class=\"notranslate\">HTMLAreaElement</code> interface page, and documents the matching <code class=\"notranslate\">hreflang</code> and <code class=\"notranslate\">type</code> attributes on the <code class=\"notranslate\">&lt;area&gt;</code> element page.</p>\n<h3 dir=\"auto\">Motivation</h3>\n<p dir=\"auto\">Firefox 153 supports these properties, and the compat data is already in BCD, but MDN had no pages for them. The <code class=\"notranslate\">&lt;area&gt;</code> element page didn't document either attribute, so I added them there too, which means the links from the interface page point to real sections.</p>\n<h3 dir=\"auto\">Additional details</h3>\n<ul dir=\"auto\">\n<li>Compat data: <code class=\"notranslate\">api.HTMLAreaElement.hreflang</code>, <code class=\"notranslate\">api.HTMLAreaElement.type</code>, <code class=\"notranslate\">html.elements.area.hreflang</code>, <code class=\"notranslate\">html.elements.area.type</code></li>\n<li>Chrome hasn't shipped these yet (<a href=\"https://groups.google.com/a/chromium.org/g/blink-dev/c/FEeoLfm2yg4\" rel=\"nofollow\">Intent to Ship</a>); the compat data can be updated once it does.</li>\n<li>Pages are modelled on the equivalent <code class=\"notranslate\">HTMLAnchorElement.hreflang</code> and <code class=\"notranslate\">HTMLAnchorElement.type</code> pages.</li>\n</ul>\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n<p dir=\"auto\">Relates to <a href=\"https://issuetracker.google.com/issues/528501123\" rel=\"nofollow\">https://issuetracker.google.com/issues/528501123</a></p>\n",
             "url": "https://github.com/mdn/content/pull/46866",
             "title": "Add HTMLAreaElement.hreflang and HTMLAreaElement.type pages",
-            "date_modified": "2026-12-05T19:33:36.000Z",
+            "date_modified": "2026-12-06T13:09:47.000Z",
             "date_published": "2026-12-05T19:31:57.000Z",
             "author": {
                 "name": "gabepayne3",
@@ -190,39 +223,6 @@
             "author": {
                 "name": "zaccesss",
                 "url": "https://github.com/zaccesss"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/432915?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">The TT API does now have good support 🎉</p>\n<p dir=\"auto\">The guide should also talk about the sanitizer API, but that's not in this PR.</p>",
-            "url": "https://github.com/mdn/content/pull/46857",
-            "title": "Remove note about trusted type support",
-            "date_modified": "2026-12-04T19:01:29.000Z",
-            "date_published": "2026-12-04T18:51:08.000Z",
-            "author": {
-                "name": "wbamberg",
-                "url": "https://github.com/wbamberg"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/>\n\n<h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Chrome 151 desktop adds support for the <code class=\"notranslate\">aria-actions</code> attribute and the corresponding <code class=\"notranslate\">Element.ariaActionsElements</code> property; see <a href=\"https://chromestatus.com/feature/5161589307867136\" rel=\"nofollow\">https://chromestatus.com/feature/5161589307867136</a>.</p>\n<p dir=\"auto\">This PR documents both features.</p>\n\n<h3 dir=\"auto\">Motivation</h3>\n\n<h3 dir=\"auto\">Additional details</h3>\n\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n\n\n\n",
-            "url": "https://github.com/mdn/content/pull/46855",
-            "title": "Technical review: Document aria-actions",
-            "date_modified": "2026-12-05T00:42:32.000Z",
-            "date_published": "2026-12-04T18:09:34.000Z",
-            "author": {
-                "name": "chrisdavidmills",
-                "url": "https://github.com/chrisdavidmills"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/108879845?u=eeb9306682180ab80521c80fd8f46609fe3c6770&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">This PR was generated by <a href=\"https://github.com/mdn/content/actions/runs/47585792350\">this run</a> of the <a href=\"https://github.com/mdn/content/blob/main/.github/workflows/auto-cleanup-bot.yml\"><code class=\"notranslate\">auto-cleanup-bot</code></a> workflow.</p>\n<p dir=\"auto\">All issues were auto-fixed.</p>",
-            "url": "https://github.com/mdn/content/pull/46849",
-            "title": "fix: auto-cleanup by bot",
-            "date_modified": "2026-12-06T00:09:12.000Z",
-            "date_published": "2026-12-04T00:11:05.000Z",
-            "author": {
-                "name": "mdn-bot",
-                "url": "https://github.com/mdn-bot"
             }
         }
     ]
