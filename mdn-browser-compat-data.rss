@@ -2,11 +2,29 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-12-06T02:05:29.401Z</updated>
+    <updated>2026-12-06T11:04:51.920Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Correct desktop Safari support for interactive-widget]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31378</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31378"/>
+        <updated>2026-12-06T02:54:06.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/70092128?u=a16baca1e0f4d45139b86afd20b843769ce2e877&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Mark <code class="notranslate">interactive-widget</code> and its values unsupported in desktop Safari. Keep the existing 27.3 data on Safari for iOS explicitly so WebView on iOS keeps mirroring it.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">The <a href="https://github.com/WebKit/WebKit/commit/44ecc0e346943c08709fe264efac0f013da97543">WebKit feature flag</a> enables parsing on Cocoa, while the <a href="https://github.com/WebKit/WebKit/blob/44ecc0e346943c08709fe264efac0f013da97543/Source/WebKit/WebProcess/WebPage/Cocoa/WebPageCocoa.mm">WebKit viewport commit data</a> and <a href="https://github.com/WebKit/WebKit/blob/44ecc0e346943c08709fe264efac0f013da97543/Source/WebKit/UIProcess/API/ios/WKWebViewIOS.mm">keyboard viewport behavior</a> apply it on the iOS path. This follows the maintainer discussion in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6580414358" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31252" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/31252/hovercard" href="https://github.com/mdn/browser-compat-data/issues/31252">#31252</a>. The local data check verifies all four Safari and iOS entries. Scoped data lint, formatting and TypeScript passed.</p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #31252.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6580414358" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31252" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/31252/hovercard" href="https://github.com/mdn/browser-compat-data/issues/31252">#31252</a>.</p>]]></content>
+        <author>
+            <name>aslanmuradov</name>
+            <email>aslanmuradov@noreply.github.com</email>
+            <uri>https://github.com/aslanmuradov</uri>
+        </author>
+        <published>2026-12-06T02:53:32.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Add compatibility data for the `:host:has()` selector]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31377</id>
@@ -384,45 +402,5 @@ env(var(--name), 1em)
             <uri>https://github.com/pepelsbey</uri>
         </author>
         <published>2026-12-01T11:28:46.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[FF162 MouseEvent.button back and forward buttons fire events]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31326</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31326"/>
-        <updated>2026-12-01T10:55:47.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 fires <code class="notranslate">mousedown</code>, <code class="notranslate">mouseup</code> and <code class="notranslate">auxclick</code> events for the back (X1) and forward (X2) mouse buttons on desktop, with <code class="notranslate">button</code> set to <code class="notranslate">3</code> and <code class="notranslate">4</code>, in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2073171" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2073171</a></p>
-<p dir="auto">This now matches Chrome bhaviour.</p>
-<p dir="auto">Previously Firefox used these buttons for back/forward navigation without firing any event, so <code class="notranslate">button</code> was never <code class="notranslate">3</code> or <code class="notranslate">4</code>.<br>
-This sets Firefox to 162 for <code class="notranslate">api.MouseEvent.button</code>, with 1-161 as a partial implementation and a note.</p>
-<p dir="auto">Firefox for Android doesn't fire these events yet (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2094817" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2094817</a>) - added impl url for that case.</p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558783148" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46655" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46655/hovercard" href="https://github.com/mdn/content/issues/46655">mdn/content#46655</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-12-01T05:53:53.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add note about partitioned, ephemeral localStorage in Safari]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31313</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31313"/>
-        <updated>2026-11-30T04:50:53.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/53037469?v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Adds a Safari note to the <code class="notranslate">Window.localStorage</code> compatibility data: third-party <code class="notranslate">localStorage</code> is partitioned by the top-level site and made ephemeral, so it is not written to disk.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">WebKit's tracking prevention documentation states that third-party LocalStorage and IndexedDB are "partitioned per first-party website and also made ephemeral", and defines ephemeral storage as storage that does not persist to disk and goes away with the application:</p>
-<p dir="auto"><a href="https://webkit.org/tracking-prevention" rel="nofollow">https://webkit.org/tracking-prevention</a></p>
-<p dir="auto"><code class="notranslate">version_added</code> is unchanged at <code class="notranslate">4</code>, since that covers <code class="notranslate">localStorage</code> itself. The note describes the current Safari storage behavior only.</p>
-<p dir="auto">The separate 7-day cap on script-writable storage, which landed in Safari 13.1 and iOS 13.4, is deliberately not described here:</p>
-<p dir="auto"><a href="https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/" rel="nofollow">https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/</a></p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">Requested during the review of <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6676959558" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46749" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46749/hovercard" href="https://github.com/mdn/content/pull/46749">mdn/content#46749</a>, where the Web Storage pages were corrected to describe partitioning by the top-level site.</p>]]></content>
-        <author>
-            <name>AnghanTech</name>
-            <email>AnghanTech@noreply.github.com</email>
-            <uri>https://github.com/AnghanTech</uri>
-        </author>
-        <published>2026-11-30T04:50:16.000Z</published>
     </entry>
 </feed>
