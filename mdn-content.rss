@@ -2,11 +2,66 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-content.rss</id>
     <title>mdn/content update content</title>
-    <updated>2026-12-08T00:07:40.687Z</updated>
+    <updated>2026-12-08T11:26:54.030Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-content.rss"/>
     <subtitle>mdn/content update content on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[docs(http): fix COEP-Report-Only compat key and list in headers index]]></title>
+        <id>https://github.com/mdn/content/pull/46925</id>
+        <link href="https://github.com/mdn/content/pull/46925"/>
+        <updated>2026-12-08T04:56:55.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/97598943?u=cd9a00667ac696f00f22df916bc5609963b33f4f&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<ul dir="auto">
+<li>Update <code class="notranslate">browser-compat</code> on <code class="notranslate">Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy-Report-Only</code> from <code class="notranslate">http.headers.Cross-Origin-Embedder-Policy</code> to <code class="notranslate">http.headers.Cross-Origin-Embedder-Policy-Report-Only</code>.</li>
+<li>List <code class="notranslate">Cross-Origin-Embedder-Policy-Report-Only</code> under <code class="notranslate">## Security</code> on the HTTP headers index (<code class="notranslate">Web/HTTP/Reference/Headers</code>).</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">The <code class="notranslate">Cross-Origin-Embedder-Policy-Report-Only</code> page previously pointed at the <code class="notranslate">Cross-Origin-Embedder-Policy</code> BCD key, which displayed Firefox (<code class="notranslate">79</code>) and Safari (<code class="notranslate">15.2</code>) compatibility instead of the <code class="notranslate">http.headers.Cross-Origin-Embedder-Policy-Report-Only</code> BCD entry (where Firefox is currently unsupported and Safari added support in <code class="notranslate">16.4</code>). Listing it in <code class="notranslate">Web/HTTP/Reference/Headers</code> also completes the remaining task in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3045527567" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/39433" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/39433/hovercard" href="https://github.com/mdn/content/issues/39433">#39433</a> (<code class="notranslate">Cross-Origin-Embedder-Policy</code> already links to it under <code class="notranslate">See also</code>).</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li>BCD entry: <a href="https://github.com/mdn/browser-compat-data/blob/main/http/headers/Cross-Origin-Embedder-Policy-Report-Only.json"><code class="notranslate">http/headers/Cross-Origin-Embedder-Policy-Report-Only.json</code></a></li>
+<li>Local validation: <code class="notranslate">front-matter_linter.js</code>, <code class="notranslate">markdownlint-cli2</code> (<code class="notranslate">0</code> issues), <code class="notranslate">prettier -c</code>, and <code class="notranslate">cspell</code> (<code class="notranslate">0</code> issues) passed on both modified files.</li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #39433.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3045527567" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/39433" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/39433/hovercard" href="https://github.com/mdn/content/issues/39433">#39433</a></p>]]></content>
+        <author>
+            <name>abdul-karim-mia</name>
+            <email>abdul-karim-mia@noreply.github.com</email>
+            <uri>https://github.com/abdul-karim-mia</uri>
+        </author>
+        <published>2026-12-08T04:53:35.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Fix XRViewerPose.views iteration in WebXR examples]]></title>
+        <id>https://github.com/mdn/content/pull/46921</id>
+        <link href="https://github.com/mdn/content/pull/46921"/>
+        <updated>2026-12-08T02:24:01.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/156769598?u=9d7f0d340a98dd37fa13fd179c7ae9c6a8de41b9&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Fixes how five WebXR examples iterate over the views of an <code class="notranslate">XRViewerPose</code>:</p>
+<ul dir="auto">
+<li><code class="notranslate">XRWebGLBinding.getViewSubImage()</code>, <code class="notranslate">XRWebGLSubImage.colorTexture</code>, <code class="notranslate">XRWebGLSubImage.depthStencilTexture</code> and <code class="notranslate">XRWebGLSubImage.imageIndex</code> use <code class="notranslate">for (const view in xrViewerPose.views)</code>. Changed to <code class="notranslate">for...of</code>.</li>
+<li><code class="notranslate">XRRigidTransform.inverse</code> uses <code class="notranslate">for (const view of pose.view)</code>. Changed to <code class="notranslate">pose.views</code>.</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto"><code class="notranslate">XRViewerPose.views</code> is a <code class="notranslate">FrozenArray&lt;XRView&gt;</code>. <code class="notranslate">for...in</code> over an array yields the index strings (<code class="notranslate">"0"</code>, <code class="notranslate">"1"</code>), not <code class="notranslate">XRView</code> objects, so the examples pass a string to <code class="notranslate">getViewSubImage(layer, view)</code>, which takes an <code class="notranslate">XRView</code>. <code class="notranslate">pose.view</code> is <code class="notranslate">undefined</code>, so the <code class="notranslate">XRRigidTransform.inverse</code> example throws a <code class="notranslate">TypeError</code> (not iterable) before drawing anything. Readers who copy these loops get code that does not work.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li>WebXR Device API IDL: <code class="notranslate">interface XRViewerPose : XRPose { [SameObject] readonly attribute FrozenArray&lt;XRView&gt; views; };</code> (<a href="https://immersive-web.github.io/webxr/#xrviewerpose-interface" rel="nofollow">https://immersive-web.github.io/webxr/#xrviewerpose-interface</a>)</li>
+<li>WebXR Layers IDL: <code class="notranslate">XRWebGLSubImage getViewSubImage(XRProjectionLayer layer, XRView view);</code> (<a href="https://immersive-web.github.io/layers/#XRWebGLBindingtype" rel="nofollow">https://immersive-web.github.io/layers/#XRWebGLBindingtype</a>)</li>
+<li>Checked in Node that <code class="notranslate">for...in</code> over a frozen two-element array yields <code class="notranslate">"0"</code>, <code class="notranslate">"1"</code> and <code class="notranslate">for...of</code> yields the elements.</li>
+<li><code class="notranslate">prettier --check</code> (3.10.1) and <code class="notranslate">markdownlint-cli2</code> (0.24.2, repo config) pass on the five files. I did not run the full MDN build locally, and I did not run these examples on an XR device.</li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto">Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6847011428" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46895" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46895/hovercard" href="https://github.com/mdn/content/pull/46895">#46895</a> (fixes other WebXR examples, in the <code class="notranslate">XRInputSource</code> pages; no overlapping files).</p>]]></content>
+        <author>
+            <name>sonnypyo</name>
+            <email>sonnypyo@noreply.github.com</email>
+            <uri>https://github.com/sonnypyo</uri>
+        </author>
+        <published>2026-12-08T02:22:26.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[ci(build-content-and-diff): build PR base from merge commit parent]]></title>
         <id>https://github.com/mdn/content/pull/46918</id>
@@ -48,7 +103,7 @@
         <title type="html"><![CDATA[Improve default policy example]]></title>
         <id>https://github.com/mdn/content/pull/46913</id>
         <link href="https://github.com/mdn/content/pull/46913"/>
-        <updated>2026-12-07T19:11:35.000Z</updated>
+        <updated>2026-12-08T06:41:10.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/432915?v=4" width="64" height="64" alt=""/><br/><p dir="auto">Follow up to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6836998913" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46891" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46891/hovercard" href="https://github.com/mdn/content/pull/46891">#46891</a>.</p>
 <p dir="auto">I thought some of the wording was still a bit awkward:</p>
 <ul dir="auto">
@@ -125,32 +180,6 @@
             <uri>https://github.com/CYJienn</uri>
         </author>
         <published>2026-12-07T16:00:52.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Django tutorial: add early note recommending custom user model]]></title>
-        <id>https://github.com/mdn/content/pull/46906</id>
-        <link href="https://github.com/mdn/content/pull/46906"/>
-        <updated>2026-12-07T14:29:37.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/92342840?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Adds an early note about Django's recommendation to set up a custom user model before running the first database migration in:</p>
-<ul dir="auto">
-<li>Django Tutorial Part 2 (<code class="notranslate">skeleton_website/index.md</code>), right before the initial <code class="notranslate">makemigrations</code> / <code class="notranslate">migrate</code> step.</li>
-<li>Django Tutorial Part 3 (<code class="notranslate">models/index.md</code>), under "Designing the LocalLibrary models".</li>
-</ul>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">Currently, readers are only informed about Django's recommendation to configure a custom user model in Part 8 (Authentication), after database tables have already been created in Parts 2 and 3. Mentioning this early—before the first migration and during model design—matches Django's official guidance while keeping the LocalLibrary tutorial simple by continuing to use the built-in <code class="notranslate">User</code> model.</p>
-<h3 dir="auto">Additional details</h3>
-<ul dir="auto">
-<li>Official Django documentation reference: <a href="https://docs.djangoproject.com/en/6.1/topics/auth/customizing/#using-a-custom-user-model-when-starting-a-project" rel="nofollow">https://docs.djangoproject.com/en/6.1/topics/auth/customizing/#using-a-custom-user-model-when-starting-a-project</a></li>
-</ul>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #20125.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1355633995" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/20125" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/20125/hovercard" href="https://github.com/mdn/content/issues/20125">#20125</a></p>]]></content>
-        <author>
-            <name>skyboymi</name>
-            <email>skyboymi@noreply.github.com</email>
-            <uri>https://github.com/skyboymi</uri>
-        </author>
-        <published>2026-12-07T14:27:32.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[New pages: column- and row-rule-inset]]></title>
@@ -507,7 +536,7 @@ SyntaxError: Unexpected token <code class="notranslate">!</code>, expected the t
         <title type="html"><![CDATA[WebGL constants: correct WEBGL_compressed_texture_etc values]]></title>
         <id>https://github.com/mdn/content/pull/46892</id>
         <link href="https://github.com/mdn/content/pull/46892"/>
-        <updated>2026-12-07T04:43:37.000Z</updated>
+        <updated>2026-12-08T06:16:31.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/250858921?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
 <p dir="auto">Corrects the values of five <code class="notranslate">WEBGL_compressed_texture_etc</code> constants on the WebGL constants page, and reorders the rows to match the specification:</p>
 <markdown-accessiblity-table><table role="table">
@@ -635,7 +664,7 @@ SyntaxError: Unexpected token <code class="notranslate">!</code>, expected the t
         <title type="html"><![CDATA[SVG dominant-baseline: define text-bottom and document legacy aliases]]></title>
         <id>https://github.com/mdn/content/pull/46879</id>
         <link href="https://github.com/mdn/content/pull/46879"/>
-        <updated>2026-12-07T04:34:18.000Z</updated>
+        <updated>2026-12-08T07:17:29.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/250858921?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
 <p dir="auto">On the SVG <code class="notranslate">dominant-baseline</code> attribute page, the value table listed <code class="notranslate">text-bottom</code> and <code class="notranslate">text-top</code>, but the value definitions listed <code class="notranslate">text-after-edge</code> and <code class="notranslate">text-before-edge</code> and didn't define <code class="notranslate">text-bottom</code> at all. This PR adds <code class="notranslate">text-bottom</code> and <code class="notranslate">text-top</code> definitions that match the CSS <code class="notranslate">dominant-baseline</code> page. It also documents <code class="notranslate">text-after-edge</code> and <code class="notranslate">text-before-edge</code> as the legacy aliases they are in the spec, pointing readers to the compat table.</p>
 <h3 dir="auto">Motivation</h3>
@@ -657,7 +686,7 @@ SyntaxError: Unexpected token <code class="notranslate">!</code>, expected the t
         <title type="html"><![CDATA[filter, backdrop-filter: note that non-none values create a containing block]]></title>
         <id>https://github.com/mdn/content/pull/46878</id>
         <link href="https://github.com/mdn/content/pull/46878"/>
-        <updated>2026-12-07T14:38:24.000Z</updated>
+        <updated>2026-12-08T05:38:38.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/250858921?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
 <p dir="auto">Adds a note to the <code class="notranslate">filter</code> and <code class="notranslate">backdrop-filter</code> property pages explaining that a value other than <code class="notranslate">none</code> creates a stacking context and makes the element the containing block for its absolutely and fixed positioned descendants (except on the root element). The note links to "Identifying the containing block".</p>
 <h3 dir="auto">Motivation</h3>
@@ -680,7 +709,7 @@ SyntaxError: Unexpected token <code class="notranslate">!</code>, expected the t
         <title type="html"><![CDATA[NotRestoredReasonDetails.reason: list all blocking reasons from the spec]]></title>
         <id>https://github.com/mdn/content/pull/46877</id>
         <link href="https://github.com/mdn/content/pull/46877"/>
-        <updated>2026-12-07T04:34:00.000Z</updated>
+        <updated>2026-12-08T05:32:53.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/250858921?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
 <p dir="auto">Adds the full list of user agent-specific blocking reasons defined in the HTML specification to the <code class="notranslate">NotRestoredReasonDetails.reason</code> page, including the <code class="notranslate">sharedworker-message</code> and <code class="notranslate">sharedworker-with-no-active-client</code> values added in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3815793080" data-permission-text="Title is private" data-url="https://github.com/whatwg/html/issues/12086" data-hovercard-type="pull_request" data-hovercard-url="/whatwg/html/pull/12086/hovercard" href="https://github.com/whatwg/html/pull/12086">whatwg/html#12086</a>. <code class="notranslate">related-active-contents</code>, which is not in the spec, is kept as an example of a browser-specific reason.</p>
 <h3 dir="auto">Motivation</h3>
@@ -738,35 +767,5 @@ SyntaxError: Unexpected token <code class="notranslate">!</code>, expected the t
             <uri>https://github.com/Hariharan18092006</uri>
         </author>
         <published>2026-12-06T05:27:37.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Clarify Web Storage partitioning behavior]]></title>
-        <id>https://github.com/mdn/content/pull/46872</id>
-        <link href="https://github.com/mdn/content/pull/46872"/>
-        <updated>2026-12-05T23:49:39.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/135297197?u=4342b5648d78cf497ec894fd4dd054781626c7a4&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Clarify Web Storage scope and partitioning across the API overview, guide, and related Window pages.</p>
-<ul dir="auto">
-<li>Distinguish origin scoping from additional browser-dependent partitioning of cross-site iframe storage by top-level site.</li>
-<li>Clarify sessionStorage tab scope and possible session restoration, localStorage persistence limits, and storage event delivery only to contexts sharing a storage area.</li>
-</ul>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">Avoid presenting top-level-site partitioning as universal behavior, or implying that different origins in the same site share storage.</p>
-<h3 dir="auto">Additional details</h3>
-<ul dir="auto">
-<li><a href="https://storage.spec.whatwg.org/" rel="nofollow">Storage Standard</a></li>
-<li><a href="https://html.spec.whatwg.org/multipage/webstorage.html" rel="nofollow">HTML Web Storage</a></li>
-<li><a href="https://privacycg.github.io/storage-partitioning/" rel="nofollow">Storage Partitioning proposal</a></li>
-<li><a href="https://privacysandbox.google.com/cookies/storage-partitioning" rel="nofollow">Chrome storage partitioning</a></li>
-</ul>
-<p dir="auto">Checks run locally: markdownlint, Prettier, front-matter linter, filecheck, and git diff --check.</p>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #43255.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3994738752" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/43255" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/43255/hovercard" href="https://github.com/mdn/content/issues/43255">#43255</a></p>]]></content>
-        <author>
-            <name>Ryuto-dev</name>
-            <email>Ryuto-dev@noreply.github.com</email>
-            <uri>https://github.com/Ryuto-dev</uri>
-        </author>
-        <published>2026-12-05T23:48:08.000Z</published>
     </entry>
 </feed>
