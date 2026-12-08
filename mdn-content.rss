@@ -2,11 +2,507 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-content.rss</id>
     <title>mdn/content update content</title>
-    <updated>2026-12-07T10:40:54.514Z</updated>
+    <updated>2026-12-08T00:07:40.687Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-content.rss"/>
     <subtitle>mdn/content update content on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[ci(build-content-and-diff): build PR base from merge commit parent]]></title>
+        <id>https://github.com/mdn/content/pull/46918</id>
+        <link href="https://github.com/mdn/content/pull/46918"/>
+        <updated>2026-12-07T22:33:03.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/495429?u=9d0bf7e5c07194485c7f81827005599ecced9712&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Build the base side of the flaw and page comparison from the merge commit's first parent instead of <code class="notranslate">pull_request.base.sha</code>.</p>
+<ul dir="auto">
+<li>Fetch the merge commit with <code class="notranslate">fetch-depth: 2</code> and detach at <code class="notranslate">HEAD^1</code>.</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">Ensure the comparison contains only the PR's changes. <code class="notranslate">pull_request.base.sha</code> can be an older base branch tip than the one the merge commit was created from, so unrelated changes on <code class="notranslate">main</code> were counted as the PR's page changes and flaws.</p>
+<h3 dir="auto">Additional details</h3>
+<p dir="auto">For <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5962607294" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46225" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46225/hovercard" href="https://github.com/mdn/content/pull/46225">#46225</a>, the base SHA is <code class="notranslate">615796ca</code> (Oct 21) while the merge commit's parent is later, so the workflow reported +80 flaws. Rebuilding the merge parent and the merge commit locally shows no change in flaws. Most other large reported increases were the same drift; four PRs added small real increases.</p>
+<p dir="auto">The <a href="https://github.com/mdn/content/actions/runs/47934343713">first run on this PR</a> built the base from the merge commit's parent (<code class="notranslate">53e03280</code>) and reported 839 → 839 flaws. It also listed <code class="notranslate">en-us/index.json</code> as modified, although this PR changes no content.</p>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto">Related to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5817872625" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46114" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46114/hovercard" href="https://github.com/mdn/content/pull/46114">#46114</a>.</p>]]></content>
+        <author>
+            <name>caugner</name>
+            <email>caugner@noreply.github.com</email>
+            <uri>https://github.com/caugner</uri>
+        </author>
+        <published>2026-12-07T22:27:55.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Add <url-modifier> CSS type page]]></title>
+        <id>https://github.com/mdn/content/pull/46915</id>
+        <link href="https://github.com/mdn/content/pull/46915"/>
+        <updated>2026-12-07T21:33:10.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/1795135?u=8b4759f2d0964426ac6f2aeacf061ad1ee0e24db&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Covers integrity(), referrer-policy(), cross-origin() and param() modifiers.</p>]]></content>
+        <author>
+            <name>nt1m</name>
+            <email>nt1m@noreply.github.com</email>
+            <uri>https://github.com/nt1m</uri>
+        </author>
+        <published>2026-12-07T21:27:17.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Improve default policy example]]></title>
+        <id>https://github.com/mdn/content/pull/46913</id>
+        <link href="https://github.com/mdn/content/pull/46913"/>
+        <updated>2026-12-07T19:11:35.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/432915?v=4" width="64" height="64" alt=""/><br/><p dir="auto">Follow up to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6836998913" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46891" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46891/hovercard" href="https://github.com/mdn/content/pull/46891">#46891</a>.</p>
+<p dir="auto">I thought some of the wording was still a bit awkward:</p>
+<ul dir="auto">
+<li>"any injection sink" -&gt; "all injection sinks", "expect" -&gt; "accept"</li>
+<li>"The default policy" -&gt; The following code defines a default policy that"</li>
+</ul>
+<p dir="auto">Also explain what happens if the default policy is not defined, since that's the obvious question raised by "a <a href="https://pr46891.review.mdn.allizom.net/en-US/docs/Web/API/Trusted_Types_API#the_default_policy" rel="nofollow">default policy</a> will be used."</p>
+<p dir="auto">Also show the assignment code that results in this default policy being used, and what the result would be.</p>
+<p dir="auto">I don't love that this shows <code class="notranslate">TrustedScriptURL</code>, since <code class="notranslate">TrustedHTML</code> is much more likely to be implemented. But maybe it's good to show something different sometimes.</p>
+<p dir="auto">I don't understand where the spec defines what <code class="notranslate">type</code> and <code class="notranslate">sink</code> are. But I have tested this code and it does work (it is copied from the spec: <a href="https://w3c.github.io/trusted-types/dist/spec/#default-policy-hdr" rel="nofollow">https://w3c.github.io/trusted-types/dist/spec/#default-policy-hdr</a>).</p>]]></content>
+        <author>
+            <name>wbamberg</name>
+            <email>wbamberg@noreply.github.com</email>
+            <uri>https://github.com/wbamberg</uri>
+        </author>
+        <published>2026-12-07T19:09:55.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Update “Contribute a recipe” for in-page live samples]]></title>
+        <id>https://github.com/mdn/content/pull/46911</id>
+        <link href="https://github.com/mdn/content/pull/46911"/>
+        <updated>2026-12-07T19:05:55.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/105274?u=173310b843e2751843265438af8cfb79eda02039&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">The cookbook examples were moved from css-examples into the pages as live samples in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2652231804" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/36754" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/36754/hovercard" href="https://github.com/mdn/content/pull/36754">#36754</a>, but this page still tells contributors to add them to css-examples. Someone followed it recently: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6590883658" data-permission-text="Title is private" data-url="https://github.com/mdn/css-examples/issues/220" data-hovercard-type="pull_request" data-hovercard-url="/mdn/css-examples/pull/220/hovercard" href="https://github.com/mdn/css-examples/pull/220">mdn/css-examples#220</a>.</p>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto">Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2652231804" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/36754" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/36754/hovercard" href="https://github.com/mdn/content/pull/36754">#36754</a></p>]]></content>
+        <author>
+            <name>pepelsbey</name>
+            <email>pepelsbey@noreply.github.com</email>
+            <uri>https://github.com/pepelsbey</uri>
+        </author>
+        <published>2026-12-07T19:04:24.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Clarify border-radius shorthand and corner longhands]]></title>
+        <id>https://github.com/mdn/content/pull/46910</id>
+        <link href="https://github.com/mdn/content/pull/46910"/>
+        <updated>2026-12-07T16:24:01.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/178788739?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Clarify how two values in the <code class="notranslate">border-radius</code> shorthand map to corners, how a slash separates horizontal and vertical radii, and how the per-corner longhands handle two values.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">The rounded corners lesson introduces the shorthand and longhands together. Showing the two shorthand forms makes it easier for readers to choose the syntax that produces the corners they want.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li><a href="https://www.w3.org/TR/css-backgrounds-3/#border-radius" rel="nofollow">CSS Backgrounds and Borders Level 3, border-radius</a></li>
+<li>Verified the computed radii for <code class="notranslate">border-radius: 10px 20px</code> and <code class="notranslate">border-radius: 10px / 20px</code> in Chrome.</li>
+<li>MDN pre-commit checks passed.</li>
+</ul>]]></content>
+        <author>
+            <name>CYJienn</name>
+            <email>CYJienn@noreply.github.com</email>
+            <uri>https://github.com/CYJienn</uri>
+        </author>
+        <published>2026-12-07T16:00:55.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Correct the explanation of em units in text styling]]></title>
+        <id>https://github.com/mdn/content/pull/46909</id>
+        <link href="https://github.com/mdn/content/pull/46909"/>
+        <updated>2026-12-07T16:13:08.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/178788739?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Explain what <code class="notranslate">em</code> resolves against when used for <code class="notranslate">font-size</code> and for properties such as <code class="notranslate">padding</code>.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">The current explanation ties the unit to the width of a capital M. The updated wording gives readers the right basis for calculating both text size and spacing.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li><a href="https://www.w3.org/TR/css-values-4/#font-relative-lengths" rel="nofollow">CSS Values and Units Level 4, font-relative lengths</a></li>
+<li>Verified in Chrome that a child of a <code class="notranslate">20px</code> parent with <code class="notranslate">font-size: 1.5em</code> and <code class="notranslate">padding: 1em</code> computes to <code class="notranslate">30px</code> for both the font size and padding.</li>
+<li>MDN pre-commit checks passed.</li>
+</ul>]]></content>
+        <author>
+            <name>CYJienn</name>
+            <email>CYJienn@noreply.github.com</email>
+            <uri>https://github.com/CYJienn</uri>
+        </author>
+        <published>2026-12-07T16:00:52.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Django tutorial: add early note recommending custom user model]]></title>
+        <id>https://github.com/mdn/content/pull/46906</id>
+        <link href="https://github.com/mdn/content/pull/46906"/>
+        <updated>2026-12-07T14:29:37.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/92342840?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Adds an early note about Django's recommendation to set up a custom user model before running the first database migration in:</p>
+<ul dir="auto">
+<li>Django Tutorial Part 2 (<code class="notranslate">skeleton_website/index.md</code>), right before the initial <code class="notranslate">makemigrations</code> / <code class="notranslate">migrate</code> step.</li>
+<li>Django Tutorial Part 3 (<code class="notranslate">models/index.md</code>), under "Designing the LocalLibrary models".</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">Currently, readers are only informed about Django's recommendation to configure a custom user model in Part 8 (Authentication), after database tables have already been created in Parts 2 and 3. Mentioning this early—before the first migration and during model design—matches Django's official guidance while keeping the LocalLibrary tutorial simple by continuing to use the built-in <code class="notranslate">User</code> model.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li>Official Django documentation reference: <a href="https://docs.djangoproject.com/en/6.1/topics/auth/customizing/#using-a-custom-user-model-when-starting-a-project" rel="nofollow">https://docs.djangoproject.com/en/6.1/topics/auth/customizing/#using-a-custom-user-model-when-starting-a-project</a></li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #20125.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1355633995" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/20125" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/20125/hovercard" href="https://github.com/mdn/content/issues/20125">#20125</a></p>]]></content>
+        <author>
+            <name>skyboymi</name>
+            <email>skyboymi@noreply.github.com</email>
+            <uri>https://github.com/skyboymi</uri>
+        </author>
+        <published>2026-12-07T14:27:32.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[New pages: column- and row-rule-inset]]></title>
+        <id>https://github.com/mdn/content/pull/46905</id>
+        <link href="https://github.com/mdn/content/pull/46905"/>
+        <updated>2026-12-07T15:54:21.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/69888?v=4" width="64" height="64" alt=""/><br/><p dir="auto">This PR includes the creation of a two new property pages:</p>
+<ul dir="auto">
+<li>column-rule-inset</li>
+<li>row-rule-inset</li>
+</ul>
+<p dir="auto">Part of <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4718339915" data-permission-text="Title is private" data-url="https://github.com/openwebdocs/project/issues/238" data-hovercard-type="issue" data-hovercard-url="/openwebdocs/project/issues/238/hovercard" href="https://github.com/openwebdocs/project/issues/238">openwebdocs/project#238</a><br>
+The module page already links to these pages.</p>]]></content>
+        <author>
+            <name>estelle</name>
+            <email>estelle@noreply.github.com</email>
+            <uri>https://github.com/estelle</uri>
+        </author>
+        <published>2026-12-07T14:03:27.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[build(deps-dev): bump the npm-dev group with 3 updates]]></title>
+        <id>https://github.com/mdn/content/pull/46904</id>
+        <link href="https://github.com/mdn/content/pull/46904"/>
+        <updated>2026-12-07T14:02:50.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/in/29110?v=4" width="64" height="64" alt=""/><br/><p dir="auto">Bumps the npm-dev group with 3 updates: <a href="https://github.com/streetsidesoftware/cspell/tree/HEAD/packages/cspell">cspell</a>, <a href="https://github.com/taoqf/node-html-parser">node-html-parser</a> and <a href="https://github.com/prettier/prettier">prettier</a>.</p>
+<p dir="auto">Updates <code class="notranslate">cspell</code> from 10.6.0 to 10.7.0</p>
+<details>
+<summary>Release notes</summary>
+<p dir="auto"><em>Sourced from <a href="https://github.com/streetsidesoftware/cspell/releases">cspell's releases</a>.</em></p>
+<blockquote>
+<h2 dir="auto">v10.7.0</h2>
+<h2 dir="auto">Features</h2>
+
+<h3 dir="auto">feat: Specify multiple config files in the <code class="notranslate">check</code>, <code class="notranslate">trace</code>, <code class="notranslate">suggest</code>, and <code class="notranslate">dictionaries</code> commands (<a href="https://github.com/streetsidesoftware/cspell/tree/HEAD/packages/cspell/issues/9761">#9761</a>)</h3>
+<h2 dir="auto">Summary</h2>
+<p dir="auto"><code class="notranslate">cspell check</code>, <code class="notranslate">cspell trace</code>, <code class="notranslate">cspell suggest</code>, and <code class="notranslate">cspell dictionaries</code> now accept <code class="notranslate">--config</code> more than once, as <code class="notranslate">cspell lint</code> does. The files merge in the order given.</p>
+<h2 dir="auto">Feature</h2>
+<ul dir="auto">
+<li><code class="notranslate">-c, --config</code> can be repeated on <code class="notranslate">check</code>, <code class="notranslate">trace</code>, <code class="notranslate">suggest</code>, and <code class="notranslate">dictionaries</code>. Later files override earlier ones.</li>
+<li>The matching API functions in <code class="notranslate">cspell</code> accept a list of config files for <code class="notranslate">config</code>.</li>
+</ul>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cspell trace colour --config cspell.base.json --config ci/cspell.ci.json
+cspell check --config cspell.base.json --config ci/cspell.ci.json README.md"><pre class="notranslate">cspell trace colour --config cspell.base.json --config ci/cspell.ci.json
+cspell check --config cspell.base.json --config ci/cspell.ci.json README.md</pre></div>
+
+<ul dir="auto">
+<li>The named files load and merge the same way as for <code class="notranslate">cspell lint</code>.</li>
+<li>For <code class="notranslate">check</code>, the named files still replace the search for a config near the document, as a single <code class="notranslate">--config</code> does today.</li>
+</ul>
+
+<hr>
+
+
+<h3 dir="auto">feat: Specify multiple config files in the lint API (<a href="https://github.com/streetsidesoftware/cspell/tree/HEAD/packages/cspell/issues/9759">#9759</a>)</h3>
+<h2 dir="auto">Summary</h2>
+<p dir="auto">The <code class="notranslate">lint</code> API in <code class="notranslate">cspell</code> now takes a list of config files. Integrations that call the API, such as the GitHub Action, can get the same result as <code class="notranslate">cspell lint --config a.json --config b.json</code>. <code class="notranslate">cspell-lib</code> resolves and merges the list.</p>
+<h2 dir="auto">Feature</h2>
+<ul dir="auto">
+<li>The <code class="notranslate">config</code> option of the <code class="notranslate">lint</code> API accepts a list.
+<ul dir="auto">
+<li>Each entry is a file name or a config file object.</li>
+<li>The files merge in the order given. Later files override earlier ones.</li>
+</ul>
+</li>
+<li><code class="notranslate">cspell-lib</code> adds <code class="notranslate">resolveConfigFiles</code>, which resolves the imports of each config file and merges the results in order.</li>
+<li>The <code class="notranslate">cspell-lib</code> config loader has a matching <code class="notranslate">mergeConfigFilesWithImports</code> method.</li>
+</ul>
+
+</blockquote>
+<p dir="auto">... (truncated)</p>
+</details>
+<details>
+<summary>Changelog</summary>
+<p dir="auto"><em>Sourced from <a href="https://github.com/streetsidesoftware/cspell/blob/main/packages/cspell/CHANGELOG.md">cspell's changelog</a>.</em></p>
+<blockquote>
+<h2 dir="auto">v10.7.0 (2026-12-02)</h2>
+<h3 dir="auto">Features</h3>
+
+<h3 dir="auto">feat: Specify multiple config files in the <code class="notranslate">check</code>, <code class="notranslate">trace</code>, <code class="notranslate">suggest</code>, and <code class="notranslate">dictionaries</code> commands (<a href="https://redirect.github.com/streetsidesoftware/cspell/pull/9761">#9761</a>)</h3>
+<h2 dir="auto">Summary</h2>
+<p dir="auto"><code class="notranslate">cspell check</code>, <code class="notranslate">cspell trace</code>, <code class="notranslate">cspell suggest</code>, and <code class="notranslate">cspell dictionaries</code> now accept <code class="notranslate">--config</code> more than once, as <code class="notranslate">cspell lint</code> does. The files merge in the order given.</p>
+<h2 dir="auto">Feature</h2>
+<ul dir="auto">
+<li><code class="notranslate">-c, --config</code> can be repeated on <code class="notranslate">check</code>, <code class="notranslate">trace</code>, <code class="notranslate">suggest</code>, and <code class="notranslate">dictionaries</code>. Later files override earlier ones.</li>
+<li>The matching API functions in <code class="notranslate">cspell</code> accept a list of config files for <code class="notranslate">config</code>.</li>
+</ul>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cspell trace colour --config cspell.base.json --config ci/cspell.ci.json
+cspell check --config cspell.base.json --config ci/cspell.ci.json README.md"><pre class="notranslate">cspell trace colour --config cspell.base.json --config ci/cspell.ci.json
+cspell check --config cspell.base.json --config ci/cspell.ci.json README.md</pre></div>
+
+<ul dir="auto">
+<li>The named files load and merge the same way as for <code class="notranslate">cspell lint</code>.</li>
+<li>For <code class="notranslate">check</code>, the named files still replace the search for a config near the document, as a single <code class="notranslate">--config</code> does today.</li>
+</ul>
+
+<hr>
+
+
+<h3 dir="auto">feat: Specify multiple config files in the lint API (<a href="https://redirect.github.com/streetsidesoftware/cspell/pull/9759">#9759</a>)</h3>
+<h2 dir="auto">Summary</h2>
+<p dir="auto">The <code class="notranslate">lint</code> API in <code class="notranslate">cspell</code> now takes a list of config files. Integrations that call the API, such as the GitHub Action, can get the same result as <code class="notranslate">cspell lint --config a.json --config b.json</code>. <code class="notranslate">cspell-lib</code> resolves and merges the list.</p>
+<h2 dir="auto">Feature</h2>
+<ul dir="auto">
+<li>The <code class="notranslate">config</code> option of the <code class="notranslate">lint</code> API accepts a list.
+<ul dir="auto">
+<li>Each entry is a file name or a config file object.</li>
+<li>The files merge in the order given. Later files override earlier ones.</li>
+</ul>
+</li>
+<li><code class="notranslate">cspell-lib</code> adds <code class="notranslate">resolveConfigFiles</code>, which resolves the imports of each config file and merges the results in order.</li>
+</ul>
+
+</blockquote>
+<p dir="auto">... (truncated)</p>
+</details>
+<details>
+<summary>Commits</summary>
+<ul dir="auto">
+<li><a href="https://github.com/streetsidesoftware/cspell/commit/8fa4358f0a9140bd340f627e342c0e4a7428d49d"><code class="notranslate">8fa4358</code></a> v10.7.0</li>
+<li><a href="https://github.com/streetsidesoftware/cspell/commit/b97df15ab9ba467a6b63f62f664276fc822b57e8"><code class="notranslate">b97df15</code></a> chore: Prepare Release v10.7.0 (auto-deploy) (<a href="https://github.com/streetsidesoftware/cspell/tree/HEAD/packages/cspell/issues/9737">#9737</a>)</li>
+<li><a href="https://github.com/streetsidesoftware/cspell/commit/3e3ba7f331c190f5e0d422e2668733142c3220df"><code class="notranslate">3e3ba7f</code></a> fix: Keep <code class="notranslate">--exclude</code> globs relative to the current folder (<a href="https://github.com/streetsidesoftware/cspell/tree/HEAD/packages/cspell/issues/9776">#9776</a>)</li>
+<li><a href="https://github.com/streetsidesoftware/cspell/commit/e070906859ea7d28192e8b5abd29d0f08d52e39c"><code class="notranslate">e070906</code></a> refactor: Take a named parameter instead of destructuring it in four function...</li>
+<li><a href="https://github.com/streetsidesoftware/cspell/commit/8eb0f2df1c145f02fcbf9819b184de7cd1389353"><code class="notranslate">8eb0f2d</code></a> fix: Use <code class="notranslate">--show-context</code> for cached results (<a href="https://github.com/streetsidesoftware/cspell/tree/HEAD/packages/cspell/issues/9770">#9770</a>)</li>
+<li><a href="https://github.com/streetsidesoftware/cspell/commit/d282284b5f9cf2b6374b283211cee9a6d933c3fe"><code class="notranslate">d282284</code></a> fix: <code class="notranslate">cspell check</code> uses the same config files as <code class="notranslate">cspell lint</code> (<a href="https://github.com/streetsidesoftware/cspell/tree/HEAD/packages/cspell/issues/9767">#9767</a>)</li>
+<li><a href="https://github.com/streetsidesoftware/cspell/commit/31dfee6b614c061a9754319df8b4a4a945e54f4b"><code class="notranslate">31dfee6</code></a> refactor: Move the lint result conversion out of the cache code (<a href="https://github.com/streetsidesoftware/cspell/tree/HEAD/packages/cspell/issues/9768">#9768</a>)</li>
+<li><a href="https://github.com/streetsidesoftware/cspell/commit/0c046e0631d10b286d96cb651fb3d4e208605348"><code class="notranslate">0c046e0</code></a> feat: Specify multiple config files in the <code class="notranslate">check</code>, <code class="notranslate">trace</code>, <code class="notranslate">suggest</code>, and `...</li>
+<li><a href="https://github.com/streetsidesoftware/cspell/commit/36bfd52b35b858459c0fbebe5efafc7a42dfccaa"><code class="notranslate">36bfd52</code></a> fix: Use <code class="notranslate">cacheStrategy</code> from the config file when <code class="notranslate">--cache-strategy</code> isn't g...</li>
+<li><a href="https://github.com/streetsidesoftware/cspell/commit/1eff2e42a5492748975e8c7f6e55d595d929a388"><code class="notranslate">1eff2e4</code></a> fix: Don't reuse cached results between runs with different dictionary and fi...</li>
+<li>Additional commits viewable in <a href="https://github.com/streetsidesoftware/cspell/commits/v10.7.0/packages/cspell">compare view</a></li>
+</ul>
+</details>
+<br>
+<p dir="auto">Updates <code class="notranslate">node-html-parser</code> from 9.0.7 to 9.0.10</p>
+<details>
+<summary>Release notes</summary>
+<p dir="auto"><em>Sourced from <a href="https://github.com/taoqf/node-html-parser/releases">node-html-parser's releases</a>.</em></p>
+<blockquote>
+<h2 dir="auto">v9.0.10</h2>
+<h3 dir="auto"><a href="https://github.com/taoqf/node-html-parser/compare/v9.0.9...v9.0.10">9.0.10</a> (2026-12-03)</h3>
+<h3 dir="auto">Bug Fixes</h3>
+<ul dir="auto">
+<li>update repository URLs in package.json to correct references (<a href="https://github.com/taoqf/node-html-parser/commit/107a6bebd6e4b771c108711db6996f935f0871dd">107a6be</a>)</li>
+</ul>
+</blockquote>
+</details>
+<details>
+<summary>Changelog</summary>
+<p dir="auto"><em>Sourced from <a href="https://github.com/taoqf/node-html-parser/blob/main/CHANGELOG.md">node-html-parser's changelog</a>.</em></p>
+<blockquote>
+<h3 dir="auto"><a href="https://github.com/taoqf/node-html-parser/compare/v9.0.9...v9.0.10">9.0.10</a> (2026-12-03)</h3>
+<h3 dir="auto">Bug Fixes</h3>
+<ul dir="auto">
+<li>update repository URLs in package.json to correct references (<a href="https://github.com/taoqf/node-html-parser/commit/107a6bebd6e4b771c108711db6996f935f0871dd">107a6be</a>)</li>
+</ul>
+<h3 dir="auto"><a href="https://github.com/taoqf/node-fast-html-parser/compare/v9.0.8...v9.0.9">9.0.9</a> (2026-12-03)</h3>
+<h3 dir="auto">Bug Fixes</h3>
+<ul dir="auto">
+<li>change publish flow to iodc (<a href="https://github.com/taoqf/node-fast-html-parser/commit/4224c7e53018d4ea8ffbabcd6510e82f79217fc8">4224c7e</a>)</li>
+<li>update publish workflow and release guide for OIDC support (<a href="https://github.com/taoqf/node-fast-html-parser/commit/46e0492343db320d0200706bf71f45eb328bf048">46e0492</a>)</li>
+</ul>
+<h3 dir="auto"><a href="https://github.com/taoqf/node-fast-html-parser/compare/v9.0.7...v9.0.8">9.0.8</a> (2026-12-03)</h3>
+<h3 dir="auto">Bug Fixes</h3>
+<ul dir="auto">
+<li>case-insensitive removeAttribute and id sync (<a href="https://github.com/taoqf/node-fast-html-parser/commit/0ae2f36d52ad44af7726adac18148b54ea7f7a84">0ae2f36</a>)</li>
+<li>do not decode entities in script and style text (<a href="https://github.com/taoqf/node-fast-html-parser/commit/61189c1755235d0a919b95ea649e347fba3d9a23">61189c1</a>)</li>
+<li>do not decode entities in the text of script and style (<a href="https://github.com/taoqf/node-fast-html-parser/commit/09ad85d3a9607fd3b529dc143e671cbcacfd5155">09ad85d</a>)</li>
+<li>keep classList in sync with the class attribute (<a href="https://github.com/taoqf/node-fast-html-parser/commit/0236faf9d1b82fe52840a5a4750c6ed6eb302920">0236faf</a>)</li>
+</ul>
+</blockquote>
+</details>
+<details>
+<summary>Commits</summary>
+<ul dir="auto">
+<li><a href="https://github.com/taoqf/node-html-parser/commit/0c370f5e8f2995692ef72f1e299ec1baae1b9803"><code class="notranslate">0c370f5</code></a> chore(release): 9.0.10</li>
+<li><a href="https://github.com/taoqf/node-html-parser/commit/107a6bebd6e4b771c108711db6996f935f0871dd"><code class="notranslate">107a6be</code></a> fix: update repository URLs in package.json to correct references</li>
+<li><a href="https://github.com/taoqf/node-html-parser/commit/202aa3264a6bcbd96013ed87956c7ab4de3cef26"><code class="notranslate">202aa32</code></a> chore(release): 9.0.9</li>
+<li><a href="https://github.com/taoqf/node-html-parser/commit/6aba224e2cfb8360cc5655aae0f1b5a5bc1b02ea"><code class="notranslate">6aba224</code></a> Merge branch 'main' of github.com:taoqf/node-html-parser</li>
+<li><a href="https://github.com/taoqf/node-html-parser/commit/8b9c0eb421c945242a989ac19cc4b210e4598add"><code class="notranslate">8b9c0eb</code></a> Merge pull request <a href="https://redirect.github.com/taoqf/node-html-parser/issues/343">#343</a> from taoqf/fix--publish-by-workflow</li>
+<li><a href="https://github.com/taoqf/node-html-parser/commit/f60d9036e267770fd3ab4d211f3440ebbec77d73"><code class="notranslate">f60d903</code></a> Merge branches 'fix--publish-by-workflow' and 'main' of github.com:taoqf/node...</li>
+<li><a href="https://github.com/taoqf/node-html-parser/commit/46e0492343db320d0200706bf71f45eb328bf048"><code class="notranslate">46e0492</code></a> fix: update publish workflow and release guide for OIDC support</li>
+<li><a href="https://github.com/taoqf/node-html-parser/commit/0319ddd8b648543929b4cd14c9c725b4e17ec9cb"><code class="notranslate">0319ddd</code></a> Merge pull request <a href="https://redirect.github.com/taoqf/node-html-parser/issues/342">#342</a> from taoqf/fix--publish-by-workflow</li>
+<li><a href="https://github.com/taoqf/node-html-parser/commit/4224c7e53018d4ea8ffbabcd6510e82f79217fc8"><code class="notranslate">4224c7e</code></a> fix: change publish flow to iodc</li>
+<li><a href="https://github.com/taoqf/node-html-parser/commit/6349597fd537cf07ce62caf229dac58ac7985891"><code class="notranslate">6349597</code></a> change publish flow to iodc</li>
+<li>Additional commits viewable in <a href="https://github.com/taoqf/node-html-parser/compare/v9.0.7...v9.0.10">compare view</a></li>
+</ul>
+</details>
+<details>
+<summary>Maintainer changes</summary>
+<p dir="auto">This version was pushed to npm by <a href="https://www.npmjs.com/~GitHub%20Actions" rel="nofollow">GitHub Actions</a>, a new releaser for node-html-parser since your current version.</p>
+</details>
+<br>
+<p dir="auto">Updates <code class="notranslate">prettier</code> from 3.10.1 to 3.10.2</p>
+<details>
+<summary>Release notes</summary>
+<p dir="auto"><em>Sourced from <a href="https://github.com/prettier/prettier/releases">prettier's releases</a>.</em></p>
+<blockquote>
+<h2 dir="auto">3.10.2</h2>
+<ul dir="auto">
+<li>Flow: Support definite assignment assertions in Flow (<a href="https://redirect.github.com/prettier/prettier/pull/20657">prettier/prettier#20657</a> by <a href="https://github.com/noschiff"><code class="notranslate">@​noschiff</code></a>)</li>
+<li>JavaScript: Fix missing semicolon after prettier-ignored class property (<a href="https://redirect.github.com/prettier/prettier/pull/20557">prettier/prettier#20557</a> by <a href="https://github.com/kovsu"><code class="notranslate">@​kovsu</code></a>)</li>
+<li>Miscellaneous: Do not infer .eslintrc as YAML (<a href="https://redirect.github.com/prettier/prettier/pull/20596">prettier/prettier#20596</a> by <a href="https://github.com/aloneangel45"><code class="notranslate">@​aloneangel45</code></a>)</li>
+</ul>
+<p dir="auto">🔗 <a href="https://github.com/prettier/prettier/blob/3.10.2/CHANGELOG.md#3102">Changelog</a></p>
+</blockquote>
+</details>
+<details>
+<summary>Changelog</summary>
+<p dir="auto"><em>Sourced from <a href="https://github.com/prettier/prettier/blob/main/CHANGELOG.md">prettier's changelog</a>.</em></p>
+<blockquote>
+<h1 dir="auto">3.10.2</h1>
+<p dir="auto"><a href="https://github.com/prettier/prettier/compare/3.10.1...3.10.2">diff</a></p>
+<h4 dir="auto">JavaScript: Fix missing semicolon after <code class="notranslate">prettier-ignore</code>d class property (<a href="https://redirect.github.com/prettier/prettier/pull/20557">#20557</a> by <a href="https://github.com/kovsu"><code class="notranslate">@​kovsu</code></a>)</h4>
+
+<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="// Input
+class C {
+  // prettier-ignore
+  property
+}
+// Prettier 3.10.1
+class C {
+// prettier-ignore
+property
+}
+// Prettier 3.10.2
+class C {
+// prettier-ignore
+property;
+}"><pre class="notranslate"><span class="pl-c">// Input</span>
+<span class="pl-k">class</span> <span class="pl-v">C</span> <span class="pl-kos">{</span>
+  <span class="pl-c">// prettier-ignore</span>
+  <span class="pl-c1">property</span>
+<span class="pl-kos">}</span>
+<span class="pl-c">// Prettier 3.10.1</span>
+<span class="pl-k">class</span> <span class="pl-v">C</span> <span class="pl-kos">{</span>
+<span class="pl-c">// prettier-ignore</span>
+<span class="pl-c1">property</span>
+<span class="pl-kos">}</span>
+<span class="pl-c">// Prettier 3.10.2</span>
+<span class="pl-k">class</span> <span class="pl-v">C</span> <span class="pl-kos">{</span>
+<span class="pl-c">// prettier-ignore</span>
+<span class="pl-c1">property</span><span class="pl-kos">;</span>
+<span class="pl-kos">}</span></pre></div><p dir="auto"></p>
+<h4 dir="auto">Miscellaneous: Do not infer <code class="notranslate">.eslintrc</code> as YAML (<a href="https://redirect.github.com/prettier/prettier/pull/20596">#20596</a> by <a href="https://github.com/aloneangel45"><code class="notranslate">@​aloneangel45</code></a>)</h4>
+<div class="highlight highlight-text-shell-session notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="prettier --file-info .eslintrc
+Prettier 3.10
+{ &quot;ignored&quot;: false, &quot;inferredParser&quot;: &quot;yaml&quot; }
+// Prettier 3.10.2
+{ &quot;ignored&quot;: false, &quot;inferredParser&quot;: null }"><pre class="notranslate"><span class="pl-c1">prettier --file-info .eslintrc</span>
+<span class="pl-c1">Prettier 3.10</span>
+<span class="pl-c1">{ "ignored": false, "inferredParser": "yaml" }</span>
+<span class="pl-c1">// Prettier 3.10.2</span>
+<span class="pl-c1">{ "ignored": false, "inferredParser": null }</span></pre></div><p dir="auto"></p>
+<h4 dir="auto">Flow: Support definite assignment assertions in Flow (<a href="https://redirect.github.com/prettier/prettier/pull/20657">#20657</a> by <a href="https://github.com/noschiff"><code class="notranslate">@​noschiff</code></a>)</h4>
+
+<pre lang="flow" class="notranslate"><code class="notranslate">// Input
+let count  !:number;
+class Box { value !: number }
+<p dir="auto">// Prettier 3.10.1<br>
+SyntaxError: Unexpected token <code class="notranslate">!</code>, expected the token <code class="notranslate">;</code> (1:12)</p>
+</code><p dir="auto"><code class="notranslate">&lt;/tr&gt;&lt;/table&gt;<br>
+</code></p></pre><p dir="auto"></p>
+</blockquote>
+<p dir="auto">... (truncated)</p>
+</details>
+<details>
+<summary>Commits</summary>
+<ul dir="auto">
+<li><a href="https://github.com/prettier/prettier/commit/8a71c996df67a1d16d0471c5c0c94f70fb55fdc6"><code class="notranslate">8a71c99</code></a> Release 3.10.2</li>
+<li><a href="https://github.com/prettier/prettier/commit/2b7a511fbc3b378bfb06beb069f7ada410324bfe"><code class="notranslate">2b7a511</code></a> Update flow-parser to v0.343.0</li>
+<li><a href="https://github.com/prettier/prettier/commit/ebd1bb1fd21d7ffa45e48ccf95027e487cebed03"><code class="notranslate">ebd1bb1</code></a> Add tests for Flow definite assignment assertions (<a href="https://redirect.github.com/prettier/prettier/issues/20657">#20657</a>)</li>
+<li><a href="https://github.com/prettier/prettier/commit/61b7f0d7166a4f70081d368674bc240a40dcc5e1"><code class="notranslate">61b7f0d</code></a> Do not infer <code class="notranslate">.eslintrc</code> as YAML (<a href="https://redirect.github.com/prettier/prettier/issues/20596">#20596</a>)</li>
+<li><a href="https://github.com/prettier/prettier/commit/e517811aeb8e2ac63f3b53362f94ee9be5dfa2de"><code class="notranslate">e517811</code></a> Print semicolon after Flow abstract methods (<a href="https://redirect.github.com/prettier/prettier/issues/20553">#20553</a>)</li>
+<li><a href="https://github.com/prettier/prettier/commit/bd76bd339946ed8f08c61b125adfddfab9443fd4"><code class="notranslate">bd76bd3</code></a> Fix missing semicolon after <code class="notranslate">prettier-ignore</code>d class property (<a href="https://redirect.github.com/prettier/prettier/issues/20557">#20557</a>)</li>
+<li><a href="https://github.com/prettier/prettier/commit/adb0fb561410105779bcecf17e4515f9fbc2af22"><code class="notranslate">adb0fb5</code></a> Remove <code class="notranslate">@prettier/plugin-hermes</code> (<a href="https://redirect.github.com/prettier/prettier/issues/20506">#20506</a>)</li>
+<li><a href="https://github.com/prettier/prettier/commit/e49ef73c556f11ccaec5fe68abc7502553e345dc"><code class="notranslate">e49ef73</code></a> Bump Prettier dependency to 3.10.1</li>
+<li><a href="https://github.com/prettier/prettier/commit/c263dba9d58aa2bc9000b8537cd84b4859d1ebe9"><code class="notranslate">c263dba</code></a> Clean changelog_unreleased</li>
+<li>See full diff in <a href="https://github.com/prettier/prettier/compare/3.10.1...3.10.2">compare view</a></li>
+</ul>
+</details>
+<br>
+<details>
+<summary>Most Recent Ignore Conditions Applied to This Pull Request</summary>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Dependency Name</th>
+<th>Ignore Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prettier</td>
+<td>[&gt;= 3.9.7.a, &lt; 3.9.8]</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+</details>
+<p dir="auto">Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting <code class="notranslate">@dependabot rebase</code>.</p>
+<hr>
+<details>
+<summary>Dependabot commands and options</summary>
+<br>
+<p dir="auto">You can trigger Dependabot actions by commenting on this PR:</p>
+<ul dir="auto">
+<li><code class="notranslate">@dependabot rebase</code> will rebase this PR</li>
+<li><code class="notranslate">@dependabot recreate</code> will recreate this PR, overwriting any edits that have been made to it</li>
+<li><code class="notranslate">@dependabot show &lt;dependency name&gt; ignore conditions</code> will show all of the ignore conditions of the specified dependency</li>
+<li><code class="notranslate">@dependabot ignore &lt;dependency name&gt; major version</code> will close this group update PR and stop Dependabot creating any more for the specific dependency's major version (unless you unignore this specific dependency's major version or upgrade to it yourself)</li>
+<li><code class="notranslate">@dependabot ignore &lt;dependency name&gt; minor version</code> will close this group update PR and stop Dependabot creating any more for the specific dependency's minor version (unless you unignore this specific dependency's minor version or upgrade to it yourself)</li>
+<li><code class="notranslate">@dependabot ignore &lt;dependency name&gt;</code> will close this group update PR and stop Dependabot creating any more for the specific dependency (unless you unignore this specific dependency or upgrade to it yourself)</li>
+<li><code class="notranslate">@dependabot unignore &lt;dependency name&gt;</code> will remove all of the ignore conditions of the specified dependency</li>
+<li><code class="notranslate">@dependabot unignore &lt;dependency name&gt; &lt;ignore condition&gt;</code> will remove the ignore condition of the specified dependency and ignore conditions</li>
+</ul>
+</details>]]></content>
+        <author>
+            <name>dependabot</name>
+            <email>dependabot@noreply.github.com</email>
+            <uri>https://github.com/apps/dependabot</uri>
+        </author>
+        <published>2026-12-07T14:02:27.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Fix XRInputSource code examples]]></title>
+        <id>https://github.com/mdn/content/pull/46895</id>
+        <link href="https://github.com/mdn/content/pull/46895"/>
+        <updated>2026-12-07T13:25:19.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/156769598?u=9d7f0d340a98dd37fa13fd179c7ae9c6a8de41b9&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Fixes code examples on five WebXR pages that fail if copied:</p>
+<ul dir="auto">
+<li><code class="notranslate">XRInputSource.targetRayMode</code> and <code class="notranslate">targetRaySpace</code>: the loop calls <code class="notranslate">session.getInputSources()</code>, which is not part of the API (the attribute is <code class="notranslate">XRSession.inputSources</code>), and the body uses an undefined <code class="notranslate">inputSource</code> where the loop variable is <code class="notranslate">source</code>.</li>
+<li><code class="notranslate">XRInputSource.handedness</code>: same undefined <code class="notranslate">inputSource</code>.</li>
+<li><code class="notranslate">XRInputSource.gripSpace</code>: <code class="notranslate">for...in</code> over <code class="notranslate">inputSources</code> yields index strings, so <code class="notranslate">source.gripSpace</code> is always <code class="notranslate">undefined</code>. Changed to <code class="notranslate">for...of</code>. Also fixes "In tis example" in the sentence above it.</li>
+<li>Inputs and input sources guide: <code class="notranslate">xrSession.inputSources.find(...)</code>. <code class="notranslate">XRInputSourceArray</code> is not an <code class="notranslate">Array</code> and has no <code class="notranslate">find()</code>, so the example now converts it with <code class="notranslate">Array.from()</code> first.</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">Readers copy these snippets. As written, four of them throw (<code class="notranslate">getInputSources is not a function</code>, <code class="notranslate">inputSource is not defined</code>, <code class="notranslate">find is not a function</code>) and the <code class="notranslate">gripSpace</code> one silently renders nothing.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li>WebXR IDL: <code class="notranslate">XRSession</code> has <code class="notranslate">[SameObject] readonly attribute XRInputSourceArray inputSources;</code>, and <code class="notranslate">XRInputSourceArray</code> is <code class="notranslate">iterable&lt;XRInputSource&gt;</code> with <code class="notranslate">length</code> and an indexed getter only: <a href="https://immersive-web.github.io/webxr/#xrinputsourcearray-interface" rel="nofollow">https://immersive-web.github.io/webxr/#xrinputsourcearray-interface</a></li>
+<li>Checked in Chromium: <code class="notranslate">XRInputSourceArray.prototype</code> has <code class="notranslate">entries</code>, <code class="notranslate">keys</code>, <code class="notranslate">values</code>, <code class="notranslate">forEach</code> and <code class="notranslate">length</code>; <code class="notranslate">'getInputSources' in XRSession.prototype</code> is <code class="notranslate">false</code>.</li>
+<li>Prettier passes on the five files.</li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto">None found.</p>]]></content>
+        <author>
+            <name>sonnypyo</name>
+            <email>sonnypyo@noreply.github.com</email>
+            <uri>https://github.com/sonnypyo</uri>
+        </author>
+        <published>2026-12-07T13:23:52.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[WebGL constants: correct WEBGL_compressed_texture_etc values]]></title>
         <id>https://github.com/mdn/content/pull/46892</id>
@@ -65,42 +561,6 @@
         <published>2026-12-07T04:42:09.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Fix the sentence about enforced injection sinks in TrustedTypePolicyFactory.createPolicy()]]></title>
-        <id>https://github.com/mdn/content/pull/46891</id>
-        <link href="https://github.com/mdn/content/pull/46891"/>
-        <updated>2026-12-07T02:59:10.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/52491201?u=b42786e44b729e060623dfa59f38369927cdb787&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">This PR makes a small fix to one sentence in the "Creating a default policy" example on <code class="notranslate">TrustedTypePolicyFactory.createPolicy()</code>.</p>
-<p dir="auto">Currently it reads:</p>
-<blockquote>
-<p dir="auto">…with the <code class="notranslate">require-trusted-types-for</code> directive set to <code class="notranslate">script</code>, any injection script that accepts a script expects a Trusted Type object.</p>
-</blockquote>
-<p dir="auto">With this change, it reads:</p>
-<blockquote>
-<p dir="auto">…with the <code class="notranslate">require-trusted-types-for</code> directive set to <code class="notranslate">'script'</code>, any injection sink expects a Trusted Type object.</p>
-</blockquote>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">I think "injection script" was meant to be "injection sink". That's the term the <a href="https://github.com/mdn/content/blob/1529219f77173c07df568b8aa55caab4ae1f3cce/files/en-us/web/api/trusted_types_api/index.md?plain=1#L15">Trusted Types API overview</a> uses, and the same section on this page also says "injection sink" two lines below.</p>
-<p dir="auto">While fixing this, I also noticed that "that accepts a script" could suggest only script sinks are affected. In fact, <code class="notranslate">require-trusted-types-for 'script'</code> applies to HTML sinks such as <code class="notranslate">innerHTML</code> as well:</p>
-<ul dir="auto">
-<li>The <a href="https://w3c.github.io/trusted-types/dist/spec/#dom-xss-injection-sinks" rel="nofollow">Trusted Types spec</a> says that DOM XSS injection sinks "also include HTML parsing sinks", and that they are guarded by the sink group named <code class="notranslate">'script'</code></li>
-<li>The overview's <a href="https://github.com/mdn/content/blob/1529219f77173c07df568b8aa55caab4ae1f3cce/files/en-us/web/api/trusted_types_api/index.md?plain=1#L78-L85">Using a CSP to enforce trusted types</a> section shows <code class="notranslate">innerHTML</code> throwing a <code class="notranslate">TypeError</code> under this directive</li>
-</ul>
-<p dir="auto">Lastly, the directive value is a quoted keyword, so I changed <code class="notranslate">script</code> to <code class="notranslate">'script'</code> to match the <a href="https://w3c.github.io/trusted-types/dist/spec/#require-trusted-types-for-csp-directive" rel="nofollow">spec's grammar</a> and the <a href="https://github.com/mdn/content/blob/1529219f77173c07df568b8aa55caab4ae1f3cce/files/en-us/web/http/reference/headers/content-security-policy/require-trusted-types-for/index.md?plain=1#L18-L21"><code class="notranslate">require-trusted-types-for</code></a> page.</p>
-<p dir="auto">I found this while translating the page into Japanese. The Japanese version had followed "injection script" word for word, and it read as if a script were being injected.</p>
-<h3 dir="auto">Additional details</h3>
-<p dir="auto">This sentence has been the same since the page was added in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="832962101" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/3192" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/3192/hovercard" href="https://github.com/mdn/content/pull/3192">#3192</a>, and "injection script" doesn't appear anywhere else in the repository.</p>
-<p dir="auto">Thank you for taking a look!</p>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto">Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="832962101" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/3192" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/3192/hovercard" href="https://github.com/mdn/content/pull/3192">#3192</a></p>]]></content>
-        <author>
-            <name>kumability</name>
-            <email>kumability@noreply.github.com</email>
-            <uri>https://github.com/kumability</uri>
-        </author>
-        <published>2026-12-07T02:55:54.000Z</published>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[DOMMatrixReadOnly: fix the output in the toFloat32Array() and toFloat64Array() examples]]></title>
         <id>https://github.com/mdn/content/pull/46889</id>
         <link href="https://github.com/mdn/content/pull/46889"/>
@@ -122,32 +582,6 @@
             <uri>https://github.com/xhusnain</uri>
         </author>
         <published>2026-12-07T02:47:33.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[webRequest.HttpHeaders: document duplicate header name behavior]]></title>
-        <id>https://github.com/mdn/content/pull/46884</id>
-        <link href="https://github.com/mdn/content/pull/46884"/>
-        <updated>2026-12-07T08:59:15.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/250858921?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Adds a "Duplicate header names" section to the <code class="notranslate">webRequest.HttpHeaders</code> page explaining how Chrome, Firefox, and Safari handle multiple HTTP header fields that share the same <code class="notranslate">name</code>.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">The page previously did not clarify whether <code class="notranslate">name</code> values in a <code class="notranslate">webRequest.HttpHeaders</code> array are unique. Because HTTP responses can repeat headers (such as <code class="notranslate">Set-Cookie</code>), extension authors need to know that Chrome keeps separate array entries while Firefox and Safari deduplicate header names by joining their values.</p>
-<h3 dir="auto">Additional details</h3>
-<p dir="auto">Verified against browser behavior and source code:</p>
-<ul dir="auto">
-<li>Chromium (<code class="notranslate">extensions/browser/api/web_request/web_request_event_details.cc</code>) enumerates raw header lines via <code class="notranslate">EnumerateHeaderLines</code> and appends a separate object per header line.</li>
-<li>Firefox (<code class="notranslate">netwerk/protocol/http/nsHttpHeaderArray.h</code> <code class="notranslate">MergeHeader</code>) merges duplicate headers with <code class="notranslate">", "</code>, except <code class="notranslate">Set-Cookie</code>, <code class="notranslate">WWW-Authenticate</code>, and <code class="notranslate">Proxy-Authenticate</code>, which are joined with <code class="notranslate">"\n"</code>.</li>
-<li>Safari merges duplicate header values with a comma.</li>
-</ul>
-<p dir="auto">Verified formatting, front-matter, markdownlint, and cspell locally with zero issues.</p>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #46472.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6314069197" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46472" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46472/hovercard" href="https://github.com/mdn/content/issues/46472">#46472</a></p>]]></content>
-        <author>
-            <name>chandak-Shubham</name>
-            <email>chandak-Shubham@noreply.github.com</email>
-            <uri>https://github.com/chandak-Shubham</uri>
-        </author>
-        <published>2026-12-06T11:12:42.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[importmap: document dynamic script insertion]]></title>
@@ -173,34 +607,10 @@
         <published>2026-12-06T11:11:55.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Text styling: remove broken cssfontstack link and add font-stacks resource]]></title>
-        <id>https://github.com/mdn/content/pull/46882</id>
-        <link href="https://github.com/mdn/content/pull/46882"/>
-        <updated>2026-12-06T11:12:46.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/250858921?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Removes the note linking to the broken <code class="notranslate">cssfontstack.com</code> site from the "Fundamental text and font styling" article and adds a link to <a href="https://susnet.co.uk/resources/font-stacks/" rel="nofollow">Font stacks &amp; fallback checker</a> in the "See also" section of the "Web fonts" guide.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto"><code class="notranslate">cssfontstack.com</code> no longer resolves, leaving learners with a dead link in the web-safe fonts section. Moving the replacement font-stack resource to the "See also" section of the web fonts guide follows the maintainer triage guidance in the issue.</p>
-<h3 dir="auto">Additional details</h3>
-<ul dir="auto">
-<li>Verified <code class="notranslate">https://susnet.co.uk/resources/font-stacks/</code> returns HTTP 200.</li>
-<li>Checked formatting, front-matter, markdownlint, and cspell locally with zero issues.</li>
-<li>cc <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/chrisdavidmills/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/chrisdavidmills">@chrisdavidmills</a></li>
-</ul>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #46760.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6687774485" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46760" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46760/hovercard" href="https://github.com/mdn/content/issues/46760">#46760</a></p>]]></content>
-        <author>
-            <name>chandak-Shubham</name>
-            <email>chandak-Shubham@noreply.github.com</email>
-            <uri>https://github.com/chandak-Shubham</uri>
-        </author>
-        <published>2026-12-06T11:11:33.000Z</published>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Fix preposition errors in Closures guide]]></title>
         <id>https://github.com/mdn/content/pull/46881</id>
         <link href="https://github.com/mdn/content/pull/46881"/>
-        <updated>2026-12-06T10:59:53.000Z</updated>
+        <updated>2026-12-07T22:25:54.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/140956295?v=4" width="64" height="64" alt=""/><br/>
 
 <h3 dir="auto">Description</h3>
@@ -247,7 +657,7 @@
         <title type="html"><![CDATA[filter, backdrop-filter: note that non-none values create a containing block]]></title>
         <id>https://github.com/mdn/content/pull/46878</id>
         <link href="https://github.com/mdn/content/pull/46878"/>
-        <updated>2026-12-07T04:36:24.000Z</updated>
+        <updated>2026-12-07T14:38:24.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/250858921?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
 <p dir="auto">Adds a note to the <code class="notranslate">filter</code> and <code class="notranslate">backdrop-filter</code> property pages explaining that a value other than <code class="notranslate">none</code> creates a stacking context and makes the element the containing block for its absolutely and fixed positioned descendants (except on the root element). The note links to "Identifying the containing block".</p>
 <h3 dir="auto">Motivation</h3>
@@ -313,7 +723,7 @@
         <title type="html"><![CDATA[Quote string outputs in Boolean() typeof example comments]]></title>
         <id>https://github.com/mdn/content/pull/46874</id>
         <link href="https://github.com/mdn/content/pull/46874"/>
-        <updated>2026-12-06T05:29:01.000Z</updated>
+        <updated>2026-12-07T22:25:44.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/184681724?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
 <p dir="auto">Quote the string outputs <code class="notranslate">"object"</code> and <code class="notranslate">"boolean"</code> in the <code class="notranslate">typeof</code> expected-output comments in the <code class="notranslate">Boolean()</code> constructor interactive example.</p>
 <h3 dir="auto">Motivation</h3>
@@ -358,177 +768,5 @@
             <uri>https://github.com/Ryuto-dev</uri>
         </author>
         <published>2026-12-05T23:48:08.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Clarify when a file input fires `cancel` vs `change`]]></title>
-        <id>https://github.com/mdn/content/pull/46871</id>
-        <link href="https://github.com/mdn/content/pull/46871"/>
-        <updated>2026-12-05T22:43:49.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/159652842?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">The <code class="notranslate">cancel</code> docs said re-selecting the same files fires <code class="notranslate">cancel</code>. The spec leaves this to the browser: Chrome and Firefox fire <code class="notranslate">change</code>, and Safari fires <code class="notranslate">cancel</code>. This updates the <code class="notranslate">cancel</code> event page, the <code class="notranslate">HTMLInputElement</code> event list, and the "Detecting cancellations" section of <code class="notranslate">&lt;input type="file"&gt;</code> to say so. It also notes that a <code class="notranslate">change</code> event with an empty <code class="notranslate">files</code> list can mean the user canceled, and updates both examples to handle that case instead of only checking for exactly one file.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">Readers who rely on <code class="notranslate">cancel</code> firing on re-selection will miss the event in Chrome and Firefox.</p>
-<h3 dir="auto">Additional details</h3>
-<p dir="auto">Spec: <a href="https://html.spec.whatwg.org/multipage/input.html#file-upload-state-(type=file)" rel="nofollow">https://html.spec.whatwg.org/multipage/input.html#file-upload-state-(type=file)</a> ("user agents have a good deal of freedom in how they interpret these requirements").</p>
-<p dir="auto">This follows the fix described in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6520909937" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46622" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46622/hovercard?comment_id=7087384419&amp;comment_type=issue_comment" href="https://github.com/mdn/content/issues/46622#issuecomment-7087384419">#46622 (comment)</a>. Checked locally with Prettier and markdownlint-cli2 (0 issues).</p>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #46622.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6520909937" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46622" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46622/hovercard" href="https://github.com/mdn/content/issues/46622">#46622</a><br>
-Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6533628123" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46625" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46625/hovercard" href="https://github.com/mdn/content/pull/46625">#46625</a></p>]]></content>
-        <author>
-            <name>aryalsushant</name>
-            <email>aryalsushant@noreply.github.com</email>
-            <uri>https://github.com/aryalsushant</uri>
-        </author>
-        <published>2026-12-05T22:42:26.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[HTTP authentication: add DPoP to the list of authentication schemes]]></title>
-        <id>https://github.com/mdn/content/pull/46870</id>
-        <link href="https://github.com/mdn/content/pull/46870"/>
-        <updated>2026-12-05T20:05:45.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/91463520?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Adds DPoP to the "Authentication schemes" list in the HTTP authentication guide, with a link to RFC 9449, Section 7.1.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">DPoP is a registered HTTP authentication scheme, but the list on this page doesn't mention it. The issue reports it as missing.</p>
-<h3 dir="auto">Additional details</h3>
-<ul dir="auto">
-<li>IANA HTTP Authentication Scheme Registry lists <code class="notranslate">DPoP</code> with reference RFC 9449, Section 7.1: <a href="https://www.iana.org/assignments/http-authschemes" rel="nofollow">https://www.iana.org/assignments/http-authschemes</a></li>
-<li>RFC 9449, Section 7.1 (the <code class="notranslate">DPoP</code> scheme in <code class="notranslate">Authorization</code>), Section 4.1 (the <code class="notranslate">DPoP</code> header carrying the proof JWT), Section 4.2 (the proof is signed with the client's private key): <a href="https://www.rfc-editor.org/rfc/rfc9449.html" rel="nofollow">https://www.rfc-editor.org/rfc/rfc9449.html</a></li>
-</ul>
-<p dir="auto">I ran <code class="notranslate">markdownlint-cli2</code>, <code class="notranslate">prettier -c</code>, <code class="notranslate">cspell</code> and the front-matter linter on the changed file. They all pass.</p>
-<p dir="auto">This doesn't cover the rest of the issue: the <code class="notranslate">DPoP</code> and <code class="notranslate">DPoP-Nonce</code> header pages, and DPoP examples on the <code class="notranslate">WWW-Authenticate</code>/<code class="notranslate">Authorization</code> pages.</p>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto">Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2235863727" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/33027" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/33027/hovercard" href="https://github.com/mdn/content/issues/33027">#33027</a></p>]]></content>
-        <author>
-            <name>Habibeyilmazz</name>
-            <email>Habibeyilmazz@noreply.github.com</email>
-            <uri>https://github.com/Habibeyilmazz</uri>
-        </author>
-        <published>2026-12-05T20:02:39.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add HTMLAreaElement.hreflang and HTMLAreaElement.type pages]]></title>
-        <id>https://github.com/mdn/content/pull/46866</id>
-        <link href="https://github.com/mdn/content/pull/46866"/>
-        <updated>2026-12-06T13:09:47.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/201158231?v=4" width="64" height="64" alt=""/><br/>
-
-<h3 dir="auto">Description</h3>
-<p dir="auto">Adds reference pages for <code class="notranslate">HTMLAreaElement.hreflang</code> and <code class="notranslate">HTMLAreaElement.type</code>, lists them on the <code class="notranslate">HTMLAreaElement</code> interface page, and documents the matching <code class="notranslate">hreflang</code> and <code class="notranslate">type</code> attributes on the <code class="notranslate">&lt;area&gt;</code> element page.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">Firefox 153 supports these properties, and the compat data is already in BCD, but MDN had no pages for them. The <code class="notranslate">&lt;area&gt;</code> element page didn't document either attribute, so I added them there too, which means the links from the interface page point to real sections.</p>
-<h3 dir="auto">Additional details</h3>
-<ul dir="auto">
-<li>Compat data: <code class="notranslate">api.HTMLAreaElement.hreflang</code>, <code class="notranslate">api.HTMLAreaElement.type</code>, <code class="notranslate">html.elements.area.hreflang</code>, <code class="notranslate">html.elements.area.type</code></li>
-<li>Chrome hasn't shipped these yet (<a href="https://groups.google.com/a/chromium.org/g/blink-dev/c/FEeoLfm2yg4" rel="nofollow">Intent to Ship</a>); the compat data can be updated once it does.</li>
-<li>Pages are modelled on the equivalent <code class="notranslate">HTMLAnchorElement.hreflang</code> and <code class="notranslate">HTMLAnchorElement.type</code> pages.</li>
-</ul>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto">Relates to <a href="https://issuetracker.google.com/issues/528501123" rel="nofollow">https://issuetracker.google.com/issues/528501123</a></p>
-]]></content>
-        <author>
-            <name>gabepayne3</name>
-            <email>gabepayne3@noreply.github.com</email>
-            <uri>https://github.com/gabepayne3</uri>
-        </author>
-        <published>2026-12-05T19:31:57.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Symbol.prototype.toString(): fix expected output in example]]></title>
-        <id>https://github.com/mdn/content/pull/46865</id>
-        <link href="https://github.com/mdn/content/pull/46865"/>
-        <updated>2026-12-05T07:05:58.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/146688654?u=02bc88eb0c74ec4c5fcf34bfcd17fc50315b13df&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Fixes two expected-output comments in the <code class="notranslate">Symbol.prototype.toString()</code> interactive example.</p>
-<h3 dir="auto">Motivation</h3>
-<ul dir="auto">
-<li>The expected output for <code class="notranslate">Symbol.iterator.toString()</code> is missing its closing quote: <code class="notranslate">"Symbol(Symbol.iterator)</code>.</li>
-<li>The commented-out last line says <code class="notranslate">Symbol('foo') + 'bar'</code> throws <code class="notranslate">Error: Can't convert symbol to string</code>. It actually throws a <code class="notranslate">TypeError</code>. I used the same message the <code class="notranslate">String()</code> page uses for this case: <code class="notranslate">TypeError: Cannot convert a Symbol value to a string</code>.</li>
-</ul>
-<h3 dir="auto">Additional details</h3>
-<div class="highlight highlight-text-shell-session notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="&gt; try { Symbol(&quot;foo&quot;) + &quot;bar&quot; } catch (e) { console.log(e.constructor.name, e.message) }
-TypeError Cannot convert a Symbol value to a string"><pre class="notranslate">&gt; <span class="pl-s1">try { Symbol(<span class="pl-s"><span class="pl-pds">"</span>foo<span class="pl-pds">"</span></span>) + <span class="pl-s"><span class="pl-pds">"</span>bar<span class="pl-pds">"</span></span> } catch (e) { console.log(e.constructor.name, e.message) }</span>
-<span class="pl-c1">TypeError Cannot convert a Symbol value to a string</span></pre></div>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto">None</p>]]></content>
-        <author>
-            <name>vansharora21</name>
-            <email>vansharora21@noreply.github.com</email>
-            <uri>https://github.com/vansharora21</uri>
-        </author>
-        <published>2026-12-05T07:02:36.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[RegExp.prototype.lastIndex: fix "Optimizing searching" example]]></title>
-        <id>https://github.com/mdn/content/pull/46864</id>
-        <link href="https://github.com/mdn/content/pull/46864"/>
-        <updated>2026-12-05T06:41:03.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/146688654?u=02bc88eb0c74ec4c5fcf34bfcd17fc50315b13df&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Fixes three bugs in the "Optimizing searching" example on the <code class="notranslate">RegExp.prototype.lastIndex</code> page.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">Run as written, neither snippet does what the text says:</p>
-<ol dir="auto">
-<li><code class="notranslate">offset += nextString.index + nextString.length;</code> adds the length of the match <strong>array</strong>, which is always <code class="notranslate">1</code>, instead of the length of the matched text. <code class="notranslate">offset</code> ends up at <code class="notranslate">28</code>, inside <code class="notranslate">"world"</code>, instead of <code class="notranslate">34</code>, just after it. This PR changes it to <code class="notranslate">nextString[0].length</code>.</li>
-<li>The <code class="notranslate">lastIndex</code> version is meant to avoid slicing, but it still calls <code class="notranslate">stringPattern.exec(remainingInput)</code>. With <code class="notranslate">lastIndex = 26</code> and <code class="notranslate">remainingInput</code> only 9 characters long, <code class="notranslate">exec()</code> returns <code class="notranslate">null</code>, so <code class="notranslate">nextString[0]</code> throws a <code class="notranslate">TypeError</code>. It should call <code class="notranslate">exec(input)</code>.</li>
-<li>The match includes the quotes, so the logged value is <code class="notranslate">'"world"'</code>, not <code class="notranslate">"world"</code>. This now matches the style the same page uses in the sticky example: <code class="notranslate">['"Hello world"']</code>.</li>
-</ol>
-<h3 dir="auto">Additional details</h3>
-<p dir="auto">With these changes, both snippets log <code class="notranslate">"world"</code> (with quotes) and leave <code class="notranslate">offset</code> at <code class="notranslate">34</code> (Node.js 24).</p>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto">None</p>]]></content>
-        <author>
-            <name>vansharora21</name>
-            <email>vansharora21@noreply.github.com</email>
-            <uri>https://github.com/vansharora21</uri>
-        </author>
-        <published>2026-12-05T06:39:44.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[TypedArray.prototype.toLocaleString(): fix expected output in example]]></title>
-        <id>https://github.com/mdn/content/pull/46863</id>
-        <link href="https://github.com/mdn/content/pull/46863"/>
-        <updated>2026-12-05T06:35:44.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/146688654?u=02bc88eb0c74ec4c5fcf34bfcd17fc50315b13df&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Fixes the expected output of the default-locale call in the <code class="notranslate">TypedArray.prototype.toLocaleString()</code> interactive example, and renames the <code class="notranslate">uint8</code> variable to <code class="notranslate">uint32</code>.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto"><code class="notranslate">new Uint32Array([500, 8123, 12]).toLocaleString()</code> returns <code class="notranslate">"500,8,123,12"</code> in <code class="notranslate">en-US</code>, because <code class="notranslate">8123</code> is formatted with a grouping separator. The example says <code class="notranslate">"500,8123,12"</code>, which no common locale produces, and it contradicts the <code class="notranslate">en-GB</code> line right below it. The variable was named <code class="notranslate">uint8</code>, but it holds a <code class="notranslate">Uint32Array</code>.</p>
-<p dir="auto">I added a note about the locale assumption, following the <code class="notranslate">Array.prototype.toLocaleString()</code> example.</p>
-<h3 dir="auto">Additional details</h3>
-<p dir="auto">Output of the updated example in Node.js 24 (<code class="notranslate">en-US</code>):</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="500,8,123,12
-500,8,123,12
-500,00 €,8.123,00 €,12,00 €"><pre class="notranslate"><code class="notranslate">500,8,123,12
-500,8,123,12
-500,00 €,8.123,00 €,12,00 €
-</code></pre></div>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto">None</p>]]></content>
-        <author>
-            <name>vansharora21</name>
-            <email>vansharora21@noreply.github.com</email>
-            <uri>https://github.com/vansharora21</uri>
-        </author>
-        <published>2026-12-05T06:34:23.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Spelling Mistmatch]]></title>
-        <id>https://github.com/mdn/content/pull/46862</id>
-        <link href="https://github.com/mdn/content/pull/46862"/>
-        <updated>2026-12-05T05:45:15.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/212803555?v=4" width="64" height="64" alt=""/><br/>
-<h3 dir="auto">Description</h3>
-<p dir="auto">Updates the USA Today and NASA Planetary Fact Sheet URLs in the planet data table starting data from "http://" to "https://".</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">"http://" is used in the starting data section of the challenge, whereas "https://" is used in the completed solution. Updating them makes the instructions consistent with the solution and uses secure HTTPS links.</p>
-<h3 dir="auto">Additional details</h3>
-<p dir="auto">N/A</p>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto">N/A</p>]]></content>
-        <author>
-            <name>jamesflaga</name>
-            <email>jamesflaga@noreply.github.com</email>
-            <uri>https://github.com/jamesflaga</uri>
-        </author>
-        <published>2026-12-05T05:43:59.000Z</published>
     </entry>
 </feed>
