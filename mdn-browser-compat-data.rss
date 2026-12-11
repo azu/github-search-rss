@@ -2,46 +2,193 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-12-11T03:59:15.028Z</updated>
+    <updated>2026-12-11T20:29:03.224Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
     <entry>
-        <title type="html"><![CDATA[FF163 AudioWorkletGlobalScope.performance and WorkletPerformance]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31434</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31434"/>
-        <updated>2026-12-11T03:34:44.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF163 adds support for <code class="notranslate">AudioWorkletGlobalScope.performance</code> and <code class="notranslate">WorkletPerformance.now()</code> in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2001624" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2001624</a></p>
-<p dir="auto">This adds <code class="notranslate">api.AudioWorkletGlobalScope.performance</code>, <code class="notranslate">api.WorkletPerformance</code> and <code class="notranslate">api.WorkletPerformance.now</code>, with Firefox 163.</p>
-<p dir="auto">Note:</p>
+        <title type="html"><![CDATA[Rewrite time-relative and past-tense notes]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31444</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31444"/>
+        <updated>2026-12-11T16:54:24.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/495429?u=9d0bf7e5c07194485c7f81827005599ecced9712&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Rewrites notes that use time-relative words (<code class="notranslate">now</code>, <code class="notranslate">currently</code>) or past-tense phrasing for past behavior, following the <a href="https://github.com/mdn/browser-compat-data/blob/main/docs/data-guidelines/README.md#writing-maintainable-notes">data guidelines</a>.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">Edits 75 notes in 42 files, changing only the words flagged by the Vale rules in the PR above this one, plus the minimal adjustments needed to keep the meaning:</p>
 <ul dir="auto">
-<li>The WebIDL has no <code class="notranslate">[Pref]</code>, so it's on for all channels, desktop and Android.</li>
-<li>The hr-time spec has no separate anchor for <code class="notranslate">WorkletPerformance.now()</code>, so its <code class="notranslate">spec_url</code> is <code class="notranslate">#dom-performance-now</code>, which defines <code class="notranslate">now()</code> for both <code class="notranslate">Performance</code> and <code class="notranslate">WorkletPerformance</code>.</li>
-<li>The patch removes the Firefox expectations file for <code class="notranslate">hr-time/audioworklet.https.html</code>, so all its subtests now pass.</li>
+<li>Drops <code class="notranslate">now</code> and <code class="notranslate">currently</code>.</li>
+<li>Changes <code class="notranslate">was supported</code> and <code class="notranslate">were optional</code> to the present tense, e.g. "Before Chrome 49, the <code class="notranslate">type</code> and <code class="notranslate">listener</code> parameters are optional."</li>
+<li>Replaces <code class="notranslate">now</code> with "from Firefox 69," in the four <code class="notranslate">DOMQuad</code> notes, and adds "from Firefox 69," or "from version 65," to the <code class="notranslate">skewX()</code>, <code class="notranslate">skewY()</code> and <code class="notranslate">SharedWorkerGlobalScope</code> <code class="notranslate">data</code> notes, where <code class="notranslate">now</code> marked the version boundary.</li>
+<li>Changes "In" to "From" in the two <code class="notranslate">maction</code> <code class="notranslate">selection</code> notes, because the behavior continues in later releases (checked against the Firefox source).</li>
+<li>Removes the redundant "This has been fixed." from the four <code class="notranslate">pathname</code> and <code class="notranslate">search</code> notes in <code class="notranslate">HTMLAnchorElement</code> and <code class="notranslate">HTMLAreaElement</code>, which already start with "Before Firefox 53".</li>
 </ul>
+<p dir="auto">Leaves all other wording unchanged, including the "most recently pressed key" notes in <code class="notranslate">KeyboardEvent.json</code>, which are not time-relative.</p>
+<h4 dir="auto">Related issues</h4>
+]]></content>
+        <author>
+            <name>caugner</name>
+            <email>caugner@noreply.github.com</email>
+            <uri>https://github.com/caugner</uri>
+        </author>
+        <published>2026-12-11T14:21:58.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[`text-box`: restructure data to follow guidelines]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31443</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31443"/>
+        <updated>2026-12-11T19:17:26.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/64103?u=428d3c27c9cd7efc648e17dfe5a4321c3f8e44d2&v=4" width="64" height="64" alt=""/><br/>
+<h4 dir="auto">Summary</h4>
+<p dir="auto"><code class="notranslate">text-box</code> has a layout context subfeature that's quite different from our new guidelines.</p>
+
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">For <code class="notranslate">context_block</code>, I duplicated the parent <code class="notranslate">text-box</code> data.</p>
+<p dir="auto">For <code class="notranslate">context_inline</code>, I renamed the existing <code class="notranslate">inline_elements</code> feature. The data guidelines don't actually say to do this, but I think it strongly implied, so I updated the data guideline and linter to allow for this.</p>
+
+
+<h4 dir="auto">Related issues</h4>
+<ul dir="auto">
+<li>Previously: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5132355020" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30221" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/30221/hovercard" href="https://github.com/mdn/browser-compat-data/pull/30221">#30221</a></li>
+</ul>
+
+]]></content>
+        <author>
+            <name>ddbeck</name>
+            <email>ddbeck@noreply.github.com</email>
+            <uri>https://github.com/ddbeck</uri>
+        </author>
+        <published>2026-12-11T12:58:18.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[`api.Request.destination`: stop enumerating values]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31442</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31442"/>
+        <updated>2026-12-11T12:30:50.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/64103?u=428d3c27c9cd7efc648e17dfe5a4321c3f8e44d2&v=4" width="64" height="64" alt=""/><br/>
+<h4 dir="auto">Summary</h4>
+<p dir="auto">A fetch <code class="notranslate">Request</code> object has a <code class="notranslate">destination</code> read-only property and it's <em>always</em> one of many strings. Enumerating the strings in BCD has dubious utility.</p>
+
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Request/destination" rel="nofollow">MDN already lists the values</a>. I rather doubt knowing whether <em>two</em> of the 20+ values are likely to be returned (which also hinges on using said features first, variously tracked in BCD elsewhere).</p>
+<p dir="auto">Over in web-features, I was about to map one of these, but found that some of the data is inaccurate. It seemed a waste of time to update it.</p>
+
+
+<h4 dir="auto">Related issues</h4>
+<ul dir="auto">
+<li>Previously: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3231754074" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/27296" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/27296/hovercard" href="https://github.com/mdn/browser-compat-data/pull/27296">#27296</a></li>
+<li>Previously: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4520963317" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/29745" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/29745/hovercard" href="https://github.com/mdn/browser-compat-data/pull/29745">#29745</a></li>
+</ul>
+
+]]></content>
+        <author>
+            <name>ddbeck</name>
+            <email>ddbeck@noreply.github.com</email>
+            <uri>https://github.com/ddbeck</uri>
+        </author>
+        <published>2026-12-11T12:30:10.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Safari: `pageswap` fires on cross-origin navigations]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31438</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31438"/>
+        <updated>2026-12-11T10:41:21.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/64103?u=428d3c27c9cd7efc648e17dfe5a4321c3f8e44d2&v=4" width="64" height="64" alt=""/><br/>
+<h4 dir="auto">Summary</h4>
+<p dir="auto">The note and partial for Safari's cross-origin <code class="notranslate">pageswap</code> behavior is stale; this PR fixes it.</p>
+
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">This was fixed in WebKit the same day that Safari 26.3 was released, so I assume that it was not fixed in that release, but I was unable to test this directly. I was able to test that this was fixed in Safari 26.4, following the same test procedure that was followed to set the partial in the first place, in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3895984421" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/28973" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/28973/hovercard" href="https://github.com/mdn/browser-compat-data/issues/28973">#28973</a>.</p>
+
+
+<h4 dir="auto">Related issues</h4>
+<ul dir="auto">
+<li>Previously: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3895984421" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/28973" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/28973/hovercard" href="https://github.com/mdn/browser-compat-data/issues/28973">#28973</a></li>
+<li><a href="https://bugs.webkit.org/show_bug.cgi?id=307320" title="[Re-land] [Site Isolation] Dispatch pageswap event on navigation" rel="nofollow">WebKit bug 307320</a></li>
+<li><a href="https://bugs.webkit.org/show_bug.cgi?id=306447" title="[Site Isolation] Dispatch pageswap event on navigation" rel="nofollow">WebKit bug 306447</a></li>
+<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3905240801" data-permission-text="Title is private" data-url="https://github.com/WebKit/WebKit/issues/58027" data-hovercard-type="pull_request" data-hovercard-url="/WebKit/WebKit/pull/58027/hovercard" href="https://github.com/WebKit/WebKit/pull/58027">WebKit/WebKit#58027</a></li>
+</ul>
+
+]]></content>
+        <author>
+            <name>ddbeck</name>
+            <email>ddbeck@noreply.github.com</email>
+            <uri>https://github.com/ddbeck</uri>
+        </author>
+        <published>2026-12-11T10:40:45.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Updates for Safari TP 258]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31437</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31437"/>
+        <updated>2026-12-11T07:12:20.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><p dir="auto">The <a href="https://collector.openwebdocs.org/" rel="nofollow">https://collector.openwebdocs.org/</a> project (v11.0.0) found new features shipping in Safari Technical Preview 258 on macOS 27 which was released yesterday. Currently, the collector covers about 90% of BCD, so the following list might not be exhaustive.</p>
+<p dir="auto">Release notes: <a href="https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/" rel="nofollow">https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/</a></p>
+<ul dir="auto">
+<li>
+<p dir="auto">api.FetchLaterResult, see <a href="https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/#:~:text=Added%20support%20for%20the%20fetchLater()%20API%20and%20FetchLaterResult" rel="nofollow">https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/#:~:text=Added%20support%20for%20the%20fetchLater()%20API%20and%20FetchLaterResult</a></p>
+</li>
+<li>
+<p dir="auto">api.FetchLaterResult.activated, see same</p>
+</li>
+<li>
+<p dir="auto">api.Window.fetchLater, see same</p>
+</li>
+<li>
+<p dir="auto">css.properties.clip-path.half-border-box, see <a href="https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/#:~:text=Added%20support%20for%20the%20half%2Dborder%2Dbox%20reference%20box" rel="nofollow">https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/#:~:text=Added%20support%20for%20the%20half%2Dborder%2Dbox%20reference%20box</a>.</p>
+</li>
+<li>
+<p dir="auto">css.properties.shape-outside.half-border-box, see same.</p>
+</li>
+<li>
+<p dir="auto">api.SVGScriptElement.crossOrigin, see <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/WebKit/WebKit/commit/45993932a33d67c2b747cad5a861dbd18f6dc6fd/hovercard" href="https://github.com/WebKit/WebKit/commit/45993932a33d67c2b747cad5a861dbd18f6dc6fd">WebKit/WebKit@<tt>4599393</tt></a></p>
+</li>
+<li>
+<p dir="auto">api.SVGScriptElement.referrerPolicy, see <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/WebKit/WebKit/commit/993537d7ce48908d219c1a82862c9802ba58523c/hovercard" href="https://github.com/WebKit/WebKit/commit/993537d7ce48908d219c1a82862c9802ba58523c">WebKit/WebKit@<tt>993537d</tt></a></p>
+</li>
+<li>
+<p dir="auto">css.properties.alignment-baseline.text-bottom, see <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/WebKit/WebKit/commit/2ccd35b73fa312e10cce38098b59a3c8c84d5f6f/hovercard" href="https://github.com/WebKit/WebKit/commit/2ccd35b73fa312e10cce38098b59a3c8c84d5f6f">WebKit/WebKit@<tt>2ccd35b</tt></a></p>
+</li>
+</ul>]]></content>
+        <author>
+            <name>Elchi3</name>
+            <email>Elchi3@noreply.github.com</email>
+            <uri>https://github.com/Elchi3</uri>
+        </author>
+        <published>2026-12-11T07:11:43.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[FF162 SubtleCrypto raw-secret and raw-public key formats]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31436</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31436"/>
+        <updated>2026-12-11T06:25:34.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 adds support for the <code class="notranslate">raw-secret</code> and <code class="notranslate">raw-public</code> key formats in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2086697" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2086697</a></p>
+<p dir="auto">This adds <code class="notranslate">format_parameter_raw-public</code> and <code class="notranslate">format_parameter_raw-secret</code> to <code class="notranslate">api.SubtleCrypto.importKey</code>, <code class="notranslate">exportKey</code>, <code class="notranslate">wrapKey</code> and <code class="notranslate">unwrapKey</code>, with Firefox 162.</p>
+<p dir="auto">These are aliases of the <code class="notranslate">raw</code> that you can pass to the format parameter (defined in <a href="https://wicg.github.io/webcrypto-modern-algos/#subtlecrypto-interface-keyformat" rel="nofollow">https://wicg.github.io/webcrypto-modern-algos/#subtlecrypto-interface-keyformat</a>): <code class="notranslate">raw-secret</code> for AES, HMAC, HKDF and PBKDF2 keys, and <code class="notranslate">raw-public</code> for ECDSA, ECDH, Ed25519 and X25519 public keys. Basically the format used to be clear from the algorithm, but now we're getting algorithms where you might specifically be working with both secret key or public key raw format.</p>
 <p dir="auto">Claude states this, but I have not verified it:</p>
 <ul dir="auto">
-<li>Chrome: <code class="notranslate">false</code>. Blink has the property behind the <code class="notranslate">AudioWorkletPerformance</code> runtime flag, but its status in <code class="notranslate">runtime_enabled_features.json5</code> is <code class="notranslate">test</code>, so it isn't enabled in any release or by the experimental features flag.</li>
-<li>Safari: <code class="notranslate">false</code>. WebKit's <code class="notranslate">AudioWorkletGlobalScope.idl</code> has no <code class="notranslate">performance</code> member.</li>
+<li>Chrome: 147. <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/chromium/chromium/commit/fe4a9ab840e7/hovercard" href="https://github.com/chromium/chromium/commit/fe4a9ab840e7">chromium/chromium@<tt>fe4a9ab840e7</tt></a> adds the format strings with no runtime flag, and chromiumdash puts it in 147.0.7707.0.</li>
+<li>Safari: <code class="notranslate">false</code>. WebKit's <code class="notranslate">SubtleCrypto.idl</code> has <code class="notranslate">enum KeyFormat { "raw", "spki", "pkcs8", "jwk" }</code>.</li>
+<li>Deno: <code class="notranslate">false</code>.</li>
+<li>Node.js and Bun have the aliases in their source, but no version was found. I have left as false.</li>
 </ul>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6847190260" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46897" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46897/hovercard" href="https://github.com/mdn/content/issues/46897">mdn/content#46897</a></p>]]></content>
+<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558785006" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46656" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46656/hovercard" href="https://github.com/mdn/content/issues/46656">mdn/content#46656</a></p>]]></content>
         <author>
             <name>hamishwillee</name>
             <email>hamishwillee@noreply.github.com</email>
             <uri>https://github.com/hamishwillee</uri>
         </author>
-        <published>2026-12-11T03:13:01.000Z</published>
+        <published>2026-12-11T06:20:05.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Update data for Safari Technology Preview 258.]]></title>
+        <title type="html"><![CDATA[WebExtensions updates for Safari TP 258]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31433</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31433"/>
-        <updated>2026-12-11T00:59:32.000Z</updated>
+        <updated>2026-12-11T19:09:33.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/190589?u=f533e20910aae6e8ef669d6ccf02c94d3ca93d5c&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
 <p dir="auto">Updates the web extension data for Safari Technology Preview 258.</p>
 <ul dir="auto">
-<li><code class="notranslate">extensionTypes.CSSOrigin</code>, <code class="notranslate">ImageFormat</code> and <code class="notranslate">RunAt</code>, and the <code class="notranslate">extensionTypes</code> namespace: Safari supported these values but did not expose them on the <code class="notranslate">extensionTypes</code> object. The notes now say they are exposed from Safari Technology Preview 258 (<a href="https://webkit.org/b/330490" rel="nofollow">https://webkit.org/b/330490</a>). The <code class="notranslate">partial_implementation</code> flag is dropped, as in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6478491084" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31193" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31193/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31193">#31193</a>, except on <code class="notranslate">RunAt</code>, which keeps it for <code class="notranslate">document_idle</code> and <code class="notranslate">document_end</code> being treated the same.</li>
+<li><code class="notranslate">extensionTypes</code>, <code class="notranslate">extensionTypes.CSSOrigin</code>, <code class="notranslate">ImageFormat</code> and <code class="notranslate">RunAt</code>: Safari supported these values but did not expose them on the <code class="notranslate">extensionTypes</code> object. Safari now has a <code class="notranslate">preview</code> statement (<a href="https://webkit.org/b/330490" rel="nofollow">https://webkit.org/b/330490</a>), and the earlier partial statement ends at <code class="notranslate">preview</code>. <code class="notranslate">RunAt</code> keeps <code class="notranslate">partial_implementation</code> for <code class="notranslate">document_idle</code> and <code class="notranslate">document_end</code> being treated the same. The iOS statements are unchanged, since <code class="notranslate">preview</code> is not valid for <code class="notranslate">safari_ios</code>.</li>
 <li><code class="notranslate">runtime.PlatformArch.arm64</code>: Safari <code class="notranslate">preview</code> (<a href="https://webkit.org/b/331537" rel="nofollow">https://webkit.org/b/331537</a>).</li>
 </ul>
 <h4 dir="auto">Test results and supporting details</h4>
@@ -92,7 +239,7 @@
         <title type="html"><![CDATA[SVG <script> async attribute]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31426</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31426"/>
-        <updated>2026-12-10T19:09:55.000Z</updated>
+        <updated>2026-12-11T12:57:34.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
 <h4 dir="auto">Summary</h4>
 <p dir="auto">The <a href="https://developer.mozilla.org/en-US/docs/Web/API/SVGScriptElement/async#browser_compatibility" rel="nofollow"><code class="notranslate">SVGScriptAttribute.async</code></a> property shows support across all browsers, whereas the equivalent <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/script#browser_compatibility" rel="nofollow"><code class="notranslate">&lt;script&gt;</code> <code class="notranslate">async</code></a> attribute is reported as not supported in Chrome or Safari.</p>
@@ -134,7 +281,7 @@
         <title type="html"><![CDATA[Chrome 106 SerialPort.readable byob reader support]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31425</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31425"/>
-        <updated>2026-12-10T16:30:34.000Z</updated>
+        <updated>2026-12-11T10:59:27.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
 <h4 dir="auto">Summary</h4>
 <p dir="auto">Chrome 106 adds support for byob readers within the Web Serial API (i.e. when getting a reader from the <code class="notranslate">ReadableStream</code> returned by <code class="notranslate">SerialPort.readable</code>) for desktop only. See <a href="https://chromestatus.com/feature/6716022686482432" rel="nofollow">https://chromestatus.com/feature/6716022686482432</a>.</p>
@@ -300,164 +447,5 @@
             <uri>https://github.com/Elchi3</uri>
         </author>
         <published>2026-12-10T10:55:42.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add IntersectionObserver() constructor delay option]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31412</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31412"/>
-        <updated>2026-12-09T18:10:51.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
-<h4 dir="auto">Summary</h4>
-<p dir="auto">Firefox 163 adds support for the <code class="notranslate">IntersectionObserver.delay</code> property; see <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2067944" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2067944</a>. I've tested it and can confirm it works in Fx 163 beta by default (no pref required).</p>
-<p dir="auto">BCD for the property itself was added in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6873438318" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31397" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31397/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31397">#31397</a>, but it also needs data for the <code class="notranslate">IntersectionObserver()</code> constructor <code class="notranslate">delay</code> option.</p>
-<p dir="auto">This PR adds the constructor option.</p>
-
-<h4 dir="auto">Test results and supporting details</h4>
-
-
-<h4 dir="auto">Related issues</h4>
-
-]]></content>
-        <author>
-            <name>chrisdavidmills</name>
-            <email>chrisdavidmills@noreply.github.com</email>
-            <uri>https://github.com/chrisdavidmills</uri>
-        </author>
-        <published>2026-12-09T18:10:06.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Firefox 163 supports WebGPU texture-component-swizzle feature]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31411</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31411"/>
-        <updated>2026-12-09T17:38:22.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
-<h4 dir="auto">Summary</h4>
-<p dir="auto">Firefox 163 adds support for the WebGPU <a href="https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedFeatures#texture-component-swizzle" rel="nofollow"><code class="notranslate">texture-component-swizzle</code></a> feature; see <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2005065" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2005065</a>.</p>
-<p dir="auto">I tested that it was exposed by default in Firefox 163 beta on both my M2 Mac and my test Windows 11 machine, using the following code:</p>
-<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="const adapter = await navigator.gpu.requestAdapter();
-console.log(adapter?.features.has(&quot;texture-component-swizzle&quot;));"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-s1">adapter</span> <span class="pl-c1">=</span> <span class="pl-k">await</span> <span class="pl-s1">navigator</span><span class="pl-kos">.</span><span class="pl-c1">gpu</span><span class="pl-kos">.</span><span class="pl-en">requestAdapter</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">adapter</span><span class="pl-kos">?.</span><span class="pl-c1">features</span><span class="pl-kos">.</span><span class="pl-en">has</span><span class="pl-kos">(</span><span class="pl-s">"texture-component-swizzle"</span><span class="pl-kos">)</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
-<p dir="auto">This PR adds Firefox support data for the feature.</p>
-
-<h4 dir="auto">Test results and supporting details</h4>
-
-
-<h4 dir="auto">Related issues</h4>
-
-]]></content>
-        <author>
-            <name>chrisdavidmills</name>
-            <email>chrisdavidmills@noreply.github.com</email>
-            <uri>https://github.com/chrisdavidmills</uri>
-        </author>
-        <published>2026-12-09T17:37:35.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Firefox Nightly enables `line-clamp` CSS property]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31410</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31410"/>
-        <updated>2026-12-10T14:37:08.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/286386?u=bc4894b945491e0834d2306dade7fef748ddf698&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<ul dir="auto">
-<li>Updated support for <code class="notranslate">line-clamp</code> in firefox</li>
-</ul>
-<h4 dir="auto">Test results and supporting details</h4>
-<ul dir="auto">
-<li>Tested with <a href="https://codepen.io/editor/CodeRedDigital/pen/019fa94d-bfe3-7700-8314-85b7ae276e3b" rel="nofollow">this CodePen</a> in Firefox Nightly 163</li>
-</ul>
-<h4 dir="auto">Related pull requests</h4>
-<ul dir="auto">
-<li><a href="https://github.com/mdn/content/pull/46961" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46961/hovercard">Firefox Release PR</a></li>
-</ul>]]></content>
-        <author>
-            <name>dletorey</name>
-            <email>dletorey@noreply.github.com</email>
-            <uri>https://github.com/dletorey</uri>
-        </author>
-        <published>2026-12-09T16:47:23.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[WebExt] Bug 1455425 support for dns.dohSettings]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31409</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31409"/>
-        <updated>2026-12-09T17:56:33.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/7352080?v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">This change documents that <code class="notranslate">dns.dohSettings</code> was implemented in Firefox 163, addressing the <em>dev-doc-needed</em> requirements of <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1455425" rel="nofollow">Bug 1455425</a> expose TRR (DNS over HTTPS) configuration in browser settings webextension API.</p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">MDN content changes in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6902254686" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46965" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46965/hovercard" href="https://github.com/mdn/content/pull/46965">mdn/content#46965</a></p>]]></content>
-        <author>
-            <name>rebloor</name>
-            <email>rebloor@noreply.github.com</email>
-            <uri>https://github.com/rebloor</uri>
-        </author>
-        <published>2026-12-09T16:09:38.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add MLContext.createExportableTensor and exportToGPU]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31408</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31408"/>
-        <updated>2026-12-09T15:33:53.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add two MLContext features:</p>
-<ul dir="auto">
-<li><a href="https://www.w3.org/TR/webnn/#dom-mlcontext-createexportabletensor" rel="nofollow">https://www.w3.org/TR/webnn/#dom-mlcontext-createexportabletensor</a></li>
-<li><a href="https://www.w3.org/TR/webnn/#dom-mlcontext-exporttogpu" rel="nofollow">https://www.w3.org/TR/webnn/#dom-mlcontext-exporttogpu</a></li>
-</ul>
-<h4 dir="auto">Test results and supporting details</h4>
-<ul dir="auto">
-<li>Still behind a flag today: <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/ml/ml_context.idl" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/ml/ml_context.idl</a></li>
-<li>Chromium v138 for exportToGPU: <a href="https://chromiumdash.appspot.com/commits?commit=0499afdbf2299ffe581a75fcb52f2da04ceba91c" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=0499afdbf2299ffe581a75fcb52f2da04ceba91c</a></li>
-<li>Chromium v144 for createExportableTensor: <a href="https://chromiumdash.appspot.com/commits?commit=8273abee13f602a20bc89290f48f91937d85b29b&amp;platform=Android" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=8273abee13f602a20bc89290f48f91937d85b29b&amp;platform=Android</a></li>
-</ul>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-12-09T15:33:12.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add Safari partial support for counter-style symbols]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31395</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31395"/>
-        <updated>2026-12-08T12:03:45.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/185269030?u=c0a937bca2738e706f426c897cd50de94fbc7a1a&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Mark Safari's <code class="notranslate">@counter-style</code> support as partial because <code class="notranslate">&lt;image&gt;</code> values are not supported in the <code class="notranslate">symbols</code> descriptor.</p>
-<p dir="auto"><strong>Additional details:</strong></p>
-<ul dir="auto">
-<li>Tested on iPhone (iOS 27.2.1) and iPad (iPadOS 27.0.1). String symbols worked, while gradient and URL image symbols fell back to decimal markers.</li>
-<li>WebKit's <code class="notranslate">consumeCounterStyleSymbol()</code> implementation gates image symbols behind <code class="notranslate">CSSCounterStyleAtRuleImageSymbolsEnabled</code>, which remains <code class="notranslate">testable</code> and disabled by default.</li>
-<li>This matches the existing partial-support notes for Chrome and Firefox.</li>
-</ul>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #22988.">Closes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2275527186" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/22988" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/22988/hovercard" href="https://github.com/mdn/browser-compat-data/issues/22988">#22988</a></p>]]></content>
-        <author>
-            <name>BHUVANSH855</name>
-            <email>BHUVANSH855@noreply.github.com</email>
-            <uri>https://github.com/BHUVANSH855</uri>
-        </author>
-        <published>2026-12-08T12:02:50.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Document left and right CSS page-break behavior]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31390</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31390"/>
-        <updated>2026-12-07T22:26:56.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/70092128?u=a16baca1e0f4d45139b86afd20b843769ce2e877&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto"><code class="notranslate">left</code> and <code class="notranslate">right</code> force a page break in Chrome, Firefox, and Safari, but the engines do not select the next page by its side. Add notes for both values of <code class="notranslate">break-before</code> and <code class="notranslate">break-after</code>. Keep the existing support flags, since the behavior is consistent across engines.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<ul dir="auto">
-<li>Printed two short paragraphs in Chrome 158 on Windows. Applied each of <code class="notranslate">page</code>, <code class="notranslate">left</code>, and <code class="notranslate">right</code> to <code class="notranslate">break-before</code> on the second paragraph and then to <code class="notranslate">break-after</code> on the first. All six PDFs contained two pages. The <a href="https://www.w3.org/TR/css-break-3/#page-break-values" rel="nofollow">specification</a> requires an extra break when the next page would be on the wrong side.</li>
-<li><a href="https://github.com/mdn/browser-compat-data/issues/31380#issuecomment-7479888034" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/31380/hovercard">Firefox and Edge print results</a> and the <a href="https://github.com/mozilla-firefox/firefox/blob/main/layout/generic/nsIFrame.cpp#L11925-L11949">Gecko</a> and <a href="https://github.com/WebKit/WebKit/blob/main/Source/WebCore/rendering/style/RenderStyleConstants.cpp#L32-L35">WebKit</a> layout code corroborate the limitation. Safari evidence is from the source.</li>
-<li>BCD data lint, formatting, TypeScript, and all 349 unit tests passed.</li>
-</ul>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">Refs <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6825046651" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31380" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/31380/hovercard" href="https://github.com/mdn/browser-compat-data/issues/31380">#31380</a></p>]]></content>
-        <author>
-            <name>aslanmuradov</name>
-            <email>aslanmuradov@noreply.github.com</email>
-            <uri>https://github.com/aslanmuradov</uri>
-        </author>
-        <published>2026-12-07T22:26:19.000Z</published>
     </entry>
 </feed>
