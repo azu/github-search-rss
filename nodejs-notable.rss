@@ -2,16 +2,52 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/nodejs-notable.rss</id>
     <title>Node.js notable changes</title>
-    <updated>2026-12-12T10:49:21.224Z</updated>
+    <updated>2026-12-13T02:27:15.429Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/nodejs-notable.rss"/>
     <subtitle>Node.js notable changes on GitHub</subtitle>
     <rights>github-search-rss</rights>
     <entry>
+        <title type="html"><![CDATA[src: add `node:formats/jsonc` jsonc parsing]]></title>
+        <id>https://github.com/nodejs/node/pull/68043</id>
+        <link href="https://github.com/nodejs/node/pull/68043"/>
+        <updated>2026-12-12T13:36:42.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/439929?u=88483145a53c3d594ab68146c1a8bdecc3bcd1d3&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Adds JSONC parsing api <del>and update node-config is support JSONC</del></p>
+<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="const { parse } = require('node:formats/json');
+
+const res = parse(`
+// This JSON has comments
+{
+  // Here's a comment
+  &quot;a&quot;: 123, /* and here's another comment */
+  // And even trailing commas
+  &quot;b&quot;: &quot;abc&quot;,
+}
+`);"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-kos">{</span> parse <span class="pl-kos">}</span> <span class="pl-c1">=</span> <span class="pl-en">require</span><span class="pl-kos">(</span><span class="pl-s">'node:formats/json'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-k">const</span> <span class="pl-s1">res</span> <span class="pl-c1">=</span> <span class="pl-en">parse</span><span class="pl-kos">(</span><span class="pl-s">`</span>
+<span class="pl-s">// This JSON has comments</span>
+<span class="pl-s">{</span>
+<span class="pl-s">  // Here's a comment</span>
+<span class="pl-s">  "a": 123, /* and here's another comment */</span>
+<span class="pl-s">  // And even trailing commas</span>
+<span class="pl-s">  "b": "abc",</span>
+<span class="pl-s">}</span>
+<span class="pl-s">`</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p dir="auto">The approach taken is essentially the same as typescript type stripping... we just replace the JSONC extensions with whitespace and pass it on to the existing <code class="notranslate">JSON.parse</code></p>
+<p dir="auto">Detecting the comments and trailing comments can be surprisingly expensive using ordinary scanning methods so the scanner here leverages simd techniques when available. This allows us to get as reasonably close to <code class="notranslate">JSON.parse</code> / simdjson parsing as possible.</p>]]></content>
+        <author>
+            <name>jasnell</name>
+            <email>jasnell@noreply.github.com</email>
+            <uri>https://github.com/jasnell</uri>
+        </author>
+        <published>2026-12-06T14:42:37.000Z</published>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[lib: improve AbortSignal internal handling]]></title>
         <id>https://github.com/nodejs/node/pull/67920</id>
         <link href="https://github.com/nodejs/node/pull/67920"/>
-        <updated>2026-12-12T01:45:13.000Z</updated>
+        <updated>2026-12-12T12:57:07.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/439929?u=88483145a53c3d594ab68146c1a8bdecc3bcd1d3&v=4" width="64" height="64" alt=""/><br/><p dir="auto">This is intentionally semver-major.</p>
 <p dir="auto">Node.js' own uses of <code class="notranslate">AbortController</code> and <code class="notranslate">AbortSignal</code> have relied on the public API (e.g. <code class="notranslate">signal.reason</code>, <code class="notranslate">signal.aborted</code>, <code class="notranslate">signal.addEventListener(...)</code> while the spec actually requires that uses not depend on the public API (which can be forged / replaced).</p>
 <p dir="auto">This PR switches to internal utilities that bypass the public API. But, there are some breaking changes:</p>
@@ -874,18 +910,5 @@ Refs: <a class="issue-link js-issue-link" data-error-text="Failed to load title"
             <uri>https://github.com/panva</uri>
         </author>
         <published>2026-08-25T23:57:25.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[crypto: update root-certificates to 3.126]]></title>
-        <id>https://github.com/nodejs/node/pull/65495</id>
-        <link href="https://github.com/nodejs/node/pull/65495"/>
-        <updated>2026-09-22T16:16:18.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/18269663?u=2197410af2ccd267740fb3d7f2a275a2ec371fed&v=4" width="64" height="64" alt=""/><br/><p dir="auto">This is an automated update of root-certificates to 3.126.</p>]]></content>
-        <author>
-            <name>nodejs-github-bot</name>
-            <email>nodejs-github-bot@noreply.github.com</email>
-            <uri>https://github.com/nodejs-github-bot</uri>
-        </author>
-        <published>2026-08-23T00:23:58.000Z</published>
     </entry>
 </feed>
