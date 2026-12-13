@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/nodejs-notable.rss</id>
     <title>Node.js notable changes</title>
-    <updated>2026-12-13T02:27:15.429Z</updated>
+    <updated>2026-12-13T16:48:24.621Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/nodejs-notable.rss"/>
     <subtitle>Node.js notable changes on GitHub</subtitle>
@@ -250,6 +250,21 @@ the index does not cover) makes the new tests fail.</li>
             <uri>https://github.com/araujogui</uri>
         </author>
         <published>2026-11-23T20:42:09.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[src: read env files only from Node.js options]]></title>
+        <id>https://github.com/nodejs/node/pull/67642</id>
+        <link href="https://github.com/nodejs/node/pull/67642"/>
+        <updated>2026-12-13T07:18:55.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/201101?v=4" width="64" height="64" alt=""/><br/><p dir="auto"><code class="notranslate">--env-file</code> and <code class="notranslate">--env-file-if-exists</code> were looked up in every argument up to a literal <code class="notranslate">--</code>, including the ones after the script name. Those arguments belong to the script, but the files they named were still opened and their <code class="notranslate">NODE_OPTIONS</code> applied.</p>
+<p dir="auto">Find where the options of Node.js end with a throwaway parse, the same way <code class="notranslate">--config-file</code> is handled, and only look for env file flags before that point.</p>
+<p dir="auto">Testing: added <code class="notranslate">test/parallel/test-dotenv-args-after-script.js</code>. The <code class="notranslate">test-dotenv*</code>, <code class="notranslate">test-cli-*</code> and <code class="notranslate">test-config-file*</code> suites pass, as do eslint and cpplint.</p>]]></content>
+        <author>
+            <name>ShogunPanda</name>
+            <email>ShogunPanda@noreply.github.com</email>
+            <uri>https://github.com/ShogunPanda</uri>
+        </author>
+        <published>2026-11-20T08:44:51.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[tls: disable TLS renegotiation by default, with a warning if enabled]]></title>
@@ -848,67 +863,5 @@ suite('URL', () =&gt; {
             <uri>https://github.com/jasnell</uri>
         </author>
         <published>2026-08-28T01:24:56.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[crypto: add a generic MAC API]]></title>
-        <id>https://github.com/nodejs/node/pull/65553</id>
-        <link href="https://github.com/nodejs/node/pull/65553"/>
-        <updated>2026-09-21T10:35:11.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/241506?u=13324b3ac27dc54cdde3ac635d567d0d96b88876&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Add getMacs() and createMac() to node:crypto as a layer on top of OpenSSL EVP_MAC. Support incremental and streaming operations with provider parameter validation and configurable output sizes.</p>
-<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="import { createMac, getMacs, randomBytes } from 'node:crypto';
-
-console.log(getMacs());
-// [
-//   'blake2bmac', 'blake2smac',
-//   'cmac',       'gmac',
-//   'hmac',       'kmac-128',
-//   'kmac-256',   'kmac128',
-//   'kmac256',    'poly1305',
-//   'siphash'
-// ]
-
-const key = randomBytes(16);
-const mac = createMac('CMAC', key, {
-  cipher: 'AES-128-CBC',
-});
-
-mac.update('some data to authenticate');
-console.log(mac.final('hex'));
-// 326190b586621ebd6bcb2955c456794d"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-kos">{</span> <span class="pl-s1">createMac</span><span class="pl-kos">,</span> <span class="pl-s1">getMacs</span><span class="pl-kos">,</span> <span class="pl-s1">randomBytes</span> <span class="pl-kos">}</span> <span class="pl-k">from</span> <span class="pl-s">'node:crypto'</span><span class="pl-kos">;</span>
-
-<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-en">getMacs</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-<span class="pl-c">// [</span>
-<span class="pl-c">//   'blake2bmac', 'blake2smac',</span>
-<span class="pl-c">//   'cmac',       'gmac',</span>
-<span class="pl-c">//   'hmac',       'kmac-128',</span>
-<span class="pl-c">//   'kmac-256',   'kmac128',</span>
-<span class="pl-c">//   'kmac256',    'poly1305',</span>
-<span class="pl-c">//   'siphash'</span>
-<span class="pl-c">// ]</span>
-
-<span class="pl-k">const</span> <span class="pl-s1">key</span> <span class="pl-c1">=</span> <span class="pl-en">randomBytes</span><span class="pl-kos">(</span><span class="pl-c1">16</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-<span class="pl-k">const</span> <span class="pl-s1">mac</span> <span class="pl-c1">=</span> <span class="pl-en">createMac</span><span class="pl-kos">(</span><span class="pl-s">'CMAC'</span><span class="pl-kos">,</span> <span class="pl-s1">key</span><span class="pl-kos">,</span> <span class="pl-kos">{</span>
-  <span class="pl-c1">cipher</span>: <span class="pl-s">'AES-128-CBC'</span><span class="pl-kos">,</span>
-<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-
-<span class="pl-s1">mac</span><span class="pl-kos">.</span><span class="pl-en">update</span><span class="pl-kos">(</span><span class="pl-s">'some data to authenticate'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">mac</span><span class="pl-kos">.</span><span class="pl-en">final</span><span class="pl-kos">(</span><span class="pl-s">'hex'</span><span class="pl-kos">)</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-<span class="pl-c">// 326190b586621ebd6bcb2955c456794d</span></pre></div>
-<p dir="auto">Refs: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="585895929" data-permission-text="Title is private" data-url="https://github.com/nodejs/node/issues/32433" data-hovercard-type="issue" data-hovercard-url="/nodejs/node/issues/32433/hovercard" href="https://github.com/nodejs/node/issues/32433">#32433</a><br>
-Refs: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1059917931" data-permission-text="Title is private" data-url="https://github.com/nodejs/node/issues/40921" data-hovercard-type="issue" data-hovercard-url="/nodejs/node/issues/40921/hovercard" href="https://github.com/nodejs/node/issues/40921">#40921</a><br>
-Refs: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1739345184" data-permission-text="Title is private" data-url="https://github.com/nodejs/node/issues/48314" data-hovercard-type="issue" data-hovercard-url="/nodejs/node/issues/48314/hovercard" href="https://github.com/nodejs/node/issues/48314">#48314</a><br>
-Refs: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="586586822" data-permission-text="Title is private" data-url="https://github.com/nodejs/node/issues/32448" data-hovercard-type="pull_request" data-hovercard-url="/nodejs/node/pull/32448/hovercard" href="https://github.com/nodejs/node/pull/32448">#32448</a><br>
-Refs: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="587346090" data-permission-text="Title is private" data-url="https://github.com/nodejs/node/issues/32477" data-hovercard-type="pull_request" data-hovercard-url="/nodejs/node/pull/32477/hovercard" href="https://github.com/nodejs/node/pull/32477">#32477</a></p>
-<p dir="auto">Possible followups:</p>
-<ul dir="auto">
-<li><code class="notranslate">mac.copy([options])</code> to get a new Mac instance with a copied state, not for GMAC and Poly1305</li>
-<li><code class="notranslate">crypto.mac(algorithm, key, data[, options])</code> one-shot akin to <code class="notranslate">crypto.hash()</code></li>
-</ul>]]></content>
-        <author>
-            <name>panva</name>
-            <email>panva@noreply.github.com</email>
-            <uri>https://github.com/panva</uri>
-        </author>
-        <published>2026-08-25T23:57:25.000Z</published>
     </entry>
 </feed>
