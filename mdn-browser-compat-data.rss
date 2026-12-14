@@ -2,16 +2,264 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-12-13T16:48:22.783Z</updated>
+    <updated>2026-12-14T06:51:00.030Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
     <entry>
+        <title type="html"><![CDATA[FF162 fetch() streaming request bodies enabled by default]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31461</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31461"/>
+        <updated>2026-12-14T05:48:06.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 enables streaming request bodies (a <code class="notranslate">ReadableStream</code> as the <code class="notranslate">body</code> of <code class="notranslate">fetch()</code> or <code class="notranslate">Request()</code>) by default on desktop and Android in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2089458" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2089458</a></p>
+<p dir="auto">This sets Firefox to 162 (from <code class="notranslate">preview</code>) for:</p>
+<ul dir="auto">
+<li><code class="notranslate">api.Request.body</code> (and removes the <code class="notranslate">impl_url</code>)</li>
+<li><code class="notranslate">api.Request.duplex</code></li>
+<li><code class="notranslate">api.Request.Request.options_parameter.body.accepts_readablestream</code></li>
+<li><code class="notranslate">api.Request.Request.options_parameter.duplex</code></li>
+<li><code class="notranslate">api.fetch.options_parameter.body.accepts_readablestream</code></li>
+<li><code class="notranslate">api.fetch.options_parameter.duplex</code></li>
+</ul>
+<p dir="auto">It also sets <code class="notranslate">experimental</code> to <code class="notranslate">false</code> for the two <code class="notranslate">options_parameter.duplex</code> features supported in Chrome too.</p>
+<p dir="auto">Note that the collector run in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6569458146" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31244" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31244/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31244">#31244</a> didn't update these features.</p>
+<p dir="auto">I checked the IDL and this all seems to make sense.</p>
+<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558791274" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46659" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46659/hovercard" href="https://github.com/mdn/content/issues/46659">mdn/content#46659</a></p>]]></content>
+        <author>
+            <name>hamishwillee</name>
+            <email>hamishwillee@noreply.github.com</email>
+            <uri>https://github.com/hamishwillee</uri>
+        </author>
+        <published>2026-12-14T05:44:17.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Update web-features tags]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31460</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31460"/>
+        <updated>2026-12-14T04:45:28.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/108879845?u=eeb9306682180ab80521c80fd8f46609fe3c6770&v=4" width="64" height="64" alt=""/><br/><p dir="auto">The output of the <code class="notranslate">tag-web-features</code> script is:</p>
+<blockquote>
+<p dir="auto">@mdn/browser-compat-data@8.1.13 tag-web-features<br>
+node scripts/tag-web-features.js ..</p>
+</blockquote>
+<div class="highlight highlight-source-diff notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# api.MathMLElement.tabIndex
+- web-features:mathml
++ web-features:tabindex
+
+# api.SVGElement.tabIndex
+# svg.global_attributes.tabindex
+- web-features:svg
++ web-features:tabindex
+
+# api.SVGTextPathElement
+# api.SVGTextPathElement.href
+# api.SVGTextPathElement.method
+# api.SVGTextPathElement.spacing
+# api.SVGTextPathElement.startOffset
+# svg.elements.textPath
+# svg.elements.textPath.fill
+# svg.elements.textPath.href
+# svg.elements.textPath.spacing
+# svg.elements.textPath.startOffset
+# svg.elements.textPath.systemLanguage
+# svg.elements.textPath.textLength
+- web-features:svg
++ web-features:textpath
+
+# javascript.builtins.BigInt.abs
+# javascript.builtins.BigInt.cbrt
+# javascript.builtins.BigInt.max
+# javascript.builtins.BigInt.min
+# javascript.builtins.BigInt.pow
+# javascript.builtins.BigInt.sign
+# javascript.builtins.BigInt.sqrt
++ web-features:bigint-math
+
+# api.Element.pseudo.type_parameter
+# api.Element.pseudo.type_parameter.after_pseudo
+# api.Element.pseudo.type_parameter.backdrop_pseudo
+# api.Element.pseudo.type_parameter.before_pseudo
+# api.Element.pseudo.type_parameter.marker_pseudo
+# api.Element.pseudo.type_parameter.scroll-marker_pseudo
+# api.Element.pseudo.type_parameter.view-transition-group_pseudo
+# api.Element.pseudo.type_parameter.view-transition-image-pair_pseudo
+# api.Element.pseudo.type_parameter.view-transition-transition-new_pseudo
+# api.Element.pseudo.type_parameter.view-transition-transition-old_pseudo
+# api.Element.pseudo.type_parameter.view-transition_pseudo
++ web-features:css-object-model-csspseudoelement
+
+# api.HTMLAreaElement.hreflang
+# api.HTMLAreaElement.type
+# html.elements.area.hreflang
+# html.elements.area.type
++ web-features:image-maps
+
+# http.headers.Permissions-Policy.language-model
++ web-features:languagemodel
+
+# api.SVGFEImageElement.referrerPolicy
+# api.SVGImageElement.referrerPolicy
+# api.SVGScriptElement.referrerPolicy
+# svg.elements.feImage.referrerpolicy
+# svg.elements.image.referrerpolicy
+# svg.elements.image.referrerpolicy.no-referrer-when-downgrade
+# svg.elements.image.referrerpolicy.origin-when-cross-origin
+# svg.elements.image.referrerpolicy.unsafe-url
+# svg.elements.script.referrerpolicy
+# svg.elements.script.referrerpolicy.no-referrer-when-downgrade
+# svg.elements.script.referrerpolicy.origin-when-cross-origin
+# svg.elements.script.referrerpolicy.unsafe-url
++ web-features:referrer-policy
+
+# api.Sanitizer.setJavascriptURLs
++ web-features:sanitizer
+
+# api.HTMLUserMediaElement
+# api.HTMLUserMediaElement.cancel_event
+# api.HTMLUserMediaElement.error
+# api.HTMLUserMediaElement.error_event
+# api.HTMLUserMediaElement.setConstraints
+# api.HTMLUserMediaElement.stream
+# api.HTMLUserMediaElement.stream_event
+# html.elements.usermedia
++ web-features:usermedia
+
+# api.RTCPeerConnection.cancelDiagnosticLogging_static
+# api.RTCPeerConnection.startDiagnosticLogging_static
+# api.RTCPeerConnection.stopDiagnosticLogging_static
++ web-features:webrtc-diagnostic-logging"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> api.MathMLElement.tabIndex</span>
+<span class="pl-md"><span class="pl-md">-</span> web-features:mathml</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:tabindex</span>
+
+<span class="pl-c"><span class="pl-c">#</span> api.SVGElement.tabIndex</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.global_attributes.tabindex</span>
+<span class="pl-md"><span class="pl-md">-</span> web-features:svg</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:tabindex</span>
+
+<span class="pl-c"><span class="pl-c">#</span> api.SVGTextPathElement</span>
+<span class="pl-c"><span class="pl-c">#</span> api.SVGTextPathElement.href</span>
+<span class="pl-c"><span class="pl-c">#</span> api.SVGTextPathElement.method</span>
+<span class="pl-c"><span class="pl-c">#</span> api.SVGTextPathElement.spacing</span>
+<span class="pl-c"><span class="pl-c">#</span> api.SVGTextPathElement.startOffset</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.textPath</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.textPath.fill</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.textPath.href</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.textPath.spacing</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.textPath.startOffset</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.textPath.systemLanguage</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.textPath.textLength</span>
+<span class="pl-md"><span class="pl-md">-</span> web-features:svg</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:textpath</span>
+
+<span class="pl-c"><span class="pl-c">#</span> javascript.builtins.BigInt.abs</span>
+<span class="pl-c"><span class="pl-c">#</span> javascript.builtins.BigInt.cbrt</span>
+<span class="pl-c"><span class="pl-c">#</span> javascript.builtins.BigInt.max</span>
+<span class="pl-c"><span class="pl-c">#</span> javascript.builtins.BigInt.min</span>
+<span class="pl-c"><span class="pl-c">#</span> javascript.builtins.BigInt.pow</span>
+<span class="pl-c"><span class="pl-c">#</span> javascript.builtins.BigInt.sign</span>
+<span class="pl-c"><span class="pl-c">#</span> javascript.builtins.BigInt.sqrt</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:bigint-math</span>
+
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter</span>
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter.after_pseudo</span>
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter.backdrop_pseudo</span>
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter.before_pseudo</span>
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter.marker_pseudo</span>
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter.scroll-marker_pseudo</span>
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter.view-transition-group_pseudo</span>
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter.view-transition-image-pair_pseudo</span>
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter.view-transition-transition-new_pseudo</span>
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter.view-transition-transition-old_pseudo</span>
+<span class="pl-c"><span class="pl-c">#</span> api.Element.pseudo.type_parameter.view-transition_pseudo</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:css-object-model-csspseudoelement</span>
+
+<span class="pl-c"><span class="pl-c">#</span> api.HTMLAreaElement.hreflang</span>
+<span class="pl-c"><span class="pl-c">#</span> api.HTMLAreaElement.type</span>
+<span class="pl-c"><span class="pl-c">#</span> html.elements.area.hreflang</span>
+<span class="pl-c"><span class="pl-c">#</span> html.elements.area.type</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:image-maps</span>
+
+<span class="pl-c"><span class="pl-c">#</span> http.headers.Permissions-Policy.language-model</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:languagemodel</span>
+
+<span class="pl-c"><span class="pl-c">#</span> api.SVGFEImageElement.referrerPolicy</span>
+<span class="pl-c"><span class="pl-c">#</span> api.SVGImageElement.referrerPolicy</span>
+<span class="pl-c"><span class="pl-c">#</span> api.SVGScriptElement.referrerPolicy</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.feImage.referrerpolicy</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.image.referrerpolicy</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.image.referrerpolicy.no-referrer-when-downgrade</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.image.referrerpolicy.origin-when-cross-origin</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.image.referrerpolicy.unsafe-url</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.script.referrerpolicy</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.script.referrerpolicy.no-referrer-when-downgrade</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.script.referrerpolicy.origin-when-cross-origin</span>
+<span class="pl-c"><span class="pl-c">#</span> svg.elements.script.referrerpolicy.unsafe-url</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:referrer-policy</span>
+
+<span class="pl-c"><span class="pl-c">#</span> api.Sanitizer.setJavascriptURLs</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:sanitizer</span>
+
+<span class="pl-c"><span class="pl-c">#</span> api.HTMLUserMediaElement</span>
+<span class="pl-c"><span class="pl-c">#</span> api.HTMLUserMediaElement.cancel_event</span>
+<span class="pl-c"><span class="pl-c">#</span> api.HTMLUserMediaElement.error</span>
+<span class="pl-c"><span class="pl-c">#</span> api.HTMLUserMediaElement.error_event</span>
+<span class="pl-c"><span class="pl-c">#</span> api.HTMLUserMediaElement.setConstraints</span>
+<span class="pl-c"><span class="pl-c">#</span> api.HTMLUserMediaElement.stream</span>
+<span class="pl-c"><span class="pl-c">#</span> api.HTMLUserMediaElement.stream_event</span>
+<span class="pl-c"><span class="pl-c">#</span> html.elements.usermedia</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:usermedia</span>
+
+<span class="pl-c"><span class="pl-c">#</span> api.RTCPeerConnection.cancelDiagnosticLogging_static</span>
+<span class="pl-c"><span class="pl-c">#</span> api.RTCPeerConnection.startDiagnosticLogging_static</span>
+<span class="pl-c"><span class="pl-c">#</span> api.RTCPeerConnection.stopDiagnosticLogging_static</span>
+<span class="pl-mi1"><span class="pl-mi1">+</span> web-features:webrtc-diagnostic-logging</span></pre></div>]]></content>
+        <author>
+            <name>mdn-bot</name>
+            <email>mdn-bot@noreply.github.com</email>
+            <uri>https://github.com/mdn-bot</uri>
+        </author>
+        <published>2026-12-14T04:44:44.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[FF163 drag event reports pointer coordinates]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31459</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31459"/>
+        <updated>2026-12-14T04:56:45.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF163 sets the pointer coordinates on the <code class="notranslate">drag</code> event in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=505521" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=505521</a></p>
+<p dir="auto">Before this, the coordinate properties of a <code class="notranslate">drag</code> event (<code class="notranslate">clientX</code>/<code class="notranslate">clientY</code>, <code class="notranslate">pageX</code>/<code class="notranslate">pageY</code>, <code class="notranslate">screenX</code>/<code class="notranslate">screenY</code>) didn't follow the pointer. The event was fired without a position, so every <code class="notranslate">drag</code> event reported the top-left corner of the browser's content area. That's <code class="notranslate">0</code> for <code class="notranslate">clientX</code>/<code class="notranslate">clientY</code> in an unscrolled top-level page, but not in an iframe, and <code class="notranslate">screenX</code>/<code class="notranslate">screenY</code> give the content area's screen position.</p>
+<p dir="auto">This corrects the Firefox note on <code class="notranslate">api.HTMLElement.drag_event</code> (added in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3860075099" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/28928" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/28928/hovercard" href="https://github.com/mdn/browser-compat-data/pull/28928">#28928</a>), which said the values are always <code class="notranslate">0</code>, and makes it apply only before Firefox 163. The note uses the present tense, following the notes guideline in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5727053940" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30762" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/30762/hovercard" href="https://github.com/mdn/browser-compat-data/pull/30762">#30762</a>.</p>
+<p dir="auto">I haven't split the support statement or added <code class="notranslate">partial_implementation</code>, because <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3860075099" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/28928" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/28928/hovercard" href="https://github.com/mdn/browser-compat-data/pull/28928">#28928</a> decided this behaviour is not a partial implementation.</p>
+<p dir="auto">This is behind pref <code class="notranslate">dom.event.drag.include_coordinates</code> that is <code class="notranslate">true</code> on all channels.</p>
+<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6895257264" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46954" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46954/hovercard" href="https://github.com/mdn/content/issues/46954">mdn/content#46954</a></p>]]></content>
+        <author>
+            <name>hamishwillee</name>
+            <email>hamishwillee@noreply.github.com</email>
+            <uri>https://github.com/hamishwillee</uri>
+        </author>
+        <published>2026-12-14T03:40:36.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[FF163 setHTMLUnsafe() runScripts option in Nightly]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31458</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31458"/>
+        <updated>2026-12-14T03:06:15.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF163 adds support for the <code class="notranslate">runScripts</code> option of <code class="notranslate">Element.setHTMLUnsafe()</code> and <code class="notranslate">ShadowRoot.setHTMLUnsafe()</code> in Nightly in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2074433" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2074433</a></p>
+<p dir="auto">This sets Firefox to <code class="notranslate">preview</code> (with <code class="notranslate">impl_url</code>) for <code class="notranslate">api.Element.setHTMLUnsafe.options_runscripts_parameter</code> and <code class="notranslate">api.ShadowRoot.setHTMLUnsafe.options_runscripts_parameter</code>.</p>
+<p dir="auto">The pref <code class="notranslate">dom.element.set-html-unsafe.run-scripts.enabled</code> is <code class="notranslate">@IS_NIGHTLY_BUILD@</code>, so desktop and Android Nightly only.</p>
+<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6847196417" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46900" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46900/hovercard" href="https://github.com/mdn/content/issues/46900">mdn/content#46900</a></p>]]></content>
+        <author>
+            <name>hamishwillee</name>
+            <email>hamishwillee@noreply.github.com</email>
+            <uri>https://github.com/hamishwillee</uri>
+        </author>
+        <published>2026-12-14T03:05:41.000Z</published>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[[WebExt] note on Chrome deprecation of runtime.getBackgroundPage]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31456</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31456"/>
-        <updated>2026-12-13T15:31:09.000Z</updated>
+        <updated>2026-12-14T02:36:28.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/7352080?v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
 <p dir="auto">This change adds a note that <code class="notranslate">runtime.getBackgroundPage</code> was deprecated in Chrome 133 as per <a href="https://developer.chrome.com/docs/extensions/reference/api/runtime#method-getBackgroundPage" rel="nofollow">https://developer.chrome.com/docs/extensions/reference/api/runtime#method-getBackgroundPage</a></p>]]></content>
         <author>
@@ -363,83 +611,5 @@
             <uri>https://github.com/robin11030o</uri>
         </author>
         <published>2026-12-10T13:38:16.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add prefers-bold-text CSS media query]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31422</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31422"/>
-        <updated>2026-12-10T13:30:22.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add prefers-bold-text CSS media query, <a href="https://drafts.csswg.org/mediaqueries-5/#prefers-bold-text" rel="nofollow">https://drafts.csswg.org/mediaqueries-5/#prefers-bold-text</a>.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Behind a flag, first landed in 161: <a href="https://chromiumdash.appspot.com/commits?commit=34ce87ad4ede04998bdf2e19bc776943676b187e&amp;platform=Android" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=34ce87ad4ede04998bdf2e19bc776943676b187e&amp;platform=Android</a></p>
-<p dir="auto"><a href="https://chromestatus.com/feature/6309160944795648" rel="nofollow">https://chromestatus.com/feature/6309160944795648</a></p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-12-10T13:29:53.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add HTMLElement.scrollParent]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31420</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31420"/>
-        <updated>2026-12-10T12:35:07.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add HTMLElement.scrollParent, <a href="https://drafts.csswg.org/cssom-view/#dom-htmlelement-scrollparent" rel="nofollow">https://drafts.csswg.org/cssom-view/#dom-htmlelement-scrollparent</a></p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Still behind a flag today: <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/html/html_element.idl;l=64" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/html/html_element.idl;l=64</a></p>
-<p dir="auto">Added behind a flag in v139: <a href="https://chromiumdash.appspot.com/commits?commit=0fc3094ee42735060b3ff59cb62d71779aeb86de" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=0fc3094ee42735060b3ff59cb62d71779aeb86de</a></p>
-<p dir="auto">Chromstatus: <a href="https://chromestatus.com/feature/5132203583078400" rel="nofollow">https://chromestatus.com/feature/5132203583078400</a></p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-12-10T12:34:39.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add Connection Allowlists Embedded Enforcement]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31419</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31419"/>
-        <updated>2026-12-10T12:23:47.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add data for Connection Allowlists Embedded Enforcement, <a href="https://w3c.github.io/connection-allowlists/#embedded-enforcement" rel="nofollow">https://w3c.github.io/connection-allowlists/#embedded-enforcement</a></p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Still behind a flag in Chromium today: <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/html/html_iframe_element.idl;l=47?q=HTMLIFrameElement%20idl&amp;ss=chromium" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/html/html_iframe_element.idl;l=47?q=HTMLIFrameElement%20idl&amp;ss=chromium</a></p>
-<p dir="auto">Flag added in v152 <a href="https://chromiumdash.appspot.com/commits?commit=9d83ab266ba6556af83fde7a5f81f55f33aa493a" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=9d83ab266ba6556af83fde7a5f81f55f33aa493a</a></p>
-<p dir="auto">Chromestatus: <a href="https://chromestatus.com/feature/5657801797009408" rel="nofollow">https://chromestatus.com/feature/5657801797009408</a></p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-12-10T12:23:08.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add Device Attributes API]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31418</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31418"/>
-        <updated>2026-12-10T11:15:36.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Add Device Attributes API, <a href="https://wicg.github.io/WebApiDevice/device_attributes/" rel="nofollow">https://wicg.github.io/WebApiDevice/device_attributes/</a></p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Still behind a flag today: <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/managed_device/navigator_managed_data.idl" rel="nofollow">https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/managed_device/navigator_managed_data.idl</a></p>
-<p dir="auto">In v91 parts of this interface got enabled (see the existing data) and the Device Attribute parts were put behind a flag, <a href="https://chromiumdash.appspot.com/commits?commit=f096475c06480d4b80882cae5b9a0362406e74ad" rel="nofollow">https://chromiumdash.appspot.com/commits?commit=f096475c06480d4b80882cae5b9a0362406e74ad</a></p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>Elchi3</name>
-            <email>Elchi3@noreply.github.com</email>
-            <uri>https://github.com/Elchi3</uri>
-        </author>
-        <published>2026-12-10T11:15:05.000Z</published>
     </entry>
 </feed>
