@@ -2,16 +2,42 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-content.rss</id>
     <title>mdn/content update content</title>
-    <updated>2026-12-15T22:32:06.014Z</updated>
+    <updated>2026-12-16T10:00:18.194Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-content.rss"/>
     <subtitle>mdn/content update content on GitHub</subtitle>
     <rights>github-search-rss</rights>
     <entry>
+        <title type="html"><![CDATA[Iterator helpers: fix copy-paste errors in windows(), zip(), zipKeyed() and includes()]]></title>
+        <id>https://github.com/mdn/content/pull/47062</id>
+        <link href="https://github.com/mdn/content/pull/47062"/>
+        <updated>2026-12-16T08:26:47.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/295596204?u=740a2243dcb668aa81de3267a1dd671cbf7b94a5&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Fixes a few leftovers from copying text between the iterator helper pages:</p>
+<ul dir="auto">
+<li><code class="notranslate">windows()</code>: the Exceptions section says "Thrown if <code class="notranslate">limit</code> ...", but the method has no <code class="notranslate">limit</code> parameter. It is <code class="notranslate">windowSize</code> (the text came from <code class="notranslate">take()</code>).</li>
+<li><code class="notranslate">zipKeyed()</code>: "will start by yielding the following arrays", but the example below it (and the method) yields objects.</li>
+<li><code class="notranslate">zip()</code> and <code class="notranslate">zipKeyed()</code>: "the input may looks like this" → "may look like this".</li>
+<li><code class="notranslate">includes()</code>: "compares <code class="notranslate">searchElement</code> to elements of the array" → "elements of the iterator".</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">The <code class="notranslate">windows()</code> one is the important one: a reader looking up why <code class="notranslate">windows()</code> threw sees a parameter name that doesn't exist on that method. The others are small wording fixes on the same set of pages.</p>
+<h3 dir="auto">Additional details</h3>
+<p dir="auto">The <code class="notranslate">windows()</code> exceptions match the iterator chunking proposal spec: a <code class="notranslate">TypeError</code> if <code class="notranslate">windowSize</code> is not an integral Number (or <code class="notranslate">undersized</code> is not <code class="notranslate">"only-full"</code>/<code class="notranslate">"allow-partial"</code>), and a <code class="notranslate">RangeError</code> if <code class="notranslate">windowSize</code> is not between 1 and 2<sup>32</sup> − 1: <a href="https://github.com/tc39/proposal-iterator-chunking/blob/main/spec.emu">https://github.com/tc39/proposal-iterator-chunking/blob/main/spec.emu</a></p>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto">None.</p>]]></content>
+        <author>
+            <name>abdullahjdev</name>
+            <email>abdullahjdev@noreply.github.com</email>
+            <uri>https://github.com/abdullahjdev</uri>
+        </author>
+        <published>2026-12-16T08:25:29.000Z</published>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[[Technical review] BiDi emulation module - `setMediaFeaturesOverride` command page]]></title>
         <id>https://github.com/mdn/content/pull/47061</id>
         <link href="https://github.com/mdn/content/pull/47061"/>
-        <updated>2026-12-15T21:43:34.000Z</updated>
+        <updated>2026-12-16T08:22:07.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/23019147?u=4c0de81596ced64dc067dea5686f7ca2912db0cb&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
 <p dir="auto">This PR adds a page for the <code class="notranslate">emulation.setMediaFeaturesOverride</code> command.</p>
 <div class="markdown-alert markdown-alert-note" dir="auto"><p class="markdown-alert-title" dir="auto"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p dir="auto">While the <a href="https://w3c.github.io/webdriver-bidi/#cddl-type-emulationmediafeatures" rel="nofollow">CDDL</a> defines many media features, this PR documents only <code class="notranslate">prefers-color-scheme</code>, which aligns with what we have in <a href="https://github.com/mdn/browser-compat-data/blob/main/webdriver/bidi/emulation.json#L546-L611">BCD</a> at the moment.</p>
@@ -272,7 +298,7 @@
         <title type="html"><![CDATA[Add white-space-trim CSS property page]]></title>
         <id>https://github.com/mdn/content/pull/47045</id>
         <link href="https://github.com/mdn/content/pull/47045"/>
-        <updated>2026-12-15T22:10:12.000Z</updated>
+        <updated>2026-12-16T02:47:13.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/1795135?u=8b4759f2d0964426ac6f2aeacf061ad1ee0e24db&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Supported in Safari 27.3.</p>
 <p dir="auto">Some bugs have recently been fixed in STP</p>
 <p dir="auto">Spec: <a href="https://drafts.csswg.org/css-text-4/#white-space-trim" rel="nofollow">https://drafts.csswg.org/css-text-4/#white-space-trim</a></p>]]></content>
@@ -402,29 +428,5 @@
             <uri>https://github.com/dipikabh</uri>
         </author>
         <published>2026-12-13T15:28:16.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Clarify how selected image source density scales naturalWidth]]></title>
-        <id>https://github.com/mdn/content/pull/47022</id>
-        <link href="https://github.com/mdn/content/pull/47022"/>
-        <updated>2026-12-13T02:09:04.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/4772843?u=3a0fbfd0b2962398b20f71bc4f5b38e6de801ffe&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="942616887" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/6835" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/6835/hovercard" href="https://github.com/mdn/content/issues/6835">#6835</a></p>
-<h3 dir="auto">Summary</h3>
-<p dir="auto">Clarifies how responsive image source widths, <code class="notranslate">srcset</code> width descriptors, <code class="notranslate">sizes</code> slot widths, and <code class="notranslate">HTMLImageElement.naturalWidth</code> relate in MDN documentation:</p>
-<ul dir="auto">
-<li><strong><code class="notranslate">files/en-us/web/api/htmlimageelement/naturalwidth/index.md</code></strong>: Explains that <code class="notranslate">naturalWidth</code> is scaled by the selected image source's pixel density rather than the device pixel ratio directly (e.g., an 800-pixel-wide source with a <code class="notranslate">2x</code> density reports <code class="notranslate">400</code> CSS pixels), clarifies that changing rendered width via CSS does not change <code class="notranslate">naturalWidth</code> for the same source, links to the resolution-switching section of the responsive images guide, and trims the opening line of the browser-intervention note.</li>
-<li><strong><code class="notranslate">files/en-us/web/html/guides/responsive_images/index.md</code></strong>: Defines <code class="notranslate">480w</code> as a width descriptor in image pixels distinct from CSS lengths like <code class="notranslate">480px</code>, and adds an example showing how selecting an <code class="notranslate">800w</code> candidate for a <code class="notranslate">400px</code> slot yields an effective <code class="notranslate">2x</code> density and a <code class="notranslate">naturalWidth</code> of <code class="notranslate">400</code> CSS pixels.</li>
-</ul>
-<h3 dir="auto">Verification</h3>
-<ul dir="auto">
-<li>Ran with AI assistance: <code class="notranslate">git apply --check</code> (against <code class="notranslate">11449f5f9b7c64af49c2a1c54e3332e473ace92b</code>), <code class="notranslate">git diff --check</code>, Prettier, and <code class="notranslate">markdownlint</code>.</li>
-<li>Tested with AI assistance in Chrome: <code class="notranslate">HTMLImageElement.naturalWidth</code> across plain <code class="notranslate">src</code> (<code class="notranslate">800</code> CSS px), <code class="notranslate">srcset="... 800w"</code> with <code class="notranslate">sizes="400px"</code> (<code class="notranslate">400</code> CSS px), and <code class="notranslate">srcset="... 2x"</code> (<code class="notranslate">400</code> CSS px), all rendered at <code class="notranslate">250px</code> CSS width at DPR <code class="notranslate">1</code> and DPR <code class="notranslate">2</code>.</li>
-</ul>]]></content>
-        <author>
-            <name>dooodledad</name>
-            <email>dooodledad@noreply.github.com</email>
-            <uri>https://github.com/dooodledad</uri>
-        </author>
-        <published>2026-12-12T22:39:50.000Z</published>
     </entry>
 </feed>
