@@ -2,11 +2,203 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-content.rss</id>
     <title>mdn/content update content</title>
-    <updated>2026-12-16T10:00:18.194Z</updated>
+    <updated>2026-12-16T19:48:46.249Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-content.rss"/>
     <subtitle>mdn/content update content on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Document user activation for Clipboard write methods]]></title>
+        <id>https://github.com/mdn/content/pull/47070</id>
+        <link href="https://github.com/mdn/content/pull/47070"/>
+        <updated>2026-12-16T19:15:59.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/65136524?u=fe68bf140ec60f5f9e76ec0a573fd822c337f7ad&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Update the security sections for <code class="notranslate">Clipboard.write()</code> and <code class="notranslate">Clipboard.writeText()</code> to explain when transient user activation or clipboard-write permission is required and link to the Clipboard API overview for browser-specific details.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">Readers could see that a secure context is required but had to leave the method pages to find out why a write might not be allowed even in one.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li>References: <a href="https://www.w3.org/TR/clipboard-apis/#check-clipboard-write-permission" rel="nofollow">Clipboard API specification</a> and <a href="https://webkit.org/blog/10855/async-clipboard-api/" rel="nofollow">WebKit’s Async Clipboard API notes</a>.</li>
+<li>Verification: Prettier and Markdownlint passed for both pages using the repository’s configuration. Both linked section anchors were checked. No browser tests were run; this is a documentation-only change.</li>
+<li>OpenAI Codex helped draft and verify the change. I reviewed the documentation wording before submission.</li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #47065.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7051005706" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47065" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/47065/hovercard" href="https://github.com/mdn/content/issues/47065">#47065</a></p>]]></content>
+        <author>
+            <name>nima000006</name>
+            <email>nima000006@noreply.github.com</email>
+            <uri>https://github.com/nima000006</uri>
+        </author>
+        <published>2026-12-16T19:14:19.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[build(deps): replace `node-html-parser` with `cheerio`]]></title>
+        <id>https://github.com/mdn/content/pull/47068</id>
+        <link href="https://github.com/mdn/content/pull/47068"/>
+        <updated>2026-12-16T14:47:22.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/495429?u=9d0bf7e5c07194485c7f81827005599ecced9712&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Use <code class="notranslate">cheerio</code> (already a dependency) to extract external links in <code class="notranslate">scripts/analyze-pr-build.js</code>, and drop <code class="notranslate">node-html-parser</code>.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">Remove a dependency that publishes several releases per day and creates Dependabot noise.</p>
+<h3 dir="auto">Additional details</h3>
+<p dir="auto"><code class="notranslate">node-html-parser</code> was only used in <code class="notranslate">scripts/analyze-pr-build.js</code>, to read <code class="notranslate">href</code> values from <code class="notranslate">a[href]</code> elements.</p>
+<h3 dir="auto">Related issues and pull requests</h3>
+]]></content>
+        <author>
+            <name>caugner</name>
+            <email>caugner@noreply.github.com</email>
+            <uri>https://github.com/caugner</uri>
+        </author>
+        <published>2026-12-16T14:37:25.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Make parameter names match the syntax on 12 Web API pages]]></title>
+        <id>https://github.com/mdn/content/pull/47066</id>
+        <link href="https://github.com/mdn/content/pull/47066"/>
+        <updated>2026-12-16T12:00:58.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/295596204?u=740a2243dcb668aa81de3267a1dd671cbf7b94a5&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">On these pages, a parameter in the "Parameters" list has a different name from the same parameter in the "Syntax" block. I renamed the list entry so it matches the syntax:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Page</th>
+<th>Syntax</th>
+<th>Parameters list (before)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">DragEvent()</code></td>
+<td><code class="notranslate">dragEventInit</code></td>
+<td><code class="notranslate">eventInitDict</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">Touch()</code></td>
+<td><code class="notranslate">options</code></td>
+<td><code class="notranslate">touchInit</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">FormDataEvent()</code></td>
+<td><code class="notranslate">formEventInit</code></td>
+<td><code class="notranslate">options</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">StorageEvent.initStorageEvent()</code></td>
+<td><code class="notranslate">type</code></td>
+<td><code class="notranslate">typeArg</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">WebGL2RenderingContext.getUniformBlockIndex()</code></td>
+<td><code class="notranslate">uniformBlockName</code></td>
+<td><code class="notranslate">uniformName</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">WebGL2RenderingContext.clearBuffer[fiv]()</code></td>
+<td><code class="notranslate">drawbuffer</code></td>
+<td><code class="notranslate">drawBuffer</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">SubtleCrypto.wrapKey()</code></td>
+<td><code class="notranslate">wrappingKey</code></td>
+<td><code class="notranslate">wrappingkey</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">Highlight.forEach()</code></td>
+<td><code class="notranslate">callbackFn</code></td>
+<td><code class="notranslate">callback</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">HighlightRegistry.forEach()</code></td>
+<td><code class="notranslate">callbackFn</code></td>
+<td><code class="notranslate">callback</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">XRSession.requestReferenceSpace()</code></td>
+<td><code class="notranslate">referenceSpaceType</code></td>
+<td><code class="notranslate">type</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">BluetoothRemoteGATTCharacteristic.writeValue()</code></td>
+<td><code class="notranslate">buffer</code></td>
+<td><code class="notranslate">value</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><code class="notranslate">OverconstrainedError()</code> was the other way round: the Parameters section documents <code class="notranslate">constraint</code> and an optional <code class="notranslate">message</code>, but the syntax block showed <code class="notranslate">new OverconstrainedError()</code> with no arguments. I added the two forms, matching the spec's <code class="notranslate">constructor(DOMString constraint, optional DOMString message = "")</code>.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">Readers match the names in the syntax block against the parameter descriptions. When they differ (or, for <code class="notranslate">OverconstrainedError()</code>, when the syntax shows no arguments at all) it looks like there are two different parameters, or that a documented parameter doesn't exist.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li>Found with a small script that compares the identifiers in each page's <code class="notranslate">js-nolint</code> Syntax block with the backticked names in its <code class="notranslate">### Parameters</code> list. After this change the 12 pages no longer show up.</li>
+<li><code class="notranslate">OverconstrainedError</code> constructor in the Media Capture and Streams IDL (webref): <code class="notranslate">constructor(DOMString constraint, optional DOMString message = "");</code></li>
+<li><code class="notranslate">getUniformBlockIndex(WebGLProgram program, DOMString uniformBlockName)</code> and <code class="notranslate">clearBufferfv(GLenum buffer, GLint drawbuffer, ...)</code> in the WebGL 2 IDL use the same names as the syntax blocks.</li>
+<li><code class="notranslate">prettier --check</code> (3.10.2, the repo's version and config) passes on all changed files.</li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto">None.</p>]]></content>
+        <author>
+            <name>abdullahjdev</name>
+            <email>abdullahjdev@noreply.github.com</email>
+            <uri>https://github.com/abdullahjdev</uri>
+        </author>
+        <published>2026-12-16T11:59:27.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Fix incorrect description of sorting behavior when no compare functio…]]></title>
+        <id>https://github.com/mdn/content/pull/47064</id>
+        <link href="https://github.com/mdn/content/pull/47064"/>
+        <updated>2026-12-16T11:26:11.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/174747728?v=4" width="64" height="64" alt=""/><br/><p dir="auto">…n is provided</p>
+
+
+<h3 dir="auto">Description</h3>
+
+<h3 dir="auto">Motivation</h3>
+
+<h3 dir="auto">Additional details</h3>
+
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #47053.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7022345515" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47053" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/47053/hovercard" href="https://github.com/mdn/content/issues/47053">#47053</a></p>
+
+
+
+]]></content>
+        <author>
+            <name>Lk-ux</name>
+            <email>Lk-ux@noreply.github.com</email>
+            <uri>https://github.com/Lk-ux</uri>
+        </author>
+        <published>2026-12-16T11:24:42.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strengthen accessibility warnings and information around inert and in…]]></title>
+        <id>https://github.com/mdn/content/pull/47063</id>
+        <link href="https://github.com/mdn/content/pull/47063"/>
+        <updated>2026-12-16T10:37:35.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/><p dir="auto">…teractivity</p>
+
+
+<h3 dir="auto">Description</h3>
+<p dir="auto">As explained in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3992268895" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/43250" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/43250/hovercard" href="https://github.com/mdn/content/issues/43250">#43250</a>, our reference material for the HTML <code class="notranslate">inert</code> attribute and the CSS <code class="notranslate">interactivity</code> property isn't good enough in terms of explaining the accessibility implications of those features and warning against copying and pasting trivial examples that will be anti-patterns if used in production.</p>
+<p dir="auto">This PR aims to fix such issues. I've also cleaned up the pages in general and added feature detection to the <code class="notranslate">interactivity</code> page that displays "not supported" banners on examples in non-supporting browsers.</p>
+
+<h3 dir="auto">Motivation</h3>
+
+<h3 dir="auto">Additional details</h3>
+
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #43250.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3992268895" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/43250" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/43250/hovercard" href="https://github.com/mdn/content/issues/43250">#43250</a></p>
+
+
+
+]]></content>
+        <author>
+            <name>chrisdavidmills</name>
+            <email>chrisdavidmills@noreply.github.com</email>
+            <uri>https://github.com/chrisdavidmills</uri>
+        </author>
+        <published>2026-12-16T10:36:07.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Iterator helpers: fix copy-paste errors in windows(), zip(), zipKeyed() and includes()]]></title>
         <id>https://github.com/mdn/content/pull/47062</id>
@@ -37,7 +229,7 @@
         <title type="html"><![CDATA[[Technical review] BiDi emulation module - `setMediaFeaturesOverride` command page]]></title>
         <id>https://github.com/mdn/content/pull/47061</id>
         <link href="https://github.com/mdn/content/pull/47061"/>
-        <updated>2026-12-16T08:22:07.000Z</updated>
+        <updated>2026-12-16T15:18:53.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/23019147?u=4c0de81596ced64dc067dea5686f7ca2912db0cb&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
 <p dir="auto">This PR adds a page for the <code class="notranslate">emulation.setMediaFeaturesOverride</code> command.</p>
 <div class="markdown-alert markdown-alert-note" dir="auto"><p class="markdown-alert-title" dir="auto"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p dir="auto">While the <a href="https://w3c.github.io/webdriver-bidi/#cddl-type-emulationmediafeatures" rel="nofollow">CDDL</a> defines many media features, this PR documents only <code class="notranslate">prefers-color-scheme</code>, which aligns with what we have in <a href="https://github.com/mdn/browser-compat-data/blob/main/webdriver/bidi/emulation.json#L546-L611">BCD</a> at the moment.</p>
@@ -244,7 +436,7 @@
         <title type="html"><![CDATA[[Technical review] BiDi emulation module - `setNetworkConditions` and `setUserAgentOverride` commands]]></title>
         <id>https://github.com/mdn/content/pull/47049</id>
         <link href="https://github.com/mdn/content/pull/47049"/>
-        <updated>2026-12-15T18:43:31.000Z</updated>
+        <updated>2026-12-16T15:18:51.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/23019147?u=4c0de81596ced64dc067dea5686f7ca2912db0cb&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
 <p dir="auto">This PR adds pages for two emulation module commands:</p>
 <ul dir="auto">
@@ -270,7 +462,7 @@
         <title type="html"><![CDATA[Technical review: Document scroll-marker-group modes]]></title>
         <id>https://github.com/mdn/content/pull/47048</id>
         <link href="https://github.com/mdn/content/pull/47048"/>
-        <updated>2026-12-14T16:24:22.000Z</updated>
+        <updated>2026-12-16T15:49:22.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
 
 <h3 dir="auto">Description</h3>
@@ -325,108 +517,5 @@
             <uri>https://github.com/hamishwillee</uri>
         </author>
         <published>2026-12-14T06:37:27.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Drag event: example coordinates log, and drag and drop event page fixes]]></title>
-        <id>https://github.com/mdn/content/pull/47040</id>
-        <link href="https://github.com/mdn/content/pull/47040"/>
-        <updated>2026-12-14T05:03:04.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF163 sets the pointer coordinates on the <code class="notranslate">drag</code> event in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=505521" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=505521</a></p>
-<p dir="auto">This updates the <code class="notranslate">drag</code> event example so it shows those coordinates:</p>
-<ul dir="auto">
-<li>Adds a reset button (following the live samples guide), because once the element is dropped the example can't be returned to its initial state.</li>
-<li>Replaces the <code class="notranslate">console.log()</code> in the <code class="notranslate">drag</code> handler with an on-page log of <code class="notranslate">clientX</code>/<code class="notranslate">clientY</code>, <code class="notranslate">pageX</code>/<code class="notranslate">pageY</code> and <code class="notranslate">screenX</code>/<code class="notranslate">screenY</code>.</li>
-<li>It also fixes up the <code class="notranslate">drag</code> event page to match the WebAPI template.</li>
-</ul>
-<p dir="auto">I didn't want to work on the other events "properly" as this is for an FF issue. So I just did template consistency issues to ensure that the drag event didn't drift off format.</p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6895257264" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46954" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46954/hovercard" href="https://github.com/mdn/content/issues/46954">#46954</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-12-14T04:55:26.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Document video source fallback and playback errors]]></title>
-        <id>https://github.com/mdn/content/pull/47039</id>
-        <link href="https://github.com/mdn/content/pull/47039"/>
-        <updated>2026-12-14T04:48:51.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/153928632?u=b6c81e1cd904a54c19d41c12cc46d9599253087d&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Fill in the media support guide's sections on source selection, format checks, and playback errors. The examples show ordered WebM and MP4 sources, a transcript that stays available, and an error message for a video with a direct source.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">Readers need a way to distinguish a rejected source candidate from a playback failure and give users an alternative in either case. The guide now covers media support and removes the empty CSS and memory management headings.</p>
-<h3 dir="auto">Additional details</h3>
-<ul dir="auto">
-<li>Ran the examples in headless Chromium. The browser selected the MP4 after the WebM returned 404. A missing direct source displayed the error status and left the transcript link visible.</li>
-<li>Markdownlint, Prettier, and <code class="notranslate">git diff --check</code> passed. The local Rari build stopped while fetching <code class="notranslate">@webref/css</code> because the registry TLS certificate could not be validated.</li>
-</ul>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto">Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1652869303" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/25887" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/25887/hovercard" href="https://github.com/mdn/content/issues/25887">#25887</a>.</p>]]></content>
-        <author>
-            <name>aahanaahir22</name>
-            <email>aahanaahir22@noreply.github.com</email>
-            <uri>https://github.com/aahanaahir22</uri>
-        </author>
-        <published>2026-12-14T04:47:29.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[FF162 SubtleCrypto: raw-secret and raw-public key formats]]></title>
-        <id>https://github.com/mdn/content/pull/47034</id>
-        <link href="https://github.com/mdn/content/pull/47034"/>
-        <updated>2026-12-14T02:23:23.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 adds support for the <code class="notranslate">raw-secret</code> and <code class="notranslate">raw-public</code> key formats in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2086697" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2086697</a></p>
-<p dir="auto">This adds the formats to <code class="notranslate">SubtleCrypto.importKey()</code>, <code class="notranslate">exportKey()</code>, <code class="notranslate">wrapKey()</code> and <code class="notranslate">unwrapKey()</code>.</p>
-<ul dir="auto">
-<li><code class="notranslate">importKey()</code>: add Raw secret and Raw public sections, and list the algorithms that accept each raw format. The Raw list now also includes Ed25519, X25519, HKDF and PBKDF2, which were missing.</li>
-<li>All four methods: add <code class="notranslate">NotSupportedError</code> for an algorithm that doesn't support the given format.</li>
-</ul>
-<p dir="auto"><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5769633376" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46065" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46065/hovercard" href="https://github.com/mdn/content/pull/46065">#46065</a> (ML-KEM) also adds a "Raw public" section to <code class="notranslate">importKey()</code>, so whichever merges second needs a small rebase.</p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558785006" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46656" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46656/hovercard" href="https://github.com/mdn/content/issues/46656">#46656</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-12-14T02:18:26.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Just fixed the grid area edges in grid row grid row start and grid row end]]></title>
-        <id>https://github.com/mdn/content/pull/47032</id>
-        <link href="https://github.com/mdn/content/pull/47032"/>
-        <updated>2026-12-13T23:08:56.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/140365988?v=4" width="64" height="64" alt=""/><br/><p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #46944.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6890429629" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46944" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46944/hovercard" href="https://github.com/mdn/content/issues/46944">#46944</a></p>
-<p dir="auto">grid row places items on rows so the edges are block-start and block-end not inline</p>]]></content>
-        <author>
-            <name>ChronoXEN</name>
-            <email>ChronoXEN@noreply.github.com</email>
-            <uri>https://github.com/ChronoXEN</uri>
-        </author>
-        <published>2026-12-13T23:07:20.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[Technical review] BiDi emulation module - `setScreenOrientationOverride` and `setScreenSettingsOverride` commands]]></title>
-        <id>https://github.com/mdn/content/pull/47029</id>
-        <link href="https://github.com/mdn/content/pull/47029"/>
-        <updated>2026-12-14T18:58:28.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/23019147?u=4c0de81596ced64dc067dea5686f7ca2912db0cb&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">This PR adds pages for two emulation module commands:</p>
-<ul dir="auto">
-<li><code class="notranslate">emulation.setScreenOrientationOverride</code></li>
-<li><code class="notranslate">emulation.setScreenSettingsOverride</code></li>
-</ul>
-<h3 dir="auto">Spec links</h3>
-<ul dir="auto">
-<li><a href="https://w3c.github.io/webdriver-bidi/#command-emulation-setScreenOrientationOverride" rel="nofollow">https://w3c.github.io/webdriver-bidi/#command-emulation-setScreenOrientationOverride</a></li>
-<li><a href="https://w3c.github.io/webdriver-bidi/#command-emulation-setScreenSettingsOverride" rel="nofollow">https://w3c.github.io/webdriver-bidi/#command-emulation-setScreenSettingsOverride</a></li>
-</ul>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto">Project tracker: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5013788640" data-permission-text="Title is private" data-url="https://github.com/mdn/mdn/issues/851" data-hovercard-type="issue" data-hovercard-url="/mdn/mdn/issues/851/hovercard" href="https://github.com/mdn/mdn/issues/851">mdn/mdn#851</a></p>]]></content>
-        <author>
-            <name>dipikabh</name>
-            <email>dipikabh@noreply.github.com</email>
-            <uri>https://github.com/dipikabh</uri>
-        </author>
-        <published>2026-12-13T15:28:16.000Z</published>
     </entry>
 </feed>

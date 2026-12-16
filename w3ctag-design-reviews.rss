@@ -2,11 +2,35 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/w3ctag-design-reviews.rss</id>
     <title>w3ctag/design-reviews Design Issues</title>
-    <updated>2026-12-16T10:00:08.636Z</updated>
+    <updated>2026-12-16T19:48:37.886Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/w3ctag-design-reviews.rss"/>
     <subtitle>w3ctag/design-reviews Design Issues on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Question: hooks vs explicit calls in specs]]></title>
+        <id>https://github.com/w3ctag/design-reviews/issues/1326</id>
+        <link href="https://github.com/w3ctag/design-reviews/issues/1326"/>
+        <updated>2026-12-16T10:26:21.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/88566?u=046a5e84d9d9f0c92c1d358b010a7f2617678b74&v=4" width="64" height="64" alt=""/><br/><p dir="auto">When integrating between different specifications, it's sometimes common for a single point in a spec to "hook" into multiple other specs in a similar fashion.</p>
+<p dir="auto">There are two common ways to go about this:</p>
+<ul dir="auto">
+<li>Explicitly calling all those clients (see <a href="https://html.spec.whatwg.org/multipage/interaction.html#update-the-visibility-state" rel="nofollow">visibility change steps</a></li>
+<li>Providing a generic hook, and letting the other specs define them, e.g. <a href="https://www.w3.org/TR/css-values-4/#typedef-url-modifier" rel="nofollow">URL modifiers</a></li>
+</ul>
+<p dir="auto">I find that I usually lean toward the former - it creates an explicit order of operations, and the number of specs are anyway finite and an order of magnitude of 1-10 callers.</p>
+<p dir="auto">It's a little less obvious when it's not a set of steps (like in URL), but even there I feel that it's better if the clients are called out in order rather than "hooked".</p>
+<p dir="auto">I wonder if it's worth adding something about this to the API design principles.</p>
+
+<hr>
+<p dir="auto">Track conversations at <a href="https://tag-github-bot.w3.org/gh/w3ctag/design-reviews/1326" rel="nofollow">https://tag-github-bot.w3.org/gh/w3ctag/design-reviews/1326</a></p>]]></content>
+        <author>
+            <name>noamr</name>
+            <email>noamr@noreply.github.com</email>
+            <uri>https://github.com/noamr</uri>
+        </author>
+        <published>2026-12-16T10:26:18.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[[wg/webapps] Web Applications Working Group Charter]]></title>
         <id>https://github.com/w3ctag/design-reviews/issues/1325</id>
@@ -1449,105 +1473,5 @@ partial <span class="pl-k">interface</span> <span class="pl-en">LanguageModel</s
             <uri>https://github.com/nicholascar</uri>
         </author>
         <published>2026-11-08T12:43:18.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[WG New Spec: SHACL 1.2 Profiling]]></title>
-        <id>https://github.com/w3ctag/design-reviews/issues/1305</id>
-        <link href="https://github.com/w3ctag/design-reviews/issues/1305"/>
-        <updated>2026-12-07T22:23:49.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/7321872?u=05b15f5227ae88d133d93c825978ae71ee8ecfe1&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Specification</h3>
-<p dir="auto"><a href="https://w3c.github.io/data-shapes/shacl12-profiling/" rel="nofollow">https://w3c.github.io/data-shapes/shacl12-profiling/</a></p>
-<h3 dir="auto">Explainer</h3>
-<p dir="auto"><a href="https://w3c.github.io/data-shapes/shacl12-overview/#whatsnew" rel="nofollow">https://w3c.github.io/data-shapes/shacl12-overview/#whatsnew</a></p>
-<h3 dir="auto">Links</h3>
-<ul dir="auto">
-<li>The WG's request for this TAG review: https://  </li>
-<li>Previous early design review, if any: <a href="https://github.com/w3ctag/design-reviews/issues/####">https://github.com/w3ctag/design-reviews/issues/####</a></li>
-<li>An introduction to the feature, aimed at unfamiliar audiences: https://  </li>
-<li>A description of the problems that end-users were facing before this proposal: https://  </li>
-<li>Alternatives considered: https://  </li>
-<li>Examples of how to use the proposal to solve the end-users' problems: https://  </li>
-<li>What do the end-users experience with this proposal: https://  </li>
-<li>User research you did to validate the problem and/or design, if any: https://</li>
-<li>Web Platform Tests:  </li>
-</ul>
-<h3 dir="auto">The specification</h3>
-<ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Follows the <a href="https://www.w3.org/TR/design-principles/" rel="nofollow">Web Platform Design Principles</a>.</li>
-<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Includes Security and Privacy Considerations sections based on answers to the <a href="https://www.w3.org/TR/security-privacy-questionnaire/" rel="nofollow">Security/Privacy Questionnaire</a>.</li>
-</ul>
-<h3 dir="auto">Where and by whom is the work is being done?</h3>
-<ul dir="auto">
-<li>GitHub repo: <a href="https://github.com/w3c/data-shapes/">https://github.com/w3c/data-shapes/</a></li>
-<li>Primary contacts:
-<ul dir="auto">
-<li>Nicholas Car (<a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/nicholascar/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/nicholascar">@nicholascar</a>), KurrawongAI, main editor</li>
-<li>
-
-</li>
-</ul>
-</li>
-<li>Organization/project driving the specification:
-<ul dir="auto">
-<li>KurrawongAI</li>
-<li>NIST</li>
-<li>INRIA</li>
-<li>JPMorgan Chase</li>
-<li>Corning</li>
-</ul>
-</li>
-<li>This work is being funded by:
-<ul dir="auto">
-<li>in-kind only from editors' &amp; co-chairs' orgs</li>
-</ul>
-</li>
-<li>Primary standards group developing this feature:
-<ul dir="auto">
-<li>Data Shapes WG</li>
-</ul>
-</li>
-<li>Incubation and standards groups that have discussed the design:
-<ul dir="auto">
-<li>SHACL CG</li>
-<li>Dataset Exchange WG</li>
-<li>Open Geospatial Consortium</li>
-</ul>
-</li>
-</ul>
-<h3 dir="auto">Feedback so far</h3>
-<ul dir="auto">
-<li>Active horizontal reviews:
-<ul dir="auto">
-<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4466118142" data-permission-text="Title is private" data-url="https://github.com/w3c/data-shapes/issues/891" data-hovercard-type="issue" data-hovercard-url="/w3c/data-shapes/issues/891/hovercard" href="https://github.com/w3c/data-shapes/issues/891">w3c/data-shapes#891</a></li>
-</ul>
-</li>
-<li>Multi-stakeholder feedback:
-<ul dir="auto">
-<li>Dataset Exchange WG (many common editors) that this Spec cannot rely on the elements in DX-PROF as that is undergoing revision. As a result, we have reduced dependence to a minimum</li>
-</ul>
-</li>
-<li>Major unresolved issues with or opposition to this specification:
-<ul dir="auto">
-<li>Unresolved Issues: we have reduced scope so the document now only contains resolved implemented and propositions</li>
-<li>Opposition: we have not encountered any</li>
-</ul>
-</li>
-<li>Status/issue trackers for implementations:
-<ul dir="auto">
-<li><a href="https://w3c.github.io/data-shapes/shacl12-profiling/implementation-report/" rel="nofollow">https://w3c.github.io/data-shapes/shacl12-profiling/implementation-report/</a></li>
-</ul>
-</li>
-</ul>
-<h3 dir="auto">You should also know that...</h3>
-<p dir="auto">This document is a narrower form of the Dataset Exchange WG's <a href="https://www.w3.org/TR/dx-prof-1.0/" rel="nofollow">Profiles Vocabulary</a>. This doc only deals only with SHACL profiling, within the wider concept of profiling that DX-PROF sets. This narrow implementation was thought necessary due to the profuse use of profiling of RDF with SHACL.</p>
-
-<hr>
-<p dir="auto">Track conversations at <a href="https://tag-github-bot.w3.org/gh/w3ctag/design-reviews/1305" rel="nofollow">https://tag-github-bot.w3.org/gh/w3ctag/design-reviews/1305</a></p>]]></content>
-        <author>
-            <name>nicholascar</name>
-            <email>nicholascar@noreply.github.com</email>
-            <uri>https://github.com/nicholascar</uri>
-        </author>
-        <published>2026-11-08T11:59:17.000Z</published>
     </entry>
 </feed>
