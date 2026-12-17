@@ -75,7 +75,7 @@
             "content_html": "<img src=\"https://avatars.githubusercontent.com/u/5368500?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">FF162 adds support for the <code class=\"notranslate\">raw-secret</code> and <code class=\"notranslate\">raw-public</code> key formats in <a href=\"https://bugzilla.mozilla.org/show_bug.cgi?id=2086697\" rel=\"nofollow\">https://bugzilla.mozilla.org/show_bug.cgi?id=2086697</a></p>\n<p dir=\"auto\">This adds <code class=\"notranslate\">format_parameter_raw-public</code> and <code class=\"notranslate\">format_parameter_raw-secret</code> to <code class=\"notranslate\">api.SubtleCrypto.importKey</code>, <code class=\"notranslate\">exportKey</code>, <code class=\"notranslate\">wrapKey</code> and <code class=\"notranslate\">unwrapKey</code>, with Firefox 162.</p>\n<p dir=\"auto\">These are aliases of the <code class=\"notranslate\">raw</code> that you can pass to the format parameter (defined in <a href=\"https://wicg.github.io/webcrypto-modern-algos/#subtlecrypto-interface-keyformat\" rel=\"nofollow\">https://wicg.github.io/webcrypto-modern-algos/#subtlecrypto-interface-keyformat</a>): <code class=\"notranslate\">raw-secret</code> for AES, HMAC, HKDF and PBKDF2 keys, and <code class=\"notranslate\">raw-public</code> for ECDSA, ECDH, Ed25519 and X25519 public keys. Basically the format used to be clear from the algorithm, but now we're getting algorithms where you might specifically be working with both secret key or public key raw format.</p>\n<p dir=\"auto\">Claude states this, but I have not verified it:</p>\n<ul dir=\"auto\">\n<li>Chrome: 147. <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/chromium/chromium/commit/fe4a9ab840e7/hovercard\" href=\"https://github.com/chromium/chromium/commit/fe4a9ab840e7\">chromium/chromium@<tt>fe4a9ab840e7</tt></a> adds the format strings with no runtime flag, and chromiumdash puts it in 147.0.7707.0.</li>\n<li>Safari: <code class=\"notranslate\">false</code>. WebKit's <code class=\"notranslate\">SubtleCrypto.idl</code> has <code class=\"notranslate\">enum KeyFormat { \"raw\", \"spki\", \"pkcs8\", \"jwk\" }</code>.</li>\n<li>Deno: <code class=\"notranslate\">false</code>.</li>\n<li>Node.js and Bun have the aliases in their source, but no version was found. I have left as false.</li>\n</ul>\n<p dir=\"auto\">Related docs work can be tracked in <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6558785006\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/46656\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/46656/hovercard\" href=\"https://github.com/mdn/content/issues/46656\">mdn/content#46656</a></p>",
             "url": "https://github.com/mdn/browser-compat-data/pull/31436",
             "title": "FF162 SubtleCrypto raw-secret and raw-public key formats",
-            "date_modified": "2026-12-16T22:55:48.000Z",
+            "date_modified": "2026-12-17T22:40:31.000Z",
             "date_published": "2026-12-11T06:20:05.000Z",
             "author": {
                 "name": "hamishwillee",
@@ -124,17 +124,6 @@
             "author": {
                 "name": "rebloor",
                 "url": "https://github.com/rebloor"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/185269030?u=c0a937bca2738e706f426c897cd50de94fbc7a1a&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">Mark Safari's <code class=\"notranslate\">@counter-style</code> support as partial because <code class=\"notranslate\">&lt;image&gt;</code> values are not supported in the <code class=\"notranslate\">symbols</code> descriptor.</p>\n<p dir=\"auto\"><strong>Additional details:</strong></p>\n<ul dir=\"auto\">\n<li>Tested on iPhone (iOS 27.2.1) and iPad (iPadOS 27.0.1). String symbols worked, while gradient and URL image symbols fell back to decimal markers.</li>\n<li>WebKit's <code class=\"notranslate\">consumeCounterStyleSymbol()</code> implementation gates image symbols behind <code class=\"notranslate\">CSSCounterStyleAtRuleImageSymbolsEnabled</code>, which remains <code class=\"notranslate\">testable</code> and disabled by default.</li>\n<li>This matches the existing partial-support notes for Chrome and Firefox.</li>\n</ul>\n<p dir=\"auto\"><span class=\"issue-keyword tooltipped tooltipped-se\" aria-label=\"This pull request closes issue #22988.\">Closes</span> <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"2275527186\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/browser-compat-data/issues/22988\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/browser-compat-data/issues/22988/hovercard\" href=\"https://github.com/mdn/browser-compat-data/issues/22988\">#22988</a></p>",
-            "url": "https://github.com/mdn/browser-compat-data/pull/31395",
-            "title": "Add Safari partial support for counter-style symbols",
-            "date_modified": "2026-12-08T12:03:45.000Z",
-            "date_published": "2026-12-08T12:02:50.000Z",
-            "author": {
-                "name": "BHUVANSH855",
-                "url": "https://github.com/BHUVANSH855"
             }
         },
         {
