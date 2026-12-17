@@ -6,6 +6,28 @@
     "description": "mdn/content update content on GitHub",
     "items": [
         {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/281914724?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h2 dir=\"auto\">Summary</h2>\n<p dir=\"auto\"><span class=\"issue-keyword tooltipped tooltipped-se\" aria-label=\"This pull request closes issue #47069.\">Fixes</span> <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"7059970959\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/47069\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/47069/hovercard\" href=\"https://github.com/mdn/content/issues/47069\">#47069</a></p>\n<p dir=\"auto\">Clarifies across the regular expression Assertions guide and the <code class=\"notranslate\">\\b</code>/<code class=\"notranslate\">\\B</code> and <code class=\"notranslate\">\\w</code> reference pages that JavaScript's <code class=\"notranslate\">\\b</code>, <code class=\"notranslate\">\\B</code>, and <code class=\"notranslate\">\\w</code> only recognize ASCII word characters (<code class=\"notranslate\">[A-Za-z0-9_]</code>), not arbitrary Unicode letters:</p>\n<ul dir=\"auto\">\n<li><code class=\"notranslate\">files/en-us/web/javascript/guide/regular_expressions/assertions/index.md</code>: Specify ASCII word characters in <code class=\"notranslate\">\\b</code> and <code class=\"notranslate\">\\B</code>, add a note explaining why Unicode letters with diacritics or non-Latin scripts act as non-word characters (<code class=\"notranslate\">/\\buni/i.test(\"Réunion\")</code> is <code class=\"notranslate\">true</code>), and point to <code class=\"notranslate\">\\p{L}</code> with the <code class=\"notranslate\">u</code> flag and <code class=\"notranslate\">Intl.Segmenter</code>.</li>\n<li><code class=\"notranslate\">files/en-us/web/javascript/reference/regular_expressions/word_boundary_assertion/index.md</code>: Clarify ASCII-only word-character matching in <code class=\"notranslate\">Description</code> and add a <code class=\"notranslate\">Word boundaries with non-ASCII characters</code> example demonstrating <code class=\"notranslate\">/(?&lt;!\\p{L})uni/iu</code>.</li>\n<li><code class=\"notranslate\">files/en-us/web/javascript/reference/regular_expressions/character_class_escape/index.md</code>: Clarify <code class=\"notranslate\">\\w</code> matches ASCII <code class=\"notranslate\">[A-Za-z0-9_]</code> characters while non-ASCII letters match <code class=\"notranslate\">\\W</code>, referencing <code class=\"notranslate\">\\p{L}</code> for Unicode letters.</li>\n</ul>\n<h2 dir=\"auto\">Testing</h2>\n<p dir=\"auto\">Verified all JavaScript regex examples locally in Node.js and ran <code class=\"notranslate\">git diff --check</code>.</p>",
+            "url": "https://github.com/mdn/content/pull/47073",
+            "title": "Clarify ASCII-only behavior of \\b, \\B, and \\w word characters (#47069)",
+            "date_modified": "2026-12-17T05:04:43.000Z",
+            "date_published": "2026-12-17T05:03:19.000Z",
+            "author": {
+                "name": "akshj17",
+                "url": "https://github.com/akshj17"
+            }
+        },
+        {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/209328183?u=ef57bf8fe0844506299d62f151dfa69b1c15e564&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">In the Option section, use “are different” with the compound subject “meaning and purpose” and add the missing “are” before “apparent”. This makes the three conditions for using both attributes easier to distinguish.</p>\n<p dir=\"auto\">Also format <code class=\"notranslate\">aria-checked</code> as inline code to match the other attribute references. The accessibility guidance is unchanged.</p>\n<p dir=\"auto\">Checked with Prettier and Markdownlint.</p>",
+            "url": "https://github.com/mdn/content/pull/47072",
+            "title": "Fix grammar and inline code formatting in the aria-selected reference",
+            "date_modified": "2026-12-17T03:38:24.000Z",
+            "date_published": "2026-12-17T03:36:59.000Z",
+            "author": {
+                "name": "LilyOctopus",
+                "url": "https://github.com/LilyOctopus"
+            }
+        },
+        {
             "content_html": "<img src=\"https://avatars.githubusercontent.com/u/190168815?u=8aded85a4f520cdd0c8239bd65cc05b0733df12c&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Explain when the examples use the upgrade transaction and when they start a separate read/write transaction. Replace the incorrect suggestion that an empty array selects all stores with <code class=\"notranslate\">db.objectStoreNames</code>.</p>\n<h3 dir=\"auto\">Motivation</h3>\n<p dir=\"auto\">The two examples appeared to give contradictory instructions about waiting for the upgrade to finish. A new transaction has to wait, but the object store returned by <code class=\"notranslate\">createObjectStore()</code> is already usable in the upgrade transaction.</p>\n<h3 dir=\"auto\">Additional details</h3>\n<p dir=\"auto\">The <a href=\"https://w3c.github.io/IndexedDB/#dom-idbdatabase-transaction\" rel=\"nofollow\">IndexedDB transaction algorithm</a> throws <code class=\"notranslate\">InvalidAccessError</code> for an empty scope. I checked both write patterns, the default read-only mode and the empty-scope exception in an isolated Edge 159 session. Prettier and markdownlint passed on the guide.</p>\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n<p dir=\"auto\">Relates to <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"1757421910\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/27330\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/27330/hovercard\" href=\"https://github.com/mdn/content/issues/27330\">#27330</a>. This addresses the first two points. The separate question about durability is outside this change.</p>",
             "url": "https://github.com/mdn/content/pull/47071",
             "title": "Clarify transaction scope and upgrade writes in the IndexedDB guide",
@@ -201,28 +223,6 @@
             "author": {
                 "name": "dipikabh",
                 "url": "https://github.com/dipikabh"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/>\n\n<h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Chrome 154 adds support for <a href=\"https://drafts.csswg.org/css-overflow-5/#scroll-marker-modes\" rel=\"nofollow\"><code class=\"notranslate\">scroll-marker-group</code> modes</a>, which provides an extra set of keywords (<code class=\"notranslate\">links</code> and <code class=\"notranslate\">tabs</code>) that can be specified on <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group\" rel=\"nofollow\"><code class=\"notranslate\">scroll-marker-group</code></a> to cause the generated <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::scroll-marker-group\" rel=\"nofollow\"><code class=\"notranslate\">::scroll-marker-group</code></a> controls to behave like links or tabs.</p>\n<p dir=\"auto\">See <a href=\"https://chromestatus.com/feature/5109685301673984\" rel=\"nofollow\">https://chromestatus.com/feature/5109685301673984</a>.</p>\n<p dir=\"auto\">This PR adds value information and an example to the <code class=\"notranslate\">scroll-marker-group</code> property pages, and updates other places that need updating as a result of this.</p>\n\n<h3 dir=\"auto\">Motivation</h3>\n\n<h3 dir=\"auto\">Additional details</h3>\n\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n\n\n\n",
-            "url": "https://github.com/mdn/content/pull/47048",
-            "title": "Technical review: Document scroll-marker-group modes",
-            "date_modified": "2026-12-16T15:49:22.000Z",
-            "date_published": "2026-12-14T15:54:19.000Z",
-            "author": {
-                "name": "chrisdavidmills",
-                "url": "https://github.com/chrisdavidmills"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/1795135?u=8b4759f2d0964426ac6f2aeacf061ad1ee0e24db&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">Supported in Safari 27.3.</p>\n<p dir=\"auto\">Some bugs have recently been fixed in STP</p>\n<p dir=\"auto\">Spec: <a href=\"https://drafts.csswg.org/css-text-4/#white-space-trim\" rel=\"nofollow\">https://drafts.csswg.org/css-text-4/#white-space-trim</a></p>",
-            "url": "https://github.com/mdn/content/pull/47045",
-            "title": "Add white-space-trim CSS property page",
-            "date_modified": "2026-12-16T02:47:13.000Z",
-            "date_published": "2026-12-14T12:23:29.000Z",
-            "author": {
-                "name": "nt1m",
-                "url": "https://github.com/nt1m"
             }
         }
     ]
