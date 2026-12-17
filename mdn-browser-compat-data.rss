@@ -2,11 +2,72 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-12-16T19:48:45.421Z</updated>
+    <updated>2026-12-17T01:11:14.934Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Add `TimelineTrigger*` interfaces]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31500</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31500"/>
+        <updated>2026-12-16T22:16:14.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/495429?u=9d0bf7e5c07194485c7f81827005599ecced9712&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Adds the <code class="notranslate">TimelineTrigger</code>, <code class="notranslate">TimelineTriggerRange</code> and <code class="notranslate">TimelineTriggerRangeList</code> interfaces and their members, which replaced <code class="notranslate">AnimationTrigger</code> in the CSS Animation Triggers draft, with support in Chrome 146.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto"><strong>Data</strong></p>
+<ul dir="auto">
+<li>Adds <code class="notranslate">api.TimelineTrigger</code> with its <code class="notranslate">TimelineTrigger()</code> constructor and <code class="notranslate">ranges</code> attribute, and <code class="notranslate">api.TimelineTriggerRange</code> with its <code class="notranslate">timeline</code>, <code class="notranslate">activationRangeStart</code>, <code class="notranslate">activationRangeEnd</code>, <code class="notranslate">activeRangeStart</code> and <code class="notranslate">activeRangeEnd</code> attributes. Both are separate features from <code class="notranslate">api.AnimationTrigger</code>.</li>
+<li>Adds <code class="notranslate">api.TimelineTriggerRangeList</code> as non-standard, because it is the type Chrome returns from <code class="notranslate">TimelineTrigger.ranges</code> and the spec does not define it yet. The spec's <code class="notranslate">sequence&lt;TimelineTriggerRange&gt;</code> currently fails Web IDL validation, and <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6963668584" data-permission-text="Title is private" data-url="https://github.com/w3c/csswg-drafts/issues/15007" data-hovercard-type="issue" data-hovercard-url="/w3c/csswg-drafts/issues/15007/hovercard" href="https://github.com/w3c/csswg-drafts/issues/15007">w3c/csswg-drafts#15007</a> proposes either defining this interface or changing the type of <code class="notranslate">ranges</code>. A <code class="notranslate">spec_url</code> can be added if the spec adopts the interface, and the interface removed if it does not.</li>
+<li>Notes on <code class="notranslate">ranges</code> and the five <code class="notranslate">TimelineTriggerRange</code> attributes that they are read-only where the spec currently makes them writable, with a link to the tracking <a href="https://crbug.com/390314945" rel="nofollow">bug 390314945</a>. They are not marked as partial implementations, because Chrome is the only implementer.</li>
+<li>Omits the <code class="notranslate">TimelineTriggerRange()</code> constructor, which Chrome does not implement (<code class="notranslate">new TimelineTriggerRange()</code> throws "Illegal constructor").</li>
+<li>Sets Firefox and Safari to <code class="notranslate">false</code>, as neither has a <code class="notranslate">TimelineTrigger</code> IDL (WebKit only implements the CSS properties, behind a flag).</li>
+<li>Tags all features with <code class="notranslate">web-features:scroll-triggered-animations</code>, like <code class="notranslate">api.AnimationTrigger</code>.</li>
+</ul>
+<p dir="auto"><strong>Evidence</strong></p>
+<ul dir="auto">
+<li>Chrome exposes these interfaces behind the <code class="notranslate">TimelineTrigger</code> runtime flag, which <a href="https://chromium.googlesource.com/chromium/src/+/63f20df606f7e" rel="nofollow">was enabled by default</a> in 146.0.7647.0 (<a href="https://crbug.com/390314945" rel="nofollow">bug 390314945</a>). The 146 branch's <a href="https://chromium.googlesource.com/chromium/src/+/refs/tags/146.0.7680.0/third_party/blink/web_tests/webexposed/global-interface-listing-expected.txt" rel="nofollow">interface listing</a> includes all of the added members.</li>
+<li>Confirms on BrowserStack Automate (one run per browser) whether <code class="notranslate">TimelineTrigger</code>, <code class="notranslate">TimelineTriggerRange</code>, <code class="notranslate">TimelineTriggerRangeList</code> and <code class="notranslate">AnimationTrigger</code> are exposed:</li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Browser</th>
+<th>Exposed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome 145</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Chrome 146, 147, 159</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Firefox 162</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Safari 26.4, 27.0</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Where exposed, all added members are own properties of the prototypes, and <code class="notranslate">ranges</code> and the five range attributes are getter-only (assigning throws a <code class="notranslate">TypeError</code> in strict mode).</p>
+<h4 dir="auto">Related issues</h4>
+<ul dir="auto">
+<li>Related to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7050389875" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31490" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31490/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31490">#31490</a>.</li>
+<li>Related to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7057268231" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31497" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31497/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31497">#31497</a>.</li>
+</ul>]]></content>
+        <author>
+            <name>caugner</name>
+            <email>caugner@noreply.github.com</email>
+            <uri>https://github.com/caugner</uri>
+        </author>
+        <published>2026-12-16T21:42:23.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Remove false-positive support data for non-spec list-style-type values]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31498</id>
@@ -29,14 +90,14 @@
         <published>2026-12-16T17:47:45.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Rename `PerformanceResourceTiming.worker*{RouterSource => SourceType}`]]></title>
+        <title type="html"><![CDATA[Add `PerformanceResourceTiming.worker{Final,Matched}SourceType`]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31497</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31497"/>
-        <updated>2026-12-16T19:05:36.000Z</updated>
+        <updated>2026-12-16T23:37:12.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/495429?u=9d0bf7e5c07194485c7f81827005599ecced9712&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Renames <code class="notranslate">PerformanceResourceTiming.workerFinalRouterSource</code> and <code class="notranslate">workerMatchedRouterSource</code> to <code class="notranslate">workerFinalSourceType</code> and <code class="notranslate">workerMatchedSourceType</code>, and records the old names as <code class="notranslate">alternative_name</code>.</p>
+<p dir="auto">Adds <code class="notranslate">PerformanceResourceTiming.workerFinalSourceType</code> and <code class="notranslate">workerMatchedSourceType</code> as separate features from the deprecated <code class="notranslate">workerFinalRouterSource</code> and <code class="notranslate">workerMatchedRouterSource</code>.</p>
 <h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Renames the features to match the spec after <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6943903373" data-permission-text="Title is private" data-url="https://github.com/w3c/resource-timing/issues/441" data-hovercard-type="pull_request" data-hovercard-url="/w3c/resource-timing/pull/441/hovercard" href="https://github.com/w3c/resource-timing/pull/441">w3c/resource-timing#441</a>, and moves the old-name support to <code class="notranslate">alternative_name</code> (as with <code class="notranslate">CSSPositionTryDescriptors.positionArea</code>).</p>
+<p dir="auto">Adds the features under the names the spec adopted in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6943903373" data-permission-text="Title is private" data-url="https://github.com/w3c/resource-timing/issues/441" data-hovercard-type="pull_request" data-hovercard-url="/w3c/resource-timing/pull/441/hovercard" href="https://github.com/w3c/resource-timing/pull/441">w3c/resource-timing#441</a>. The old <code class="notranslate">*RouterSource</code> features stay as deprecated.</p>
 <p dir="auto">Verified on BrowserStack Automate with <a href="https://bcd-examples.gh.caugner.de/api/worker-router-source-timing/" rel="nofollow">https://bcd-examples.gh.caugner.de/api/worker-router-source-timing/</a> (one run per browser):</p>
 <markdown-accessiblity-table><table role="table">
 <thead>
@@ -83,7 +144,7 @@
         <title type="html"><![CDATA[Corrections for Safari 27.3]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31496</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31496"/>
-        <updated>2026-12-16T15:25:24.000Z</updated>
+        <updated>2026-12-16T21:30:09.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><p dir="auto">The following features were missed in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6201257802" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31050" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31050/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31050">#31050</a>. They are not automatically updated by the Collector project but they are part of web-feature features which makes it likely that they are actually supported in 27.3 as well.</p>]]></content>
         <author>
             <name>Elchi3</name>
@@ -112,61 +173,6 @@
             <uri>https://github.com/longint2</uri>
         </author>
         <published>2026-12-16T06:35:49.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Safari 27 supports SVG `<use>` without a fragment]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31485</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31485"/>
-        <updated>2026-12-16T02:10:53.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/19518661?u=2fc5c1d9773bda6da714d41bed120a2d65af0805&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto"><code class="notranslate">svg.elements.use.omit_external_fragment</code> lists Safari as unsupported. Safari 27.0 shipped it, so this sets <code class="notranslate">safari</code> to <code class="notranslate">"27"</code> (iOS and WebView on iOS mirror it).</p>
-<p dir="auto">With 2 engines supporting the key, the linter asks for <code class="notranslate">experimental: false</code>, so that flips in the same change.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<ul dir="auto">
-<li><a href="https://webkit.org/blog/18325/" rel="nofollow">WebKit Features for Safari 27.0</a>: "Safari 27.0 adds support for <code class="notranslate">&lt;use&gt;</code> referencing an external SVG file without a <code class="notranslate">#</code> fragment identifier."</li>
-<li><a href="https://developer.apple.com/documentation/safari-release-notes/safari-27-release-notes" rel="nofollow">Safari 27 release notes</a>, SVG section: "Made SVG <code class="notranslate">&lt;use&gt;</code> work without specifying a fragment identifier. (148973201)"</li>
-<li><a href="https://bugs.webkit.org/show_bug.cgi?id=290983" rel="nofollow">WebKit bug 290983</a>, fixed in <a href="https://commits.webkit.org/313550@main" rel="nofollow">313550@main</a>, committed 2026-05-20 UTC.</li>
-</ul>
-<p dir="auto">The WPT reftest <a href="https://wpt.fyi/results/svg/struct/reftests/use-external-svg-resource-no-fragment-id.html?run_id=5178562050260992&amp;run_id=6240852912635904" rel="nofollow"><code class="notranslate">use-external-svg-resource-no-fragment-id.html</code></a> fails in Safari 26.6 (21624.4.5.11.5) and passes in Safari 27.0 (22625.1.29.11.27) on wpt.fyi.</p>
-<p dir="auto">I also ran a small test in Safari 27.3 (22626.1.17.11.6) on macOS 27.3 (26C60) on 2026-12-15. <code class="notranslate">&lt;use href="icon.svg"&gt;</code> renders the external file's root, with a fragment reference and a missing file as controls. I didn't test on iOS or in Safari 27.0 myself; the <code class="notranslate">"27"</code> rests on the wpt.fyi run and the release notes.</p>
-<details><summary>Safari 27.3: getBBox() is 100x100 without a fragment, 100x100 with one, 0x0 for a missing file</summary>
-<p dir="auto"><code class="notranslate">icon.svg</code>:</p>
-<div class="highlight highlight-text-xml-svg notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 100 100&quot;&gt;&lt;rect width=&quot;100&quot; height=&quot;100&quot; fill=&quot;green&quot;/&gt;&lt;/svg&gt;"><pre class="notranslate">&lt;<span class="pl-ent">svg</span> <span class="pl-e">xmlns</span>=<span class="pl-s"><span class="pl-pds">"</span>http://www.w3.org/2000/svg<span class="pl-pds">"</span></span> <span class="pl-e">viewBox</span>=<span class="pl-s"><span class="pl-pds">"</span>0 0 100 100<span class="pl-pds">"</span></span>&gt;&lt;<span class="pl-ent">rect</span> <span class="pl-e">width</span>=<span class="pl-s"><span class="pl-pds">"</span>100<span class="pl-pds">"</span></span> <span class="pl-e">height</span>=<span class="pl-s"><span class="pl-pds">"</span>100<span class="pl-pds">"</span></span> <span class="pl-e">fill</span>=<span class="pl-s"><span class="pl-pds">"</span>green<span class="pl-pds">"</span></span>/&gt;&lt;/<span class="pl-ent">svg</span>&gt;</pre></div>
-<p dir="auto"><code class="notranslate">icon-id.svg</code> is the same file with <code class="notranslate">id="box"</code> on the <code class="notranslate">&lt;rect&gt;</code>. <code class="notranslate">index.html</code>, served over <code class="notranslate">http://127.0.0.1</code>:</p>
-<div class="highlight highlight-text-html-basic notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="&lt;svg width=&quot;100&quot; height=&quot;100&quot;&gt;&lt;use id=&quot;nofragment&quot; href=&quot;icon.svg&quot;/&gt;&lt;/svg&gt;
-&lt;svg width=&quot;100&quot; height=&quot;100&quot;&gt;&lt;use id=&quot;fragment&quot; href=&quot;icon-id.svg#box&quot;/&gt;&lt;/svg&gt;
-&lt;svg width=&quot;100&quot; height=&quot;100&quot;&gt;&lt;use id=&quot;missing&quot; href=&quot;missing.svg&quot;/&gt;&lt;/svg&gt;"><pre class="notranslate"><span class="pl-kos">&lt;</span><span class="pl-ent">svg</span> <span class="pl-c1">width</span>="<span class="pl-s">100</span>" <span class="pl-c1">height</span>="<span class="pl-s">100</span>"<span class="pl-kos">&gt;</span><span class="pl-kos">&lt;</span><span class="pl-ent">use</span> <span class="pl-c1">id</span>="<span class="pl-s">nofragment</span>" <span class="pl-c1">href</span>="<span class="pl-s">icon.svg</span>"<span class="pl-kos">/&gt;</span><span class="pl-kos">&lt;/</span><span class="pl-ent">svg</span><span class="pl-kos">&gt;</span>
-<span class="pl-kos">&lt;</span><span class="pl-ent">svg</span> <span class="pl-c1">width</span>="<span class="pl-s">100</span>" <span class="pl-c1">height</span>="<span class="pl-s">100</span>"<span class="pl-kos">&gt;</span><span class="pl-kos">&lt;</span><span class="pl-ent">use</span> <span class="pl-c1">id</span>="<span class="pl-s">fragment</span>" <span class="pl-c1">href</span>="<span class="pl-s">icon-id.svg#box</span>"<span class="pl-kos">/&gt;</span><span class="pl-kos">&lt;/</span><span class="pl-ent">svg</span><span class="pl-kos">&gt;</span>
-<span class="pl-kos">&lt;</span><span class="pl-ent">svg</span> <span class="pl-c1">width</span>="<span class="pl-s">100</span>" <span class="pl-c1">height</span>="<span class="pl-s">100</span>"<span class="pl-kos">&gt;</span><span class="pl-kos">&lt;</span><span class="pl-ent">use</span> <span class="pl-c1">id</span>="<span class="pl-s">missing</span>" <span class="pl-c1">href</span>="<span class="pl-s">missing.svg</span>"<span class="pl-kos">/&gt;</span><span class="pl-kos">&lt;/</span><span class="pl-ent">svg</span><span class="pl-kos">&gt;</span></pre></div>
-<p dir="auto"><code class="notranslate">getBBox()</code> of each <code class="notranslate">&lt;use&gt;</code> as <code class="notranslate">[x, y, width, height]</code>, read 2.5 s after load:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ua:         Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Safari/605.1.15
-nofragment: [0,0,100,100]
-fragment:   [0,0,100,100]
-missing:    [0,0,0,0]"><pre class="notranslate"><code class="notranslate">ua:         Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Safari/605.1.15
-nofragment: [0,0,100,100]
-fragment:   [0,0,100,100]
-missing:    [0,0,0,0]
-</code></pre></div>
-</details>
-<details><summary>lint: fails with only the Safari version changed, passes with the status flipped</summary>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="$ node lint/lint.js svg/elements/use.json    # safari &quot;27&quot;, experimental still true
-Status - 1 problem (1 error, 0 warnings, 0 infos):
-  ✖ svg.elements.use.omit_external_fragment - Error → Experimental should be set to false as the feature is supported in multiple browser engines.
-    ◆ Tip: Run npm run fix to fix this problem automatically"><pre class="notranslate"><code class="notranslate">$ node lint/lint.js svg/elements/use.json    # safari "27", experimental still true
-Status - 1 problem (1 error, 0 warnings, 0 infos):
-  ✖ svg.elements.use.omit_external_fragment - Error → Experimental should be set to false as the feature is supported in multiple browser engines.
-    ◆ Tip: Run npm run fix to fix this problem automatically
-</code></pre></div>
-<p dir="auto">After <code class="notranslate">npm run fix</code>, the same command and <code class="notranslate">npm test</code> (349 tests) both exit 0. I ran these on 2026-12-15 on Node v26.15.0, with the branch rebased onto <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/mdn/browser-compat-data/commit/e80a913af8b5a3b1ad126ec5ea1bc325d6d2dd30/hovercard" href="https://github.com/mdn/browser-compat-data/commit/e80a913af8b5a3b1ad126ec5ea1bc325d6d2dd30"><tt>e80a913</tt></a>.</p>
-</details>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">None that I could find. Searching this repo's issues and PRs on 2026-12-15 for <code class="notranslate">omit_external_fragment</code>, <code class="notranslate">svg.elements.use</code>, the WebKit bug number, and the radar number turned up no open or earlier attempt. The key was added in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3091267229" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/26906" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/26906/hovercard" href="https://github.com/mdn/browser-compat-data/pull/26906">#26906</a> for Chrome 137.</p>]]></content>
-        <author>
-            <name>oddharsh</name>
-            <email>oddharsh@noreply.github.com</email>
-            <uri>https://github.com/oddharsh</uri>
-        </author>
-        <published>2026-12-16T02:10:16.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[Remove API subfeatures duplicating HTML attribute values]]></title>
@@ -222,7 +228,7 @@ Status - 1 problem (1 error, 0 warnings, 0 infos):
         <title type="html"><![CDATA[Add CSP hash reporting compatibility data]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31480</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31480"/>
-        <updated>2026-12-15T17:15:19.000Z</updated>
+        <updated>2026-12-17T00:32:42.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/786187?u=ea03cb781b69bbae33dbd354c0902e37ea57a438&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
 <p dir="auto">Add compatibility data for the CSP <code class="notranslate">report-sha256</code>, <code class="notranslate">report-sha384</code>, and <code class="notranslate">report-sha512</code> source values.</p>
 <ul dir="auto">
@@ -252,50 +258,10 @@ Status - 1 problem (1 error, 0 warnings, 0 infos):
         <published>2026-12-15T17:13:38.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Correct Firefox notes for `AccentColor` and `AccentColorText`]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31471</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31471"/>
-        <updated>2026-12-15T01:32:25.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/10727862?u=2064158183f11ce7710feb1792c00fe81d4e0250&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">Firefox follows the system accent color on Linux, macOS and Android. Only on Windows does it hand pages a fixed value. The notes say the value is fixed everywhere, which is wrong on three of four platforms, and <code class="notranslate">firefox_android</code> inherits that note from Firefox.</p>
-<p dir="auto">This corrects the Firefox notes and gives <code class="notranslate">firefox_android</code> its own entry.</p>
-<h4 dir="auto">Test results and supporting details</h4>
-<p dir="auto">Checked in Firefox's source (links go to <code class="notranslate">mozilla-firefox/firefox</code> at commit <code class="notranslate">67ab8219</code>) and by hand in Firefox on Linux and Android.</p>
-<ul dir="auto">
-<li>Firefox has a stand-in accent (<code class="notranslate">#0060df<span class="ml-1 d-inline-block border circle color-border-subtle" style="background-color: #0060df; height: 8px; width: 8px;"></span></code>, with white text: <a href="https://github.com/mozilla-firefox/firefox/blob/67ab82195465fd5573f65164595f8f641ee8f2a1/widget/ThemeColors.h#L15-L18"><code class="notranslate">widget/ThemeColors.h</code>, lines 15–18</a>). It is used instead of the platform's accent when <code class="notranslate">widget.non-native-theme.use-theme-accent</code> is <code class="notranslate">false</code>: <a href="https://github.com/mozilla-firefox/firefox/blob/67ab82195465fd5573f65164595f8f641ee8f2a1/widget/nsXPLLookAndFeel.cpp#L1255-L1272"><code class="notranslate">widget/nsXPLLookAndFeel.cpp</code>, lines 1255–1272</a>.</li>
-<li>That preference is <code class="notranslate">false</code> on Windows and <code class="notranslate">true</code> everywhere else: <a href="https://github.com/mozilla-firefox/blob/67ab82195465fd5573f65164595f8f641ee8f2a1/modules/libpref/init/StaticPrefList.yaml#L21645-L21651"><code class="notranslate">modules/libpref/init/StaticPrefList.yaml</code>, lines 21645–21651</a>. Windows got it in Firefox 103, when <a href="https://bugzil.la/1776556" rel="nofollow">bug 1776556</a> restored the earlier behavior for release because grey accents could be mistaken for disabled controls.</li>
-<li>On the other platforms the accent comes from the system:
-<ul dir="auto">
-<li>macOS: <code class="notranslate">NSColor.controlAccentColor</code>. <a href="https://github.com/mozilla-firefox/firefox/blob/67ab82195465fd5573f65164595f8f641ee8f2a1/widget/cocoa/nsLookAndFeel.mm#L150-L152"><code class="notranslate">widget/cocoa/nsLookAndFeel.mm</code>, lines 150–152</a></li>
-<li>Linux (GTK): the D-Bus <code class="notranslate">accent-color</code> setting if there is one, else <code class="notranslate">#3584e4<span class="ml-1 d-inline-block border circle color-border-subtle" style="background-color: #3584e4; height: 8px; width: 8px;"></span></code> on Adwaita (<a href="https://github.com/mozilla-firefox/firefox/blob/67ab82195465fd5573f65164595f8f641ee8f2a1/widget/gtk/nsLookAndFeel.cpp#L1524-L1546"><code class="notranslate">widget/gtk/nsLookAndFeel.cpp</code>, lines 1524–1546</a>). A theme's own <code class="notranslate">accent_bg_color</code> / <code class="notranslate">accent_fg_color</code> colors are preferred when it has them, and the fallback is the theme's selection colors (<a href="https://github.com/mozilla-firefox/firefox/blob/67ab82195465fd5573f65164595f8f641ee8f2a1/widget/gtk/nsLookAndFeel.cpp#L2482-L2492">lines 2482–2492</a>).</li>
-<li>Android: the app theme's <code class="notranslate">colorAccent</code> (<a href="https://github.com/mozilla-firefox/firefox/blob/67ab82195465fd5573f65164595f8f641ee8f2a1/widget/android/nsLookAndFeel.cpp#L128-L131"><code class="notranslate">widget/android/nsLookAndFeel.cpp</code>, lines 128–131</a>, <a href="https://github.com/mozilla-firefox/firefox/blob/67ab82195465fd5573f65164595f8f641ee8f2a1/widget/android/nsLookAndFeel.cpp#L181-L193">lines 181–193</a>), which in Firefox for Android is the system's wallpaper-derived color. <a href="https://bugzil.la/2046188" rel="nofollow">Bug 2046188</a> describes that with measurements.</li>
-</ul>
-</li>
-</ul>
-<p dir="auto">A few things worth knowing:</p>
-<ul dir="auto">
-<li>The fixed note was added in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5557037624" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30637" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/30637/hovercard" href="https://github.com/mdn/browser-compat-data/pull/30637">#30637</a>. On macOS or Linux with the accent left at its default, the result is blue either way, so the difference only shows after changing the system accent.</li>
-<li><a href="https://github.com/web-platform-dx/web-features/issues/4284" data-hovercard-type="issue" data-hovercard-url="/web-platform-dx/web-features/issues/4284/hovercard">web-platform-dx/web-features#4284</a> also reports Firefox 154 showing the OS accent.</li>
-<li>This describes the behavior today, and it may narrow. The CSS Working Group <a href="https://github.com/w3c/csswg-drafts/issues/10372#issuecomment-5202692386" data-hovercard-type="issue" data-hovercard-url="/w3c/csswg-drafts/issues/10372/hovercard">resolved in August 2026</a> that user agents "should return (and use) a fixed color as the initial (os-dependent) value". <a href="https://bugzil.la/1861362" rel="nofollow">Bug 1861362</a>, <a href="https://bugzil.la/2046186" rel="nofollow">bug 2046186</a> and <a href="https://bugzil.la/2046188" rel="nofollow">bug 2046188</a> track that for Firefox, and all three are still open.</li>
-</ul>
-<p dir="auto"><code class="notranslate">npm run format</code>, <code class="notranslate">npm run lint</code> and <code class="notranslate">npm run unittest</code> pass with this change.</p>
-<h4 dir="auto">Related issues</h4>
-<ul dir="auto">
-<li>Follows <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5557037624" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30637" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/30637/hovercard" href="https://github.com/mdn/browser-compat-data/pull/30637">#30637</a>.</li>
-</ul>
-<p dir="auto">🤖 Generated with <a href="https://claude.com/claude-code" rel="nofollow">Claude Code</a></p>]]></content>
-        <author>
-            <name>KTibow</name>
-            <email>KTibow@noreply.github.com</email>
-            <uri>https://github.com/KTibow</uri>
-        </author>
-        <published>2026-12-15T01:31:47.000Z</published>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Safari: fix support mask-clip/mask-origin box values and mask-clip: text]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31467</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31467"/>
-        <updated>2026-12-14T21:20:02.000Z</updated>
+        <updated>2026-12-17T01:06:33.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/1795135?u=8b4759f2d0964426ac6f2aeacf061ad1ee0e24db&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
 <p dir="auto">Updates Safari data for <code class="notranslate">mask-clip</code> and <code class="notranslate">mask-origin</code>:</p>
 <ul dir="auto">
@@ -365,7 +331,7 @@ Status - 1 problem (1 error, 0 warnings, 0 infos):
         <title type="html"><![CDATA[Chrome 154 data for scroll-marker-group modes]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31462</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31462"/>
-        <updated>2026-12-14T10:31:35.000Z</updated>
+        <updated>2026-12-16T23:49:59.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4" width="64" height="64" alt=""/><br/>
 <h4 dir="auto">Summary</h4>
 <p dir="auto">Chrome 154 adds support for <a href="https://drafts.csswg.org/css-overflow-5/#scroll-marker-modes" rel="nofollow"><code class="notranslate">scroll-marker-group</code> modes</a>, which provides an extra set of keywords (<code class="notranslate">links</code> and <code class="notranslate">tabs</code>) that can be specified on <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group" rel="nofollow"><code class="notranslate">scroll-marker-group</code></a> to cause the generated <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::scroll-marker-group" rel="nofollow"><code class="notranslate">::scroll-marker-group</code></a> controls to behave like links or tabs.</p>
@@ -388,40 +354,6 @@ Status - 1 problem (1 error, 0 warnings, 0 infos):
             <uri>https://github.com/chrisdavidmills</uri>
         </author>
         <published>2026-12-14T10:31:03.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[FF163 drag event reports pointer coordinates]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31459</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31459"/>
-        <updated>2026-12-14T04:56:45.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF163 sets the pointer coordinates on the <code class="notranslate">drag</code> event in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=505521" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=505521</a></p>
-<p dir="auto">Before this, the coordinate properties of a <code class="notranslate">drag</code> event (<code class="notranslate">clientX</code>/<code class="notranslate">clientY</code>, <code class="notranslate">pageX</code>/<code class="notranslate">pageY</code>, <code class="notranslate">screenX</code>/<code class="notranslate">screenY</code>) didn't follow the pointer. The event was fired without a position, so every <code class="notranslate">drag</code> event reported the top-left corner of the browser's content area. That's <code class="notranslate">0</code> for <code class="notranslate">clientX</code>/<code class="notranslate">clientY</code> in an unscrolled top-level page, but not in an iframe, and <code class="notranslate">screenX</code>/<code class="notranslate">screenY</code> give the content area's screen position.</p>
-<p dir="auto">This corrects the Firefox note on <code class="notranslate">api.HTMLElement.drag_event</code> (added in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3860075099" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/28928" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/28928/hovercard" href="https://github.com/mdn/browser-compat-data/pull/28928">#28928</a>), which said the values are always <code class="notranslate">0</code>, and makes it apply only before Firefox 163. The note uses the present tense, following the notes guideline in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5727053940" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/30762" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/30762/hovercard" href="https://github.com/mdn/browser-compat-data/pull/30762">#30762</a>.</p>
-<p dir="auto">I haven't split the support statement or added <code class="notranslate">partial_implementation</code>, because <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3860075099" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/28928" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/28928/hovercard" href="https://github.com/mdn/browser-compat-data/pull/28928">#28928</a> decided this behaviour is not a partial implementation.</p>
-<p dir="auto">This is behind pref <code class="notranslate">dom.event.drag.include_coordinates</code> that is <code class="notranslate">true</code> on all channels.</p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6895257264" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46954" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46954/hovercard" href="https://github.com/mdn/content/issues/46954">mdn/content#46954</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-12-14T03:40:36.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[FF163 setHTMLUnsafe() runScripts option in Nightly]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31458</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31458"/>
-        <updated>2026-12-14T03:06:15.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF163 adds support for the <code class="notranslate">runScripts</code> option of <code class="notranslate">Element.setHTMLUnsafe()</code> and <code class="notranslate">ShadowRoot.setHTMLUnsafe()</code> in Nightly in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2074433" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2074433</a></p>
-<p dir="auto">This sets Firefox to <code class="notranslate">preview</code> (with <code class="notranslate">impl_url</code>) for <code class="notranslate">api.Element.setHTMLUnsafe.options_runscripts_parameter</code> and <code class="notranslate">api.ShadowRoot.setHTMLUnsafe.options_runscripts_parameter</code>.</p>
-<p dir="auto">The pref <code class="notranslate">dom.element.set-html-unsafe.run-scripts.enabled</code> is <code class="notranslate">@IS_NIGHTLY_BUILD@</code>, so desktop and Android Nightly only.</p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6847196417" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46900" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46900/hovercard" href="https://github.com/mdn/content/issues/46900">mdn/content#46900</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-12-14T03:05:41.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[[WebExt] note on Chrome deprecation of runtime.getBackgroundPage]]></title>
@@ -467,7 +399,7 @@ Status - 1 problem (1 error, 0 warnings, 0 infos):
         <title type="html"><![CDATA[Updates for Safari TP 258]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31437</id>
         <link href="https://github.com/mdn/browser-compat-data/pull/31437"/>
-        <updated>2026-12-11T07:12:20.000Z</updated>
+        <updated>2026-12-16T20:30:53.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/349114?u=1185d4fc45f5ff4c4a592b30a4dd2bb5cd1b7128&v=4" width="64" height="64" alt=""/><br/><p dir="auto">The <a href="https://collector.openwebdocs.org/" rel="nofollow">https://collector.openwebdocs.org/</a> project (v11.0.0) found new features shipping in Safari Technical Preview 258 on macOS 27 which was released yesterday. Currently, the collector covers about 90% of BCD, so the following list might not be exhaustive.</p>
 <p dir="auto">Release notes: <a href="https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/" rel="nofollow">https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/</a></p>
 <ul dir="auto">
@@ -502,5 +434,54 @@ Status - 1 problem (1 error, 0 warnings, 0 infos):
             <uri>https://github.com/Elchi3</uri>
         </author>
         <published>2026-12-11T07:11:43.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[FF162 SubtleCrypto raw-secret and raw-public key formats]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31436</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31436"/>
+        <updated>2026-12-16T22:55:48.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 adds support for the <code class="notranslate">raw-secret</code> and <code class="notranslate">raw-public</code> key formats in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2086697" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2086697</a></p>
+<p dir="auto">This adds <code class="notranslate">format_parameter_raw-public</code> and <code class="notranslate">format_parameter_raw-secret</code> to <code class="notranslate">api.SubtleCrypto.importKey</code>, <code class="notranslate">exportKey</code>, <code class="notranslate">wrapKey</code> and <code class="notranslate">unwrapKey</code>, with Firefox 162.</p>
+<p dir="auto">These are aliases of the <code class="notranslate">raw</code> that you can pass to the format parameter (defined in <a href="https://wicg.github.io/webcrypto-modern-algos/#subtlecrypto-interface-keyformat" rel="nofollow">https://wicg.github.io/webcrypto-modern-algos/#subtlecrypto-interface-keyformat</a>): <code class="notranslate">raw-secret</code> for AES, HMAC, HKDF and PBKDF2 keys, and <code class="notranslate">raw-public</code> for ECDSA, ECDH, Ed25519 and X25519 public keys. Basically the format used to be clear from the algorithm, but now we're getting algorithms where you might specifically be working with both secret key or public key raw format.</p>
+<p dir="auto">Claude states this, but I have not verified it:</p>
+<ul dir="auto">
+<li>Chrome: 147. <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/chromium/chromium/commit/fe4a9ab840e7/hovercard" href="https://github.com/chromium/chromium/commit/fe4a9ab840e7">chromium/chromium@<tt>fe4a9ab840e7</tt></a> adds the format strings with no runtime flag, and chromiumdash puts it in 147.0.7707.0.</li>
+<li>Safari: <code class="notranslate">false</code>. WebKit's <code class="notranslate">SubtleCrypto.idl</code> has <code class="notranslate">enum KeyFormat { "raw", "spki", "pkcs8", "jwk" }</code>.</li>
+<li>Deno: <code class="notranslate">false</code>.</li>
+<li>Node.js and Bun have the aliases in their source, but no version was found. I have left as false.</li>
+</ul>
+<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558785006" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46656" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46656/hovercard" href="https://github.com/mdn/content/issues/46656">mdn/content#46656</a></p>]]></content>
+        <author>
+            <name>hamishwillee</name>
+            <email>hamishwillee@noreply.github.com</email>
+            <uri>https://github.com/hamishwillee</uri>
+        </author>
+        <published>2026-12-11T06:20:05.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[WebExtensions updates for Safari TP 258]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31433</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31433"/>
+        <updated>2026-12-16T18:50:57.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/190589?u=f533e20910aae6e8ef669d6ccf02c94d3ca93d5c&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Updates the web extension data for Safari Technology Preview 258.</p>
+<ul dir="auto">
+<li><code class="notranslate">extensionTypes</code>, <code class="notranslate">extensionTypes.CSSOrigin</code>, <code class="notranslate">ImageFormat</code> and <code class="notranslate">RunAt</code>: Safari supported these values but did not expose them on the <code class="notranslate">extensionTypes</code> object. Safari now has a <code class="notranslate">preview</code> statement (<a href="https://webkit.org/b/330490" rel="nofollow">https://webkit.org/b/330490</a>), and the earlier partial statement ends at <code class="notranslate">preview</code>. <code class="notranslate">RunAt</code> keeps <code class="notranslate">partial_implementation</code> for <code class="notranslate">document_idle</code> and <code class="notranslate">document_end</code> being treated the same. The iOS statements are unchanged, since <code class="notranslate">preview</code> is not valid for <code class="notranslate">safari_ios</code>.</li>
+<li><code class="notranslate">runtime.PlatformArch.arm64</code>: Safari <code class="notranslate">preview</code> (<a href="https://webkit.org/b/331537" rel="nofollow">https://webkit.org/b/331537</a>).</li>
+</ul>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto"><code class="notranslate">npm run lint -- webextensions</code> passes, and Prettier passes on the changed files.</p>
+<ul dir="auto">
+<li><a href="https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/" rel="nofollow">https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/</a></li>
+<li><a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5064026878" data-permission-text="Title is private" data-url="https://github.com/w3c/webextensions/issues/1056" data-hovercard-type="issue" data-hovercard-url="/w3c/webextensions/issues/1056/hovercard" href="https://github.com/w3c/webextensions/issues/1056">w3c/webextensions#1056</a></li>
+</ul>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #31432.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6934053543" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31432" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/31432/hovercard" href="https://github.com/mdn/browser-compat-data/issues/31432">#31432</a>.</p>]]></content>
+        <author>
+            <name>xeenon</name>
+            <email>xeenon@noreply.github.com</email>
+            <uri>https://github.com/xeenon</uri>
+        </author>
+        <published>2026-12-11T00:55:06.000Z</published>
     </entry>
 </feed>

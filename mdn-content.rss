@@ -2,11 +2,31 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-content.rss</id>
     <title>mdn/content update content</title>
-    <updated>2026-12-16T19:48:46.249Z</updated>
+    <updated>2026-12-17T01:11:15.626Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-content.rss"/>
     <subtitle>mdn/content update content on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Clarify transaction scope and upgrade writes in the IndexedDB guide]]></title>
+        <id>https://github.com/mdn/content/pull/47071</id>
+        <link href="https://github.com/mdn/content/pull/47071"/>
+        <updated>2026-12-16T22:09:03.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/190168815?u=8aded85a4f520cdd0c8239bd65cc05b0733df12c&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Explain when the examples use the upgrade transaction and when they start a separate read/write transaction. Replace the incorrect suggestion that an empty array selects all stores with <code class="notranslate">db.objectStoreNames</code>.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">The two examples appeared to give contradictory instructions about waiting for the upgrade to finish. A new transaction has to wait, but the object store returned by <code class="notranslate">createObjectStore()</code> is already usable in the upgrade transaction.</p>
+<h3 dir="auto">Additional details</h3>
+<p dir="auto">The <a href="https://w3c.github.io/IndexedDB/#dom-idbdatabase-transaction" rel="nofollow">IndexedDB transaction algorithm</a> throws <code class="notranslate">InvalidAccessError</code> for an empty scope. I checked both write patterns, the default read-only mode and the empty-scope exception in an isolated Edge 159 session. Prettier and markdownlint passed on the guide.</p>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto">Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1757421910" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/27330" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/27330/hovercard" href="https://github.com/mdn/content/issues/27330">#27330</a>. This addresses the first two points. The separate question about durability is outside this change.</p>]]></content>
+        <author>
+            <name>BrownJesus69</name>
+            <email>BrownJesus69@noreply.github.com</email>
+            <uri>https://github.com/BrownJesus69</uri>
+        </author>
+        <published>2026-12-16T22:07:19.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Document user activation for Clipboard write methods]]></title>
         <id>https://github.com/mdn/content/pull/47070</id>
@@ -500,22 +520,5 @@
             <uri>https://github.com/nt1m</uri>
         </author>
         <published>2026-12-14T12:23:29.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[FF162 Fetch streaming request bodies]]></title>
-        <id>https://github.com/mdn/content/pull/47042</id>
-        <link href="https://github.com/mdn/content/pull/47042"/>
-        <updated>2026-12-15T05:33:41.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">FF162 enables streaming request bodies (a <code class="notranslate">ReadableStream</code> as the <code class="notranslate">body</code> of <code class="notranslate">fetch()</code> or <code class="notranslate">Request()</code>) by default in <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2089458" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=2089458</a></p>
-<p dir="auto">This updates the docs "in the area" and in particular updates  <em>Using Fetch</em> to add a "Streaming the request body" section (<code class="notranslate">duplex</code>, <code class="notranslate">Uint8Array</code> chunks, a <code class="notranslate">CompressionStream</code> upload example, and the restrictions: HTTP/2+, redirects, <code class="notranslate">no-cors</code>, <code class="notranslate">keepalive</code>). "Setting a body" now lists the default <code class="notranslate">Content-Type</code> for each body type and links to the new section.</p>
-<p dir="auto">There were a bunch of other things that seemed not quite right to template or insufficient. I've used Claude to fix those (in particular the exceptons listed for <code class="notranslate">fetch()</code> and <code class="notranslate">Request()</code>, and missing <code class="notranslate">{{AvailableInWorkers}}</code></p>
-<p dir="auto">The BCD update is in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6993276321" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31461" data-hovercard-type="pull_request" data-hovercard-url="/mdn/browser-compat-data/pull/31461/hovercard" href="https://github.com/mdn/browser-compat-data/pull/31461">mdn/browser-compat-data#31461</a></p>
-<p dir="auto">Related docs work can be tracked in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6558791274" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46659" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46659/hovercard" href="https://github.com/mdn/content/issues/46659">#46659</a></p>]]></content>
-        <author>
-            <name>hamishwillee</name>
-            <email>hamishwillee@noreply.github.com</email>
-            <uri>https://github.com/hamishwillee</uri>
-        </author>
-        <published>2026-12-14T06:37:27.000Z</published>
     </entry>
 </feed>
