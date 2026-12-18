@@ -6,6 +6,61 @@
     "description": "mdn/content update content on GitHub",
     "items": [
         {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/202944707?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Correct the explanation and example comments for the older <code class=\"notranslate\">cross-fade()</code> syntax.</p>\n<h3 dir=\"auto\">Motivation</h3>\n<p dir=\"auto\">The final percentage sets the weight of the second image. The text and comments had the two weights reversed.</p>\n<h3 dir=\"auto\">Additional details</h3>\n<p dir=\"auto\"><a href=\"https://github.com/chromium/chromium/blob/feb46ee808abee961e9321277b70b55697d3f8ad/third_party/blink/renderer/core/css/properties/css_parsing_utils.cc#L3480-L3483\">Blink's parser</a> applies the percentage to the second image.</p>",
+            "url": "https://github.com/mdn/content/pull/47087",
+            "title": "Correct the image weights in the older cross-fade() syntax",
+            "date_modified": "2026-12-18T09:27:32.000Z",
+            "date_published": "2026-12-18T09:25:52.000Z",
+            "author": {
+                "name": "snoopuppy582",
+                "url": "https://github.com/snoopuppy582"
+            }
+        },
+        {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/62367762?u=a5fd081ca995761473e24df10fab0394b0d9801a&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h3 dir=\"auto\">Summary</h3>\n<p dir=\"auto\"><code class=\"notranslate\">CookieChangeEvent.changed</code> lists all the properties a changed cookie object can contain, without saying that not every browser provides them all. Safari only exposes <code class=\"notranslate\">name</code> and <code class=\"notranslate\">value</code> (see <a href=\"https://webkit.org/blog/16574/webkit-features-in-safari-18-4/#web-api\" rel=\"nofollow\">WebKit Features in Safari 18.4</a>), so the page now notes this right after the property list.</p>\n<p dir=\"auto\"><span class=\"issue-keyword tooltipped tooltipped-se\" aria-label=\"This pull request closes issue #47074.\">Fixes</span> <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"7071596372\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/47074\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/47074/hovercard\" href=\"https://github.com/mdn/content/issues/47074\">#47074</a></p>\n<h3 dir=\"auto\">Motivation</h3>\n<p dir=\"auto\">Code reading <code class=\"notranslate\">changed[0].domain</code> or <code class=\"notranslate\">changed[0].expires</code> works in Chromium-based browsers and silently gets <code class=\"notranslate\">undefined</code> in Safari; the page gave no indication that those properties can be missing.</p>\n<h3 dir=\"auto\">Additional details</h3>\n<p dir=\"auto\">Only a note was added to the <code class=\"notranslate\">Value</code> section; no other content was changed.</p>",
+            "url": "https://github.com/mdn/content/pull/47086",
+            "title": "docs(webapi): note Safari only provides name and value in CookieChangeEvent.changed",
+            "date_modified": "2026-12-18T07:36:08.000Z",
+            "date_published": "2026-12-18T07:34:18.000Z",
+            "author": {
+                "name": "YunxuanSheng",
+                "url": "https://github.com/YunxuanSheng"
+            }
+        },
+        {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/5368500?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">This updates <code class=\"notranslate\">CSSMatrixComponent</code>, its constructor, and its <code class=\"notranslate\">matrix</code> property (<a href=\"https://developer.mozilla.org/en-US/docs/Web/API/CSS_Typed_OM_API\" rel=\"nofollow\">CSS Typed OM API</a>) to match the spec, and replaces the \"To do\" stub examples.</p>\n<ul dir=\"auto\">\n<li>Fix the API link (it pointed to the CSSOM docs).</li>\n<li>Add a Description covering what a transformation matrix is, the types <code class=\"notranslate\">matrix</code> accepts (<code class=\"notranslate\">DOMMatrixReadOnly</code> or <code class=\"notranslate\">DOMMatrix</code> in the constructor, only <code class=\"notranslate\">DOMMatrix</code> when setting the property), <code class=\"notranslate\">is2D</code>, and what <code class=\"notranslate\">toString()</code> and <code class=\"notranslate\">toMatrix()</code> return.</li>\n<li>Fix the constructor's <code class=\"notranslate\">matrix</code> parameter, which linked to the property, and give its type. Add the return value and exceptions.</li>\n<li>Add examples to every page, including a live example that rotates a scaled box by changing its matrix.</li>\n</ul>\n<p dir=\"auto\">This covers the CSSMatrixComponent items in the stub list at <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"1816548258\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/28118\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/28118/hovercard?comment_id=6933202347&amp;comment_type=issue_comment\" href=\"https://github.com/mdn/content/issues/28118#issuecomment-6933202347\">#28118 (comment)</a></p>\n<p dir=\"auto\">Claude states this, but I have not verified it:</p>\n<ul dir=\"auto\">\n<li>The example output was checked in Chromium, not Firefox.</li>\n<li>The spec serializes the matrix using the <code class=\"notranslate\">DOMMatrix</code>'s own <code class=\"notranslate\">is2D</code>, but Chromium and Firefox use the component's <code class=\"notranslate\">is2D</code> to choose between <code class=\"notranslate\">matrix()</code> and <code class=\"notranslate\">matrix3d()</code>. The docs don't say which one decides.</li>\n<li>The spec says <code class=\"notranslate\">toString()</code> throws an <code class=\"notranslate\">InvalidStateError</code> if a matrix value is <code class=\"notranslate\">NaN</code> or infinite, but neither Chromium nor Firefox does. The docs don't mention it.</li>\n</ul>\n<p dir=\"auto\">Related docs work can be tracked in <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6486639146\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/46594\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/46594/hovercard\" href=\"https://github.com/mdn/content/issues/46594\">#46594</a></p>",
+            "url": "https://github.com/mdn/content/pull/47085",
+            "title": "CSSMatrixComponent: fix pages and add examples",
+            "date_modified": "2026-12-18T06:16:18.000Z",
+            "date_published": "2026-12-18T06:14:37.000Z",
+            "author": {
+                "name": "hamishwillee",
+                "url": "https://github.com/hamishwillee"
+            }
+        },
+        {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/62367762?u=a5fd081ca995761473e24df10fab0394b0d9801a&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h3 dir=\"auto\">Summary</h3>\n<p dir=\"auto\">The <code class=\"notranslate\">absolute</code> value was described as positioning the element relative to \"its closest positioned ancestor (if any) or to the initial containing block\". That leaves out ancestors that establish the containing block without being positioned — for example an ancestor with <code class=\"notranslate\">transform</code>, <code class=\"notranslate\">filter</code>, or <code class=\"notranslate\">contain: paint</code> — and the wording only appeared to describe normal ancestors.</p>\n<p dir=\"auto\">The sentence now says the element is positioned relative to its containing block, that for an absolutely positioned element this is the padding box of its nearest ancestor whose <code class=\"notranslate\">position</code> is not <code class=\"notranslate\">static</code>, and that ancestors with properties such as <code class=\"notranslate\">transform</code>, <code class=\"notranslate\">filter</code>, or <code class=\"notranslate\">contain: paint</code> can also establish it. The link to \"Identifying the containing block\" is kept so the full list stays in one place.</p>\n<p dir=\"auto\"><span class=\"issue-keyword tooltipped tooltipped-se\" aria-label=\"This pull request closes issue #46994.\">Fixes</span> <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6943426202\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/46994\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/46994/hovercard\" href=\"https://github.com/mdn/content/issues/46994\">#46994</a></p>\n<h3 dir=\"auto\">Motivation</h3>\n<p dir=\"auto\">A reader following only this page would expect an absolutely positioned element to resolve against a <code class=\"notranslate\">transform</code>ed ancestor only if that ancestor is positioned, which is not the case.</p>\n<h3 dir=\"auto\">Additional details</h3>\n<p dir=\"auto\">Only the <code class=\"notranslate\">absolute</code> value description changed; no other section of the page was touched.</p>",
+            "url": "https://github.com/mdn/content/pull/47084",
+            "title": "docs(css): describe the containing block for position: absolute",
+            "date_modified": "2026-12-18T05:51:41.000Z",
+            "date_published": "2026-12-18T05:50:00.000Z",
+            "author": {
+                "name": "YunxuanSheng",
+                "url": "https://github.com/YunxuanSheng"
+            }
+        },
+        {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/5368500?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">FF162 adds a pref to block cookies for <code class=\"notranslate\">file:</code> URLs, enabled on Nightly, in <a href=\"https://bugzilla.mozilla.org/show_bug.cgi?id=2094146\" rel=\"nofollow\">https://bugzilla.mozilla.org/show_bug.cgi?id=2094146</a></p>\n<p dir=\"auto\">This adds an experimental features entry, and changes \"Nightly only\" to \"Nightly\" in the release note.<br>\nAlso does a minor update to Document.cookie to exlain that cookies can only get/set from http/https URLs etc.</p>\n<p dir=\"auto\">Related docs work can be tracked in <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6558805333\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/46666\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/46666/hovercard\" href=\"https://github.com/mdn/content/issues/46666\">#46666</a></p>",
+            "url": "https://github.com/mdn/content/pull/47083",
+            "title": "FF162 ExpF/Relnote: Cookies blocked for file: URLs",
+            "date_modified": "2026-12-18T05:37:56.000Z",
+            "date_published": "2026-12-18T05:02:27.000Z",
+            "author": {
+                "name": "hamishwillee",
+                "url": "https://github.com/hamishwillee"
+            }
+        },
+        {
             "content_html": "<img src=\"https://avatars.githubusercontent.com/u/317535420?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Change the log label for <code class=\"notranslate\">child2</code> from <code class=\"notranslate\">zoom: 2</code> to <code class=\"notranslate\">zoom: 3</code> to match its inline style.</p>\n<h3 dir=\"auto\">Motivation</h3>\n<p dir=\"auto\">The parent element <code class=\"notranslate\">child1</code> has a zoom of 2. The old log made it look like two factors of 2 produced 6. With the corrected label, readers can see how 2 × 3 gives an effective zoom of 6.</p>\n<h3 dir=\"auto\">Additional details</h3>\n<p dir=\"auto\">The <a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Element/currentCSSZoom#examples\" rel=\"nofollow\">example</a> was run locally in headless Chromium before and after the edit. In both runs, <code class=\"notranslate\">child2.style.zoom</code> was <code class=\"notranslate\">\"3\"</code> and <code class=\"notranslate\">child2.currentCSSZoom</code> was <code class=\"notranslate\">6</code>. Only the label changed.</p>\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n<p dir=\"auto\">No matching open PR found in a search for <code class=\"notranslate\">currentCSSZoom</code>.</p>",
             "url": "https://github.com/mdn/content/pull/47082",
             "title": "Fix the child2 zoom label in the currentCSSZoom example",
@@ -14,17 +69,6 @@
             "author": {
                 "name": "sayless-4",
                 "url": "https://github.com/sayless-4"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/87750369?u=ccc1f52005708ae16bcb50e325e02145bff0ef7d&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\"><a href=\"https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14\">BCD release v8.1.14</a></p>\n<p dir=\"auto\">/cc <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/pepelsbey/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/pepelsbey\">@pepelsbey</a> <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/wbamberg/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/wbamberg\">@wbamberg</a></p>",
-            "url": "https://github.com/mdn/content/pull/47081",
-            "title": "Synchronize with BCD v8.1.14",
-            "date_modified": "2026-12-18T01:21:30.000Z",
-            "date_published": "2026-12-18T01:20:02.000Z",
-            "author": {
-                "name": "OnkarRuikar",
-                "url": "https://github.com/OnkarRuikar"
             }
         },
         {
@@ -179,50 +223,6 @@
             "author": {
                 "name": "hamishwillee",
                 "url": "https://github.com/hamishwillee"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/5368500?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">FF162 adds support for MP3 (<code class=\"notranslate\">audio/mpeg</code>) in Media Source Extensions on Nightly in <a href=\"https://bugzilla.mozilla.org/show_bug.cgi?id=1169485\" rel=\"nofollow\">https://bugzilla.mozilla.org/show_bug.cgi?id=1169485</a> (and <code class=\"notranslate\">decodingInfo()</code> support in <a href=\"https://bugzilla.mozilla.org/show_bug.cgi?id=2094470\" rel=\"nofollow\">https://bugzilla.mozilla.org/show_bug.cgi?id=2094470</a>).</p>\n<p dir=\"auto\">This moves the release note to the experimental section (since it is behind a pref/nightly) and adds an experimental features entry.</p>\n<p dir=\"auto\">Related docs work can be tracked in <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6558766178\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/46647\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/46647/hovercard\" href=\"https://github.com/mdn/content/issues/46647\">#46647</a></p>",
-            "url": "https://github.com/mdn/content/pull/47051",
-            "title": "FF162 Relnote/ExprF: MP3 in Media Source Extensions",
-            "date_modified": "2026-12-18T00:47:10.000Z",
-            "date_published": "2026-12-15T05:43:44.000Z",
-            "author": {
-                "name": "hamishwillee",
-                "url": "https://github.com/hamishwillee"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/153928632?u=b6c81e1cd904a54c19d41c12cc46d9599253087d&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Remove the unused float-clearing declaration from the tabbed panel walkthrough and explain how the relative container positions the panels. Place the hidden-panel script before the closing <code class=\"notranslate\">&lt;/body&gt;</code> tag, matching the starter file.</p>\n<h3 dir=\"auto\">Motivation</h3>\n<p dir=\"auto\">The tab list uses flexbox, so the float-clearing instruction sends readers looking for a float that the example never defines. The script placement matters because it queries the button and panel as soon as it runs.</p>\n<h3 dir=\"auto\">Additional details</h3>\n<p dir=\"auto\">Markdownlint and Prettier passed for the edited page. Parsed the tutorial and the linked tab example to confirm that neither sets a float. Checked the hidden-panel starter’s element order and executed the documented handler with a DOM test harness to verify that both the <code class=\"notranslate\">open</code> class and <code class=\"notranslate\">aria-expanded</code> toggle in sync.</p>\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n<p dir=\"auto\"><span class=\"issue-keyword tooltipped tooltipped-se\" aria-label=\"This pull request closes issue #47044.\">Fixes</span> <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6999905958\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/content/issues/47044\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/content/issues/47044/hovercard\" href=\"https://github.com/mdn/content/issues/47044\">#47044</a></p>",
-            "url": "https://github.com/mdn/content/pull/47050",
-            "title": "Clarify panel positioning and script placement in the CSS layout tutorial",
-            "date_modified": "2026-12-15T11:24:07.000Z",
-            "date_published": "2026-12-15T05:15:54.000Z",
-            "author": {
-                "name": "aahanaahir22",
-                "url": "https://github.com/aahanaahir22"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/23019147?u=4c0de81596ced64dc067dea5686f7ca2912db0cb&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">This PR adds pages for two emulation module commands:</p>\n<ul dir=\"auto\">\n<li><code class=\"notranslate\">emulation.setNetworkConditions</code></li>\n<li><code class=\"notranslate\">emulation.setUserAgentOverride</code></li>\n</ul>\n<p dir=\"auto\">This PR also adds a short \"Override scope\" section to the overview page as a primer on how the scope varies by command (contexts/usercontexts or for the entire session) and how to clear an override.</p>\n<h3 dir=\"auto\">Spec links</h3>\n<ul dir=\"auto\">\n<li><a href=\"https://w3c.github.io/webdriver-bidi/#command-emulation-setNetworkConditions\" rel=\"nofollow\">https://w3c.github.io/webdriver-bidi/#command-emulation-setNetworkConditions</a></li>\n<li><a href=\"https://w3c.github.io/webdriver-bidi/#command-emulation-setUserAgentOverride\" rel=\"nofollow\">https://w3c.github.io/webdriver-bidi/#command-emulation-setUserAgentOverride</a></li>\n</ul>\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n<p dir=\"auto\">Project tracker: <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"5013788640\" data-permission-text=\"Title is private\" data-url=\"https://github.com/mdn/mdn/issues/851\" data-hovercard-type=\"issue\" data-hovercard-url=\"/mdn/mdn/issues/851/hovercard\" href=\"https://github.com/mdn/mdn/issues/851\">mdn/mdn#851</a></p>",
-            "url": "https://github.com/mdn/content/pull/47049",
-            "title": "[Technical review] BiDi emulation module - `setNetworkConditions` and `setUserAgentOverride` commands",
-            "date_modified": "2026-12-16T15:18:51.000Z",
-            "date_published": "2026-12-14T19:58:17.000Z",
-            "author": {
-                "name": "dipikabh",
-                "url": "https://github.com/dipikabh"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/47647?u=2fbfc431a85d357f00c0146d5e55b425b7f00a3d&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/>\n\n<h3 dir=\"auto\">Description</h3>\n<p dir=\"auto\">Chrome 154 adds support for <a href=\"https://drafts.csswg.org/css-overflow-5/#scroll-marker-modes\" rel=\"nofollow\"><code class=\"notranslate\">scroll-marker-group</code> modes</a>, which provides an extra set of keywords (<code class=\"notranslate\">links</code> and <code class=\"notranslate\">tabs</code>) that can be specified on <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group\" rel=\"nofollow\"><code class=\"notranslate\">scroll-marker-group</code></a> to cause the generated <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::scroll-marker-group\" rel=\"nofollow\"><code class=\"notranslate\">::scroll-marker-group</code></a> controls to behave like links or tabs.</p>\n<p dir=\"auto\">See <a href=\"https://chromestatus.com/feature/5109685301673984\" rel=\"nofollow\">https://chromestatus.com/feature/5109685301673984</a>.</p>\n<p dir=\"auto\">This PR adds value information and an example to the <code class=\"notranslate\">scroll-marker-group</code> property pages, and updates other places that need updating as a result of this.</p>\n\n<h3 dir=\"auto\">Motivation</h3>\n\n<h3 dir=\"auto\">Additional details</h3>\n\n<h3 dir=\"auto\">Related issues and pull requests</h3>\n\n\n\n",
-            "url": "https://github.com/mdn/content/pull/47048",
-            "title": "Technical review: Document scroll-marker-group modes",
-            "date_modified": "2026-12-17T19:54:22.000Z",
-            "date_published": "2026-12-14T15:54:19.000Z",
-            "author": {
-                "name": "chrisdavidmills",
-                "url": "https://github.com/chrisdavidmills"
             }
         }
     ]
