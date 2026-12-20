@@ -2,11 +2,45 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-content.rss</id>
     <title>mdn/content update content</title>
-    <updated>2026-12-20T07:18:14.424Z</updated>
+    <updated>2026-12-20T13:54:34.740Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-content.rss"/>
     <subtitle>mdn/content update content on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Sync IndexedDB guide with the reference pages]]></title>
+        <id>https://github.com/mdn/content/pull/47097</id>
+        <link href="https://github.com/mdn/content/pull/47097"/>
+        <updated>2026-12-20T10:54:57.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/112109961?u=01b4aa17c2afb256d38109ef44d15d77bfa5f338&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Covers the list in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1757421910" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/27330" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/27330/hovercard?comment_id=7824581422&amp;comment_type=issue_comment" href="https://github.com/mdn/content/issues/27330#issuecomment-7824581422">#27330 (comment)</a>:</p>
+<ul dir="auto">
+<li>Using IndexedDB, "Structuring the database": the comment now gives the actual reason for waiting on <code class="notranslate">complete</code> (<code class="notranslate">db.transaction()</code> throws <code class="notranslate">InvalidStateError</code> while the upgrade transaction is live). After the key generator example, a short paragraph explains the two write patterns and what happens when an <code class="notranslate">add()</code> fails in each.</li>
+<li>Using IndexedDB, "Adding data to the database": the empty-array sentence is replaced with the suggested wording.</li>
+<li>The Firefox 40 / <code class="notranslate">readwriteflush</code> notes in Using IndexedDB, <code class="notranslate">IDBTransaction</code> and Basic Terminology ("durable") are replaced with a short note on the <code class="notranslate">durability</code> option (<code class="notranslate">"strict"</code> for data that can't be recomputed, <code class="notranslate">"relaxed"</code> for caches). The <code class="notranslate">IDBTransaction</code> section is renamed "Durability".</li>
+<li><code class="notranslate">IDBDatabase.transaction()</code>: removed the <code class="notranslate">readwriteflush</code> mode and added the upgrade transaction case to <code class="notranslate">InvalidStateError</code>.</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">The guide contradicted the reference pages and still pointed to a non-standard mode.</p>
+<h3 dir="auto">Additional details</h3>
+<p dir="auto">Spec references: <a href="https://w3c.github.io/IndexedDB/#dom-idbdatabase-transaction" rel="nofollow"><code class="notranslate">transaction()</code></a> and the <a href="https://w3c.github.io/IndexedDB/#transaction-durability-hint" rel="nofollow">durability hint</a>.</p>
+<p dir="auto">I ran a small test page in Firefox 162 and Chrome 159 (headless, via Playwright). Both gave the same results:</p>
+<ul dir="auto">
+<li><code class="notranslate">db.transaction()</code> in <code class="notranslate">upgradeneeded</code> throws <code class="notranslate">InvalidStateError</code>, and works in the upgrade transaction's <code class="notranslate">complete</code> handler.</li>
+<li>Adding records in the upgrade transaction works. A failing <code class="notranslate">add()</code> there aborts the open request with <code class="notranslate">AbortError</code>, and the new store isn't kept.</li>
+<li>A failing <code class="notranslate">add()</code> in a separate transaction aborts only that transaction. The store stays.</li>
+<li><code class="notranslate">db.transaction(db.objectStoreNames)</code> covers all stores, <code class="notranslate">[]</code> throws <code class="notranslate">InvalidAccessError</code>, <code class="notranslate">"readwriteflush"</code> throws <code class="notranslate">TypeError</code>, and <code class="notranslate">durability</code> returns <code class="notranslate">strict</code>, <code class="notranslate">relaxed</code> or <code class="notranslate">default</code> as passed.</li>
+</ul>
+<p dir="auto">Prettier, markdownlint and cspell pass on the four files. I didn't run a local build.</p>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #27330.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1757421910" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/27330" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/27330/hovercard" href="https://github.com/mdn/content/issues/27330">#27330</a></p>]]></content>
+        <author>
+            <name>cyprienoudart</name>
+            <email>cyprienoudart@noreply.github.com</email>
+            <uri>https://github.com/cyprienoudart</uri>
+        </author>
+        <published>2026-12-20T10:53:35.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Update InterfaceData based on WebRef]]></title>
         <id>https://github.com/mdn/content/pull/47095</id>
@@ -432,7 +466,7 @@ node --test scripts/compare-builds.test.mjs
         <id>https://github.com/mdn/content/pull/47062</id>
         <link href="https://github.com/mdn/content/pull/47062"/>
         <updated>2026-12-16T08:26:47.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/295596204?u=740a2243dcb668aa81de3267a1dd671cbf7b94a5&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/295596204?u=740a18e9bfcf65bc5b7f0f4a24cf32bd3fc82870&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
 <p dir="auto">Fixes a few leftovers from copying text between the iterator helper pages:</p>
 <ul dir="auto">
 <li><code class="notranslate">windows()</code>: the Exceptions section says "Thrown if <code class="notranslate">limit</code> ...", but the method has no <code class="notranslate">limit</code> parameter. It is <code class="notranslate">windowSize</code> (the text came from <code class="notranslate">take()</code>).</li>
@@ -474,18 +508,5 @@ node --test scripts/compare-builds.test.mjs
             <uri>https://github.com/dipikabh</uri>
         </author>
         <published>2026-12-15T21:42:10.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Fix getFile() examples.]]></title>
-        <id>https://github.com/mdn/content/pull/47057</id>
-        <link href="https://github.com/mdn/content/pull/47057"/>
-        <updated>2026-12-15T13:43:57.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/1533690?v=4" width="64" height="64" alt=""/><br/><p dir="auto"><code class="notranslate">getFile()</code> doesn't return the file's contents directly, but a <code class="notranslate">File</code> object that let you read the content using various methods.</p>]]></content>
-        <author>
-            <name>ArnaudBienner</name>
-            <email>ArnaudBienner@noreply.github.com</email>
-            <uri>https://github.com/ArnaudBienner</uri>
-        </author>
-        <published>2026-12-15T13:39:40.000Z</published>
     </entry>
 </feed>
