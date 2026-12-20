@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/papers-we-love.rss</id>
     <title>papers-we-love new papers</title>
-    <updated>2026-12-20T18:02:20.382Z</updated>
+    <updated>2026-12-20T21:59:47.414Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/papers-we-love.rss"/>
     <subtitle>papers-we-love new papers on GitHub</subtitle>
@@ -64,6 +64,26 @@
             <uri>https://github.com/DarrenN</uri>
         </author>
         <published>2026-08-31T16:58:32.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[fix(scripts): iterate URLs line-by-line, use subshell, and validate PDF header]]></title>
+        <id>https://github.com/papers-we-love/papers-we-love/pull/904</id>
+        <link href="https://github.com/papers-we-love/papers-we-love/pull/904"/>
+        <updated>2026-12-20T19:16:19.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/183731192?u=f1e19408683ab1ad80b48acd97e27f15d2f82daf&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Related to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5986696318" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/895" data-hovercard-type="issue" data-hovercard-url="/papers-we-love/papers-we-love/issues/895/hovercard" href="https://github.com/papers-we-love/papers-we-love/issues/895">#895</a>.</p>
+<h3 dir="auto">Summary</h3>
+<ul dir="auto">
+<li>Fix <code class="notranslate">for url in "$urls"</code> in <code class="notranslate">scripts/download.sh</code>, which previously passed all newline-separated URLs as a single argument to <code class="notranslate">wget</code>; iterate line-by-line with <code class="notranslate">while IFS= read -r url</code>.</li>
+<li>Run directory traversal inside a subshell instead of <code class="notranslate">cd $1 ... cd ..</code> so nested paths passed as arguments do not break the caller's working directory.</li>
+<li>Replace deprecated <code class="notranslate">egrep</code> with <code class="notranslate">grep -E</code> and <code class="notranslate">which</code> with <code class="notranslate">command -v</code>.</li>
+<li>Verify downloaded files begin with the <code class="notranslate">%PDF</code> magic header before saving, warning and discarding HTML redirect pages (as described in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5986696318" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/895" data-hovercard-type="issue" data-hovercard-url="/papers-we-love/papers-we-love/issues/895/hovercard" href="https://github.com/papers-we-love/papers-we-love/issues/895">#895</a>).</li>
+</ul>]]></content>
+        <author>
+            <name>arun-khatua</name>
+            <email>arun-khatua@noreply.github.com</email>
+            <uri>https://github.com/arun-khatua</uri>
+        </author>
+        <published>2026-12-18T11:21:17.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[CI: use the actual PR merge base for changed-link checks]]></title>
@@ -503,26 +523,5 @@ squash.</p>]]></content>
             <uri>https://github.com/itsankitkp</uri>
         </author>
         <published>2025-03-25T18:05:34.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add Temporal Alignment paper]]></title>
-        <id>https://github.com/papers-we-love/papers-we-love/pull/801</id>
-        <link href="https://github.com/papers-we-love/papers-we-love/pull/801"/>
-        <updated>2024-10-02T09:40:53.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/660353?u=7b5ae3467a6532c9a47179bcbd826a8d20fff2a4&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Paper Title:</h2>
-<p dir="auto">Temporal Alignment</p>
-<h3 dir="auto">Paper Year:</h3>
-<p dir="auto">2012</p>
-<h3 dir="auto">Reasons for including paper</h3>
-<ul dir="auto">
-<li>Defining a temporal version for each operator of Codd's relational algebra is a big improvement on existing temporal data techniques. It puts temporal data on a solid mathematical foundation by integrating it into relational theory. It solves the composability problems found in TSQL2 and SQL:2011.</li>
-<li>The authors demonstrated the practicality of their approach by patching PostgreSQL and benchmarking their new functionality vs a pure-SQL alternative.</li>
-</ul>]]></content>
-        <author>
-            <name>pjungwir</name>
-            <email>pjungwir@noreply.github.com</email>
-            <uri>https://github.com/pjungwir</uri>
-        </author>
-        <published>2024-09-27T22:26:30.000Z</published>
     </entry>
 </feed>

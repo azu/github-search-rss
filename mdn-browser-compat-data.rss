@@ -2,11 +2,48 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-12-20T18:02:16.799Z</updated>
+    <updated>2026-12-20T21:59:43.909Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Chrome Android 150 has full support for `accent-color`]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31530</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31530"/>
+        <updated>2026-12-20T21:41:12.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/112109961?u=01b4aa17c2afb256d38109ef44d15d77bfa5f338&v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
+<p dir="auto">Chrome Android keeps <code class="notranslate">accent-color</code> checkboxes legible from version 150, so I marked it as fully supported from 150 and kept the partial note for 93 to 149. WebView Android and Opera Android follow through <code class="notranslate">mirror</code>. Samsung Internet stays partial, since its latest release (31.0) is still on Chromium 148.</p>
+<h4 dir="auto">Test results and supporting details</h4>
+<p dir="auto">I loaded a page with checked checkboxes using <code class="notranslate">accent-color: yellow</code>, <code class="notranslate">white</code>, <code class="notranslate">lightgreen</code>, <code class="notranslate">darkblue</code> and <code class="notranslate">black</code> in an Android 16 (arm64) emulator, with the preinstalled Chrome 133 and the official Chromium snapshot builds (<code class="notranslate">chromium-browser-snapshots/Android_Arm64</code>).</p>
+<ul dir="auto">
+<li>Chrome 133 and Chromium at the M149 branch point: the checkmark is always white, so it disappears on <code class="notranslate">white</code> and is hard to see on <code class="notranslate">yellow</code> and <code class="notranslate">lightgreen</code>.</li>
+<li>Chromium at the M150 branch point and later: the checkmark turns dark on light accent colors and stays white on dark ones.</li>
+</ul>
+<p dir="auto">Bisecting the snapshots puts the change between r1631282 (white) and r1631324 (dark). The only change in that range that touches color code is <a href="https://crrev.com/c/7851415" rel="nofollow">https://crrev.com/c/7851415</a> (r1631298, <a href="https://github.com/chromium/chromium/commit/c6ff2c8a93efecabd71c614ba0d6dafd96a217c1">c6ff2c8a93</a>), which registers the base color mixers on Android. Before it, they were only registered when <code class="notranslate">ENABLE_WEBUI_NTP</code> is set, which is not the case on Android. The commit is not in <code class="notranslate">149.0.7827.238</code> (the last 149 tag) and is in <code class="notranslate">150.0.7871.0</code>, so 150 is the first release with it. This also fits <a href="https://crbug.com/343503163" rel="nofollow">https://crbug.com/343503163</a> being closed as no-repro in October.</p>
+<details><summary>Test page</summary>
+<div class="highlight highlight-text-html-basic notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="&lt;input type=&quot;checkbox&quot; checked style=&quot;accent-color: yellow&quot;&gt;
+&lt;input type=&quot;checkbox&quot; checked style=&quot;accent-color: white&quot;&gt;
+&lt;input type=&quot;checkbox&quot; checked style=&quot;accent-color: lightgreen&quot;&gt;
+&lt;input type=&quot;checkbox&quot; checked style=&quot;accent-color: darkblue&quot;&gt;
+&lt;input type=&quot;checkbox&quot; checked style=&quot;accent-color: black&quot;&gt;
+&lt;input type=&quot;checkbox&quot; checked&gt;"><pre class="notranslate"><span class="pl-kos">&lt;</span><span class="pl-ent">input</span> <span class="pl-c1">type</span>="<span class="pl-s">checkbox</span>" <span class="pl-c1">checked</span> <span class="pl-c1">style</span>="<span class="pl-s">accent-color: yellow</span>"<span class="pl-kos">&gt;</span>
+<span class="pl-kos">&lt;</span><span class="pl-ent">input</span> <span class="pl-c1">type</span>="<span class="pl-s">checkbox</span>" <span class="pl-c1">checked</span> <span class="pl-c1">style</span>="<span class="pl-s">accent-color: white</span>"<span class="pl-kos">&gt;</span>
+<span class="pl-kos">&lt;</span><span class="pl-ent">input</span> <span class="pl-c1">type</span>="<span class="pl-s">checkbox</span>" <span class="pl-c1">checked</span> <span class="pl-c1">style</span>="<span class="pl-s">accent-color: lightgreen</span>"<span class="pl-kos">&gt;</span>
+<span class="pl-kos">&lt;</span><span class="pl-ent">input</span> <span class="pl-c1">type</span>="<span class="pl-s">checkbox</span>" <span class="pl-c1">checked</span> <span class="pl-c1">style</span>="<span class="pl-s">accent-color: darkblue</span>"<span class="pl-kos">&gt;</span>
+<span class="pl-kos">&lt;</span><span class="pl-ent">input</span> <span class="pl-c1">type</span>="<span class="pl-s">checkbox</span>" <span class="pl-c1">checked</span> <span class="pl-c1">style</span>="<span class="pl-s">accent-color: black</span>"<span class="pl-kos">&gt;</span>
+<span class="pl-kos">&lt;</span><span class="pl-ent">input</span> <span class="pl-c1">type</span>="<span class="pl-s">checkbox</span>" <span class="pl-c1">checked</span><span class="pl-kos">&gt;</span></pre></div>
+</details>
+<p dir="auto"><code class="notranslate">npm test</code> passes.</p>
+<h4 dir="auto">Related issues</h4>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #31069.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6239010215" data-permission-text="Title is private" data-url="https://github.com/mdn/browser-compat-data/issues/31069" data-hovercard-type="issue" data-hovercard-url="/mdn/browser-compat-data/issues/31069/hovercard" href="https://github.com/mdn/browser-compat-data/issues/31069">#31069</a></p>]]></content>
+        <author>
+            <name>cyprienoudart</name>
+            <email>cyprienoudart@noreply.github.com</email>
+            <uri>https://github.com/cyprienoudart</uri>
+        </author>
+        <published>2026-12-20T21:40:30.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Opera Android 85: set engine_version to 129]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31526</id>
@@ -362,21 +399,5 @@
             <uri>https://github.com/Elchi3</uri>
         </author>
         <published>2026-12-10T11:15:05.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[WebExt] Bug 1455425 support for dns.dohSettings]]></title>
-        <id>https://github.com/mdn/browser-compat-data/pull/31409</id>
-        <link href="https://github.com/mdn/browser-compat-data/pull/31409"/>
-        <updated>2026-12-09T17:56:33.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/7352080?v=4" width="64" height="64" alt=""/><br/><h4 dir="auto">Summary</h4>
-<p dir="auto">This change documents that <code class="notranslate">dns.dohSettings</code> was implemented in Firefox 163, addressing the <em>dev-doc-needed</em> requirements of <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1455425" rel="nofollow">Bug 1455425</a> expose TRR (DNS over HTTPS) configuration in browser settings webextension API.</p>
-<h4 dir="auto">Related issues</h4>
-<p dir="auto">MDN content changes in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6902254686" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46965" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/46965/hovercard" href="https://github.com/mdn/content/pull/46965">mdn/content#46965</a></p>]]></content>
-        <author>
-            <name>rebloor</name>
-            <email>rebloor@noreply.github.com</email>
-            <uri>https://github.com/rebloor</uri>
-        </author>
-        <published>2026-12-09T16:09:38.000Z</published>
     </entry>
 </feed>
