@@ -2,11 +2,89 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/papers-we-love.rss</id>
     <title>papers-we-love new papers</title>
-    <updated>2026-12-23T14:29:28.233Z</updated>
+    <updated>2026-12-23T20:17:14.815Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/papers-we-love.rss"/>
     <subtitle>papers-we-love new papers on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[feat: add a baseline of links that CI cannot verify]]></title>
+        <id>https://github.com/papers-we-love/papers-we-love/pull/922</id>
+        <link href="https://github.com/papers-we-love/papers-we-love/pull/922"/>
+        <updated>2026-12-23T18:25:15.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/215030?v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Why</h2>
+<p dir="auto">Some links work for readers but give GitHub's runners no definite answer: the host refuses automated clients, or its certificate is not trusted there. Since <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7224020509" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/921" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/921/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/921">#921</a> these are "unverifiable" rather than broken, but the scheduled audit still reports all of them every month, so its issue does not say what is new.</p>
+<h2 dir="auto">What changes</h2>
+<p dir="auto"><code class="notranslate">scripts/link_baseline.txt</code> records links known to be unverifiable from CI. Each entry is one line: URL, date added, reason.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="https://example.org/paper.pdf 2026-12-23 returns 403 to GitHub runners; opens in a browser"><pre class="notranslate"><code class="notranslate">https://example.org/paper.pdf 2026-12-23 returns 403 to GitHub runners; opens in a browser
+</code></pre></div>
+<ul dir="auto">
+<li>A listed target that is still unverifiable is counted in the summary (<code class="notranslate">2 unverifiable (1 in the baseline)</code>), not listed, and does not fail the audit.</li>
+<li>The baseline never excuses a broken target. A listed link that returns HTTP 404 or 410, or a non-PDF response, still fails every check.</li>
+<li>An entry covers one URL. Scheme and host match in any case and a default port is ignored, because Lychee reports targets that way. The path and query must match exactly.</li>
+<li>A malformed file stops the checker with a usage error before any request is made.</li>
+</ul>
+<p dir="auto">The file has no entries in this PR, so the audit's verdict is unchanged.</p>
+<h3 dir="auto">Baseline entries to review</h3>
+<p dir="auto">A new report section names entries that no longer describe their target. These are reminders and do not fail a check.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Entry state</th>
+<th>Advice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verified, on GitHub Actions</td>
+<td>Remove the entry.</td>
+</tr>
+<tr>
+<td>Verified, on any other network</td>
+<td>Keep the entry unless CI verifies it too.</td>
+</tr>
+<tr>
+<td>Broken</td>
+<td>Replace the link and remove the entry.</td>
+</tr>
+<tr>
+<td>Listed for more than 365 days</td>
+<td>Check the link from another network.</td>
+</tr>
+<tr>
+<td>Not linked from any checked file</td>
+<td>Remove the entry.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 dir="auto">Checker flags and workflow</h3>
+<ul dir="auto">
+<li><code class="notranslate">--baseline FILE</code>: passed by all three workflow jobs.</li>
+<li><code class="notranslate">--include-baseline</code>: also probe every expected PDF the baseline lists. Used by the pull request and push job when the file is edited, so a PR that adds an entry shows that link's current state.</li>
+<li><code class="notranslate">--report-unused-baseline</code>: name entries that no input link refers to, without probing them. Used by the audit and the <code class="notranslate">full</code> preview, which read every link. A link that no README contains cannot fail the audit.</li>
+</ul>
+<h2 dir="auto">Limits</h2>
+<ul dir="auto">
+<li>The reminders appear only in the run summary when the audit passes, because a passing audit creates no issue.</li>
+<li>The baseline applies to the PDF signature check only, not to the Lychee reachability step.</li>
+<li>Percent-encoding differences between a README URL and Lychee's spelling are not normalized.</li>
+</ul>
+<h2 dir="auto">Testing</h2>
+<ul dir="auto">
+<li><code class="notranslate">python3 scripts/test_check_pdf_links.py</code>: 75 tests pass, 29 of them new. New tests were written first and failed against stubs.</li>
+<li>Twenty deliberate mutations of the new logic were tried. Two survived at first: one got a direct test, the other was a redundant call that was removed.</li>
+<li>A live run with a temporary baseline: a listed 403 link was counted and hidden, an unlisted one failed the strict check, and an entry for a working arXiv link was flagged for review.</li>
+<li>The second commit fixes four findings from a code review: entry matching, unlinked entries, removal advice on local runs, and a timezone-dependent date test.</li>
+</ul>
+<p dir="auto">Refs <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5986696318" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/895" data-hovercard-type="issue" data-hovercard-url="/papers-we-love/papers-we-love/issues/895/hovercard" href="https://github.com/papers-we-love/papers-we-love/issues/895">#895</a></p>
+<p dir="auto">🤖 Generated with <a href="https://claude.com/claude-code" rel="nofollow">Claude Code</a></p>]]></content>
+        <author>
+            <name>DarrenN</name>
+            <email>DarrenN@noreply.github.com</email>
+            <uri>https://github.com/DarrenN</uri>
+        </author>
+        <published>2026-12-23T18:14:11.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Add the ICDCS 2018 blockchain vs DAG paper (Bitcoin, Ethereum, Nano/XNO) to digital_currency]]></title>
         <id>https://github.com/papers-we-love/papers-we-love/pull/914</id>
@@ -242,6 +320,41 @@
             <uri>https://github.com/SHZunknown11</uri>
         </author>
         <published>2026-12-12T19:01:56.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[CI: verify PDF signatures in link checks]]></title>
+        <id>https://github.com/papers-we-love/papers-we-love/pull/913</id>
+        <link href="https://github.com/papers-we-love/papers-we-love/pull/913"/>
+        <updated>2026-12-23T15:14:39.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/215030?v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Motivation</h2>
+<p dir="auto">Issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5986696318" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/895" data-hovercard-type="issue" data-hovercard-url="/papers-we-love/papers-we-love/issues/895/hovercard" href="https://github.com/papers-we-love/papers-we-love/issues/895">#895</a> shows why checking reachability alone is insufficient: a URL that previously returned a paper can return a landing page or other non-PDF content with HTTP 200. <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7143298234" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/912" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/912/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/912">#912</a> fixes the particular GN&amp;C link; this PR adds independent detection.</p>
+<h2 dir="auto">Changes</h2>
+<ul dir="auto">
+<li>Reuse Lychee's changed Markdown targets for PR/push checks, and its full extraction for the existing scheduled/manual audit.</li>
+<li>Recognize ordinary <code class="notranslate">.pdf</code> paths, arXiv's direct PDF routes, CiteSeerX's direct PDF download route, and explicitly declared direct PDF targets in <code class="notranslate">scripts/pdf_link_targets.txt</code>. Leave GitHub's HTML blob viewers and abstract/landing pages to the existing reachability check; raw PDF URLs still receive signature validation.</li>
+<li>Request bytes 0–4; read only five response bytes even when the server ignores Range. Verify the <code class="notranslate">%PDF-</code> prefix rather than trusting headers. Follow up to five redirects, retry unavailable targets once, and distinguish format mismatches from transport/HTTP failures (including incomplete transfers).</li>
+<li>Report PDF failures in CI summaries and in the existing periodic link-check issue. Preserve both failure summaries when truncating large reports. Keep the existing reachability checks.</li>
+<li>Use Python's standard library, with local HTTP fixture tests and documentation.</li>
+</ul>
+<p dir="auto">This validates the signature only, not the document's integrity or identity. The socket timeout is 10 seconds per I/O, with overall workflow step timeouts; servers that ignore byte ranges may transmit additional bytes before the connection closes.</p>
+<h2 dir="auto">Read-only GitHub Actions previews</h2>
+<p dir="auto">The manual <code class="notranslate">lychee</code> workflow accepts <code class="notranslate">scope: smoke</code> (four representative topics) or <code class="notranslate">scope: full</code> (entire branch snapshot + explicit targets). Both run with read-only permissions and publish a summary without opening issues. The scheduled/default-branch <code class="notranslate">audit</code> behavior is preserved.</p>
+<p dir="auto"><a href="https://github.com/papers-we-love/papers-we-love/actions/runs/51349757657">Smoke run #293</a>: 14 targets checked, 7 verified, 3 format mismatches, 4 unavailable. The job correctly exits nonzero for failed checks.</p>
+<p dir="auto"><a href="https://github.com/papers-we-love/papers-we-love/actions/runs/51350048186">Full preview #294</a> dispatched on this PR branch.</p>
+<h2 dir="auto">Verification</h2>
+<ul dir="auto">
+<li>20 validator and audit-report tests passed locally, including actual repository URL patterns, redirects to HTML, truncated ranges/transfers, CLI exit codes, and combined report truncation.</li>
+<li>Five changed-link tests passed; the two Lychee-dependent integration tests run in CI (Lychee is unavailable locally).</li>
+<li>YAML parses, shell blocks pass <code class="notranslate">bash -n</code>, the audit report preparation step passed a local fixture test, and <code class="notranslate">git diff --check</code> passes.</li>
+<li>Representative live probes run in GitHub Actions (see preview results above). Local external DNS remains unavailable.</li>
+</ul>
+<p dir="auto">Refs <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5986696318" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/895" data-hovercard-type="issue" data-hovercard-url="/papers-we-love/papers-we-love/issues/895/hovercard" href="https://github.com/papers-we-love/papers-we-love/issues/895">#895</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7143298234" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/912" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/912/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/912">#912</a>.</p>]]></content>
+        <author>
+            <name>DarrenN</name>
+            <email>DarrenN@noreply.github.com</email>
+            <uri>https://github.com/DarrenN</uri>
+        </author>
+        <published>2026-12-20T21:53:56.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[added The LCA Problem Revisited]]></title>
@@ -507,37 +620,5 @@ squash.</p>]]></content>
             <uri>https://github.com/belumume</uri>
         </author>
         <published>2025-05-02T13:51:48.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[languages-theory] add liquid types]]></title>
-        <id>https://github.com/papers-we-love/papers-we-love/pull/809</id>
-        <link href="https://github.com/papers-we-love/papers-we-love/pull/809"/>
-        <updated>2025-02-28T10:33:22.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/8949748?u=f6a2e3496a28017aa7f6fd3fd793679c251e83f1&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Paper Title:</h2>
-<p dir="auto">Liquid Types</p>
-<h3 dir="auto">Paper Year:</h3>
-<p dir="auto">PLDI '08</p>
-<h3 dir="auto">Reasons for including paper</h3>
-<p dir="auto">I presented this at <a href="https://www.meetup.com/papers-we-love/events/302943607/" rel="nofollow">PWL NYC</a> earlier this year and realised maybe I should add it to the PL theory section.</p>
-<p dir="auto">I don't know if there is strong consensus on where in the README it should be included, but maybe there aren't enough papers in that folder for it to really matter.  Can adjust as you all see fit.</p>]]></content>
-        <author>
-            <name>dijkstracula</name>
-            <email>dijkstracula@noreply.github.com</email>
-            <uri>https://github.com/dijkstracula</uri>
-        </author>
-        <published>2024-11-08T15:17:08.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[added archive.org / stable link to the "Virtualization theory backgro…]]></title>
-        <id>https://github.com/papers-we-love/papers-we-love/pull/811</id>
-        <link href="https://github.com/papers-we-love/papers-we-love/pull/811"/>
-        <updated>2025-03-26T00:25:52.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/52799968?u=cae7ef12967372d80fdcde4328725d1c221b71b8&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Updated the link to the paper "Virtualization Theory Background" The original link was broken (pointing to the VMware website), so an archive.org link to the original resource was added.</p>]]></content>
-        <author>
-            <name>kabeer11000</name>
-            <email>kabeer11000@noreply.github.com</email>
-            <uri>https://github.com/kabeer11000</uri>
-        </author>
-        <published>2025-02-18T19:53:23.000Z</published>
     </entry>
 </feed>
