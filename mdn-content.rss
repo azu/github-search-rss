@@ -2,11 +2,44 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-content.rss</id>
     <title>mdn/content update content</title>
-    <updated>2026-12-25T00:57:19.258Z</updated>
+    <updated>2026-12-25T07:17:57.380Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-content.rss"/>
     <subtitle>mdn/content update content on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Document pinch-zoom behavior of Touch coordinate properties]]></title>
+        <id>https://github.com/mdn/content/pull/47140</id>
+        <link href="https://github.com/mdn/content/pull/47140"/>
+        <updated>2026-12-25T04:56:23.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/49890403?u=78a903e9862926b162c6b0ce1efe6b0b90b862de&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Documents that the <code class="notranslate">Touch</code> coordinate properties differ in scale, not only in where their origin is, once the page is pinch-zoomed. <code class="notranslate">clientX</code>/<code class="notranslate">clientY</code> and <code class="notranslate">pageX</code>/<code class="notranslate">pageY</code> stay in CSS pixels, while <code class="notranslate">screenX</code>/<code class="notranslate">screenY</code> use screen-space pixels that get smaller than CSS pixels after zooming in.</p>
+<p dir="auto">The explanation is added in the places readers actually land:</p>
+<ul dir="auto">
+<li><code class="notranslate">Touch</code> interface page: a note right under the six coordinate properties.</li>
+<li><code class="notranslate">Touch.screenX</code> and <code class="notranslate">Touch.screenY</code>: a paragraph after the summary.</li>
+<li><code class="notranslate">Touch.clientX</code>, <code class="notranslate">Touch.clientY</code>, <code class="notranslate">Touch.pageX</code>, <code class="notranslate">Touch.pageY</code>: a paragraph at the end of the Value section.</li>
+<li>CSSOM view "Coordinate systems" guide: a pointer in the introduction, and a paragraph in the Screen section.</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #36326.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2585492430" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/36326" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/36326/hovercard" href="https://github.com/mdn/content/issues/36326">#36326</a>. The current descriptions only say where each coordinate's origin is, so the three pairs look interchangeable. Code that compares touch movement with element sizes or with <code class="notranslate">screenX</code>/<code class="notranslate">screenY</code> can break once the user pinch-zooms.</p>
+<p dir="auto">The earlier attempt, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5702885794" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/45967" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/45967/hovercard" href="https://github.com/mdn/content/pull/45967">#45967</a>, was closed with the feedback that the change was not visible and that each property page, and ideally the coordinate systems guide, also needed updating. This change covers all of those pages and puts the text in the normal page flow rather than only on the interface page.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li>The behavior is described as observed in Chrome on Android, which is what the issue reports.</li>
+<li>The text says the <a href="https://w3c.github.io/touch-events/" rel="nofollow">Touch Events specification</a> does not define how these coordinates respond to pinch zoom, and that other mobile browsers have not been confirmed to behave the same way.</li>
+<li>For reference, Chromium's Blink source builds <code class="notranslate">Touch.pageX</code>/<code class="notranslate">pageY</code> from the document point divided by the frame's layout zoom factor, while <code class="notranslate">Touch.screenX</code>/<code class="notranslate">screenY</code> is the raw screen position (<code class="notranslate">third_party/blink/renderer/core/input/touch_event_manager.cc</code> and <code class="notranslate">touch.cc</code>). I did not test on a physical device.</li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #36326.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2585492430" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/36326" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/36326/hovercard" href="https://github.com/mdn/content/issues/36326">#36326</a></p>
+<p dir="auto">Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5702885794" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/45967" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/45967/hovercard" href="https://github.com/mdn/content/pull/45967">#45967</a></p>]]></content>
+        <author>
+            <name>asjames18</name>
+            <email>asjames18@noreply.github.com</email>
+            <uri>https://github.com/asjames18</uri>
+        </author>
+        <published>2026-12-25T04:54:33.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Fix possible values of GPUDeviceLostInfo.reason]]></title>
         <id>https://github.com/mdn/content/pull/47139</id>
@@ -536,8 +569,8 @@
 <ul dir="auto">
 <li>Honor the abort signal for files, blobs, and buffers (<a href="https://redirect.github.com/sindresorhus/file-type/issues/820">#820</a>)  26c5c2d</li>
 <li>Avoid per-read cancellation machinery (<a href="https://redirect.github.com/sindresorhus/file-type/issues/818">#818</a>)  9b7912a</li>
-<li>Add detection for SVR4 newc and crc cpio archives (<a href="https://redirect.github.com/sindresorhus/file-type/issues/816">#816</a>)  <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/mdn/content/commit/1b3a336788432df1088bcfef93b2a30f1253cd88/hovercard" href="https://github.com/mdn/content/commit/1b3a336788432df1088bcfef93b2a30f1253cd88"><tt>1b3a336</tt></a></li>
-<li>Tighten AIFF detection (<a href="https://redirect.github.com/sindresorhus/file-type/issues/817">#817</a>)  0193c72</li>
+<li>Add detection for SVR4 newc and crc cpio archives (<a href="https://redirect.github.com/sindresorhus/file-type/issues/816">#816</a>)  1b3a336</li>
+<li>Tighten AIFF detection (<a href="https://redirect.github.com/sindresorhus/file-type/issues/817">#817</a>)  <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/mdn/content/commit/0193c72e002fa79e213e3c2df150509c4f5b7f26/hovercard" href="https://github.com/mdn/content/commit/0193c72e002fa79e213e3c2df150509c4f5b7f26"><tt>0193c72</tt></a></li>
 </ul>
 <hr>
 <p dir="auto"><a class="commit-link" href="https://github.com/sindresorhus/file-type/compare/v22.3.0...v22.4.0">sindresorhus/file-type@<tt>v22.3.0...v22.4.0</tt></a></p>
@@ -623,27 +656,5 @@
             <uri>https://github.com/rowan-m</uri>
         </author>
         <published>2026-12-21T12:18:13.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[CookieChangeEvent.changed: link to CookieStore.get() for the cookie object format]]></title>
-        <id>https://github.com/mdn/content/pull/47110</id>
-        <link href="https://github.com/mdn/content/pull/47110"/>
-        <updated>2026-12-21T12:09:56.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/62367762?u=a5fd081ca995761473e24df10fab0394b0d9801a&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Replace the per-property list in the <code class="notranslate">CookieChangeEvent.changed</code> "Value" section with a sentence stating that the format of each cookie object matches the object returned by <code class="notranslate">CookieStore.get()</code>.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">Following the maintainer guidance in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7071596372" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47074" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/47074/hovercard" href="https://github.com/mdn/content/issues/47074">#47074</a>: browser-specific detail such as which properties Safari returns belongs in the browser compatibility table rather than an inline note, and that compatibility information is already recorded on the <code class="notranslate">CookieStore.get()</code> page. This applies the suggested wording.</p>
-<h3 dir="auto">Additional details</h3>
-<p dir="auto">Only the <code class="notranslate">Value</code> section of <code class="notranslate">files/en-us/web/api/cookiechangeevent/changed/index.md</code> changed; the removed list is replaced by the reference to <code class="notranslate">CookieStore.get()</code>. A previous PR that added a Safari-specific note (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7096923368" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47086" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/47086/hovercard" href="https://github.com/mdn/content/pull/47086">#47086</a>) was closed in favor of this approach.</p>
-<p dir="auto">I used an AI coding assistant to help prepare this change and verified it locally.</p>
-<h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #47074.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7071596372" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47074" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/47074/hovercard" href="https://github.com/mdn/content/issues/47074">#47074</a><br>
-Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7096923368" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47086" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/47086/hovercard" href="https://github.com/mdn/content/pull/47086">#47086</a></p>]]></content>
-        <author>
-            <name>YunxuanSheng</name>
-            <email>YunxuanSheng@noreply.github.com</email>
-            <uri>https://github.com/YunxuanSheng</uri>
-        </author>
-        <published>2026-12-21T12:08:14.000Z</published>
     </entry>
 </feed>
