@@ -6,6 +6,17 @@
     "description": "papers-we-love new papers on GitHub",
     "items": [
         {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/106804815?u=fef915d5a58176c0f5587db537512d10b0a944e3&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h2 dir=\"auto\">Paper Title</h2>\n<p dir=\"auto\"><a href=\"https://www.merl.com/publications/TR2007-087\" rel=\"nofollow\">Seam Carving for Content-Aware Image Resizing</a> by Shai Avidan and Ariel Shamir</p>\n<h3 dir=\"auto\">Paper Year</h3>\n<p dir=\"auto\">2007, ACM Transactions on Graphics, volume 26, issue 3</p>\n<h3 dir=\"auto\">Reasons for including paper</h3>\n<ul dir=\"auto\">\n<li>It gives readers a concrete way to see dynamic programming at work. Each pixel can extend one of the paths that reached the preceding row.</li>\n<li>The choice of an energy function has visible consequences. A reader can compare what happens to a subject and the background as the same photo is cropped, scaled or resized by removing seams.</li>\n<li>This fits the Photo editing subsection alongside the existing paper on style transfer.</li>\n</ul>\n<p dir=\"auto\">The research lab's publication page returned HTTP 200 and includes the paper title, citation and PDF link. Only the topic README changes.</p>",
+            "url": "https://github.com/papers-we-love/papers-we-love/pull/932",
+            "title": "Add Avidan and Shamir on seam carving to Computer Graphics",
+            "date_modified": "2026-12-26T13:43:04.000Z",
+            "date_published": "2026-12-26T11:22:48.000Z",
+            "author": {
+                "name": "liugedragon",
+                "url": "https://github.com/liugedragon"
+            }
+        },
+        {
             "content_html": "<img src=\"https://avatars.githubusercontent.com/u/215030?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h2 dir=\"auto\">Why</h2>\n<p dir=\"auto\">Some links work for readers but give GitHub's runners no definite answer: the host refuses automated clients, or its certificate is not trusted there. Since <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"7224020509\" data-permission-text=\"Title is private\" data-url=\"https://github.com/papers-we-love/papers-we-love/issues/921\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/papers-we-love/papers-we-love/pull/921/hovercard\" href=\"https://github.com/papers-we-love/papers-we-love/pull/921\">#921</a> these are \"unverifiable\" rather than broken, but the scheduled audit still reports all of them every month, so its issue does not say what is new.</p>\n<h2 dir=\"auto\">What changes</h2>\n<p dir=\"auto\"><code class=\"notranslate\">scripts/link_baseline.txt</code> records links known to be unverifiable from CI. Each entry is one line: URL, date added, reason.</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"https://example.org/paper.pdf 2026-12-23 returns 403 to GitHub runners; opens in a browser\"><pre class=\"notranslate\"><code class=\"notranslate\">https://example.org/paper.pdf 2026-12-23 returns 403 to GitHub runners; opens in a browser\n</code></pre></div>\n<ul dir=\"auto\">\n<li>A listed target that is still unverifiable is counted in the summary (<code class=\"notranslate\">2 unverifiable (1 in the baseline)</code>), not listed, and does not fail the audit.</li>\n<li>The baseline never excuses a broken target. A listed link that returns HTTP 404 or 410, or a non-PDF response, still fails every check.</li>\n<li>An entry covers one URL. Scheme and host match in any case and a default port is ignored, because Lychee reports targets that way. The path and query must match exactly.</li>\n<li>A malformed file stops the checker with a usage error before any request is made.</li>\n</ul>\n<p dir=\"auto\">The file has no entries in this PR, so the audit's verdict is unchanged.</p>\n<h3 dir=\"auto\">Baseline entries to review</h3>\n<p dir=\"auto\">A new report section names entries that no longer describe their target. These are reminders and do not fail a check.</p>\n<markdown-accessiblity-table><table role=\"table\">\n<thead>\n<tr>\n<th>Entry state</th>\n<th>Advice</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Verified, on GitHub Actions</td>\n<td>Remove the entry.</td>\n</tr>\n<tr>\n<td>Verified, on any other network</td>\n<td>Keep the entry unless CI verifies it too.</td>\n</tr>\n<tr>\n<td>Broken</td>\n<td>Replace the link and remove the entry.</td>\n</tr>\n<tr>\n<td>Listed for more than 365 days</td>\n<td>Check the link from another network.</td>\n</tr>\n<tr>\n<td>Not linked from any checked file</td>\n<td>Remove the entry.</td>\n</tr>\n</tbody>\n</table></markdown-accessiblity-table>\n<h3 dir=\"auto\">Checker flags and workflow</h3>\n<ul dir=\"auto\">\n<li><code class=\"notranslate\">--baseline FILE</code>: passed by all three workflow jobs.</li>\n<li><code class=\"notranslate\">--include-baseline</code>: also probe every expected PDF the baseline lists. Used by the pull request and push job when the file is edited, so a PR that adds an entry shows that link's current state.</li>\n<li><code class=\"notranslate\">--report-unused-baseline</code>: name entries that no input link refers to, without probing them. Used by the audit and the <code class=\"notranslate\">full</code> preview, which read every link. A link that no README contains cannot fail the audit.</li>\n</ul>\n<h2 dir=\"auto\">Limits</h2>\n<ul dir=\"auto\">\n<li>The reminders appear only in the run summary when the audit passes, because a passing audit creates no issue.</li>\n<li>The baseline applies to the PDF signature check only, not to the Lychee reachability step.</li>\n<li>Percent-encoding differences between a README URL and Lychee's spelling are not normalized.</li>\n</ul>\n<h2 dir=\"auto\">Testing</h2>\n<ul dir=\"auto\">\n<li><code class=\"notranslate\">python3 scripts/test_check_pdf_links.py</code>: 75 tests pass, 29 of them new. New tests were written first and failed against stubs.</li>\n<li>Twenty deliberate mutations of the new logic were tried. Two survived at first: one got a direct test, the other was a redundant call that was removed.</li>\n<li>A live run with a temporary baseline: a listed 403 link was counted and hidden, an unlisted one failed the strict check, and an entry for a working arXiv link was flagged for review.</li>\n<li>The second commit fixes four findings from a code review: entry matching, unlinked entries, removal advice on local runs, and a timezone-dependent date test.</li>\n</ul>\n<p dir=\"auto\">Refs <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"5986696318\" data-permission-text=\"Title is private\" data-url=\"https://github.com/papers-we-love/papers-we-love/issues/895\" data-hovercard-type=\"issue\" data-hovercard-url=\"/papers-we-love/papers-we-love/issues/895/hovercard\" href=\"https://github.com/papers-we-love/papers-we-love/issues/895\">#895</a></p>\n<p dir=\"auto\">🤖 Generated with <a href=\"https://claude.com/claude-code\" rel=\"nofollow\">Claude Code</a></p>",
             "url": "https://github.com/papers-we-love/papers-we-love/pull/922",
             "title": "feat: add a baseline of links that CI cannot verify",
@@ -14,6 +25,17 @@
             "author": {
                 "name": "DarrenN",
                 "url": "https://github.com/DarrenN"
+            }
+        },
+        {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/106804815?u=fef915d5a58176c0f5587db537512d10b0a944e3&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h2 dir=\"auto\">Paper Title</h2>\n<p dir=\"auto\"><a href=\"https://www.cis.upenn.edu/~sanjeev/papers/sigmod01_quantiles.pdf\" rel=\"nofollow\">Space-Efficient Online Computation of Quantile Summaries</a> by Michael Greenwald and Sanjeev Khanna</p>\n<h3 dir=\"auto\">Paper Year</h3>\n<p dir=\"auto\">2001, <a href=\"https://doi.org/10.1145/375663.375670\" rel=\"nofollow\">ACM SIGMOD</a></p>\n<h3 dir=\"auto\">Reasons for including paper</h3>\n<ul dir=\"auto\">\n<li>The streaming index already covers counting and frequency moments. This adds a one-pass method for answering percentile queries.</li>\n<li>The rank guarantee is useful when interpreting latency dashboards. With 10,000 observations and a rank error of 1%, a p95 estimate can be off by 100 positions in the sorted data. The distance in milliseconds depends on the actual distribution.</li>\n<li>Readers can follow how the algorithm discards observations while keeping enough information to bound the rank of a result.</li>\n</ul>\n<p dir=\"auto\">Verified the title and authors against the Penn-hosted PDF and checked that the link returns HTTP 200 with application/pdf. README only. No paper file added.</p>",
+            "url": "https://github.com/papers-we-love/papers-we-love/pull/931",
+            "title": "Add Greenwald and Khanna on online quantile summaries to Streaming Algorithms",
+            "date_modified": "2026-12-26T13:43:00.000Z",
+            "date_published": "2026-12-26T11:06:20.000Z",
+            "author": {
+                "name": "liugedragon",
+                "url": "https://github.com/liugedragon"
             }
         },
         {
@@ -80,6 +102,17 @@
             "author": {
                 "name": "DarrenN",
                 "url": "https://github.com/DarrenN"
+            }
+        },
+        {
+            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/234730696?v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">Related to <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"7227280366\" data-permission-text=\"Title is private\" data-url=\"https://github.com/papers-we-love/papers-we-love/issues/924\" data-hovercard-type=\"issue\" data-hovercard-url=\"/papers-we-love/papers-we-love/issues/924/hovercard\" href=\"https://github.com/papers-we-love/papers-we-love/issues/924\">#924</a></p>\n<p dir=\"auto\">The audit timed out on these two HTTP links. They redirected locally, with UCSD adding an extra slash in the path. Both direct HTTPS URLs returned 200 without redirects. The first-page titles matched and the downloaded PDFs were byte-for-byte identical to the originals. Removed the two HTTP exceptions from scripts/link_baseline.txt so CI can check the HTTPS targets. Runner connectivity still needs confirmation.</p>\n<p dir=\"auto\">The repository's check_pdf_links.py verified both new targets with --fail-on-unverifiable. git diff --check passed. Of 117 tests, 113 passed and two skipped. Two test methods were blocked on Windows, one involving a newline in a filename and the other involving a Bash downloader in two subcases. Linux CI should confirm those.</p>\n<p dir=\"auto\">AI-assisted with Codex.</p>",
+            "url": "https://github.com/papers-we-love/papers-we-love/pull/930",
+            "title": "Use direct HTTPS links for D-Expressions and Metaobject protocols",
+            "date_modified": "2026-12-26T13:42:56.000Z",
+            "date_published": "2026-12-26T10:39:50.000Z",
+            "author": {
+                "name": "UKIbash",
+                "url": "https://github.com/UKIbash"
             }
         },
         {
@@ -190,39 +223,6 @@
             "author": {
                 "name": "kcp1234567",
                 "url": "https://github.com/kcp1234567"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/184831353?u=a19a3973ebcc879af8e660450865a2232873ce4b&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><h2 dir=\"auto\">Paper Title:</h2>\n<p dir=\"auto\">n/a — this is a link/typo correction, not a new paper.</p>\n<h3 dir=\"auto\">Reasons for including paper</h3>\n<p dir=\"auto\">n/a. Details of the corrections below.</p>\n<hr>\n<h3 dir=\"auto\">Broken hosted-paper link</h3>\n<p dir=\"auto\"><code class=\"notranslate\">languages-paradigms/functional_reactive_programming/README.md</code> lists:</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"* :scroll: [Deprecating the Observer Pattern](deprecating-the observer-pattern.pdf)\"><pre class=\"notranslate\"><code class=\"notranslate\">* :scroll: [Deprecating the Observer Pattern](deprecating-the observer-pattern.pdf)\n</code></pre></div>\n<p dir=\"auto\">The committed file really is named <code class=\"notranslate\">deprecating-the observer-pattern.pdf</code>, with<br>\na literal space. An unescaped space is not allowed in a CommonMark link<br>\ndestination, so the entry renders as plain text rather than a link and the<br>\nhosted paper is unreachable from the index. Percent-encoding the space<br>\n(<code class=\"notranslate\">deprecating-the%20observer-pattern.pdf</code>) makes it resolve to the file that is<br>\nalready committed alongside the README, with no rename and no change to the PDF.</p>\n<h3 dir=\"auto\">Spelling corrections</h3>\n<p dir=\"auto\">Paper titles, corrected against the published titles (and, where the paper is<br>\nhosted here, against the filename already in the repository):</p>\n<markdown-accessiblity-table><table role=\"table\">\n<thead>\n<tr>\n<th>File</th>\n<th>Was</th>\n<th>Now</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code class=\"notranslate\">comp_sci_fundamentals_and_history/README.md</code></td>\n<td>Algorithims</td>\n<td>Algorithms</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">data_structures/README.md</code></td>\n<td>simplifed</td>\n<td>simplified</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">logic_and_programming/README.md</code></td>\n<td>Expresions</td>\n<td>Expressions</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">robotics/README.md</code></td>\n<td>Probablistic</td>\n<td>Probabilistic</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">sublinear_algorithms/README.md</code></td>\n<td>Probablistic</td>\n<td>Probabilistic</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">streaming_algorithms/README.md</code></td>\n<td>Philppe Flajolet</td>\n<td>Philippe Flajolet</td>\n</tr>\n</tbody>\n</table></markdown-accessiblity-table>\n<p dir=\"auto\">Descriptions:</p>\n<markdown-accessiblity-table><table role=\"table\">\n<thead>\n<tr>\n<th>File</th>\n<th>Was</th>\n<th>Now</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code class=\"notranslate\">information_retrieval/README.md</code></td>\n<td>sucessful</td>\n<td>successful</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">information_retrieval/README.md</code></td>\n<td>numberator</td>\n<td>numerator</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">information_retrieval/README.md</code></td>\n<td>demoninator</td>\n<td>denominator</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">information_retrieval/README.md</code></td>\n<td>authoratitative</td>\n<td>authoritative</td>\n</tr>\n<tr>\n<td><code class=\"notranslate\">mathematics/README.md</code></td>\n<td>represention</td>\n<td>representation</td>\n</tr>\n</tbody>\n</table></markdown-accessiblity-table>\n<p dir=\"auto\">No PDFs added, removed, or renamed; no entries reordered or reformatted; no<br>\ndescriptions rewritten beyond the corrections above. One commit, ready to<br>\nsquash.</p>",
-            "url": "https://github.com/papers-we-love/papers-we-love/pull/894",
-            "title": "Fix broken hosted-paper link and typos in topic READMEs",
-            "date_modified": "2026-09-29T09:45:40.000Z",
-            "date_published": "2026-09-25T22:33:20.000Z",
-            "author": {
-                "name": "toyeshhm",
-                "url": "https://github.com/toyeshhm"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/2057701?u=d618e00f38229b7e1669152aed5905530b1bbab2&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/>",
-            "url": "https://github.com/papers-we-love/papers-we-love/pull/11",
-            "title": "Organized some papers, and added arXiv as a paper repo.",
-            "date_modified": "2025-10-21T01:43:59.000Z",
-            "date_published": "2014-03-02T09:05:12.000Z",
-            "author": {
-                "name": "avoliva",
-                "url": "https://github.com/avoliva"
-            }
-        },
-        {
-            "content_html": "<img src=\"https://avatars.githubusercontent.com/u/20617304?u=4edd0bc9021a1c2419c220b0110578a3c78dd0a0&v=4\" width=\"64\" height=\"64\" alt=\"\"/><br/><p dir=\"auto\">The directory <code class=\"notranslate\">affective-computing</code> was renamed to follow naming convention.</p>\n<hr>\n<h2 dir=\"auto\">Paper Title:</h2>\n<p dir=\"auto\">Fast Error-bounded Lossy HPC Data Compression with SZ</p>\n<h3 dir=\"auto\">Paper Year:</h3>\n<p dir=\"auto\">2016</p>\n<h3 dir=\"auto\">Reasons for including paper</h3>\n<p dir=\"auto\">This is the initial version of SZ. SZ is a state-of-the-art lossy compression technique widely used in scientific community.</p>\n<h2 dir=\"auto\">Paper Title:</h2>\n<p dir=\"auto\">Significantly Improving Lossy Compression for Scientific Data Sets Based on Multidimensional Prediction and Error-Controlled Quantization</p>\n<h3 dir=\"auto\">Paper Year:</h3>\n<p dir=\"auto\">2017</p>\n<h3 dir=\"auto\">Reasons for including paper</h3>\n<p dir=\"auto\">This is SZ-1.4.</p>\n<h2 dir=\"auto\">Paper Title:</h2>\n<p dir=\"auto\">Error-Controlled Lossy Compression Optimized for High Compression Ratios of Scientific Datasets</p>\n<h3 dir=\"auto\">Paper Year:</h3>\n<p dir=\"auto\">2018</p>\n<h3 dir=\"auto\">Reasons for including paper</h3>\n<h2 dir=\"auto\">Paper Title:</h2>\n<p dir=\"auto\">Fixed-Rate Compressed Floating-Point Arrays</p>\n<h3 dir=\"auto\">Paper Year:</h3>\n<p dir=\"auto\">2014</p>\n<h3 dir=\"auto\">Reasons for including paper</h3>\n<p dir=\"auto\">ZFP is another leading data compression technique widely adopted in scientific community. Its ability of random access to data blocks makes it a strong tool for compressing and decompressing scientific simulation data.</p>",
-            "url": "https://github.com/papers-we-love/papers-we-love/pull/569",
-            "title": "added some literatures covering scientific data compression.",
-            "date_modified": "2025-08-28T22:58:09.000Z",
-            "date_published": "2019-09-09T17:46:44.000Z",
-            "author": {
-                "name": "jwang-hpc",
-                "url": "https://github.com/jwang-hpc"
             }
         }
     ]
