@@ -2,11 +2,110 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/npm-rfcs.rss</id>
     <title>npm/rfcs Issues</title>
-    <updated>2026-12-29T10:12:36.658Z</updated>
+    <updated>2026-12-29T18:23:42.948Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/npm-rfcs.rss"/>
     <subtitle>npm/rfcs Issues on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[[RRFC] Support `workspace:` protocol similar to pnpm, Yarn, and Bun]]></title>
+        <id>https://github.com/npm/rfcs/issues/941</id>
+        <link href="https://github.com/npm/rfcs/issues/941"/>
+        <updated>2026-12-29T14:41:45.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/1264175?u=a8cc06d28f7bb74af18eb5584d4ca15fa4c463cb&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Motivation ("The Why")</h2>
+<p dir="auto">Today, managing internal dependencies in an npm monorepo means choosing between two imperfect workarounds.</p>
+<ol dir="auto">
+<li><code class="notranslate">file:...</code> keeps local links simple, but breaks published packages for consumers.</li>
+<li>Standard semver ranges (<code class="notranslate">^1.0.0</code> / <code class="notranslate">~1.0.0</code>) create <code class="notranslate">package.json</code> churn on every version bump and silently fall back to the registry when versions drift.</li>
+</ol>
+<p dir="auto">The <code class="notranslate">workspace:</code> protocol solves both, as it strictly links local workspace packages during development and rewrites those specifiers to standard semver ranges when packing or publishing.</p>
+<h3 dir="auto">Example</h3>
+<p dir="auto">In a monorepo with sibling packages <code class="notranslate">packages/foo</code> (<code class="notranslate">foo</code> at version <code class="notranslate">1.5.0</code>) and <code class="notranslate">packages/bar</code>:</p>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="{
+  &quot;name&quot;: &quot;bar&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;dependencies&quot;: {
+    &quot;foo&quot;: &quot;workspace:^&quot;
+  }
+}"><pre class="notranslate">{
+  <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>bar<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"version"</span>: <span class="pl-s"><span class="pl-pds">"</span>1.0.0<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"dependencies"</span>: {
+    <span class="pl-ent">"foo"</span>: <span class="pl-s"><span class="pl-pds">"</span>workspace:^<span class="pl-pds">"</span></span>
+  }
+}</pre></div>
+<h4 dir="auto">Supported workspace dependency versions</h4>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th align="left">Declared in <code class="notranslate">packages/bar/package.json</code></th>
+<th align="left">Local Resolution</th>
+<th align="left">Rewritten on <code class="notranslate">pack</code> / <code class="notranslate">publish</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code class="notranslate">"foo": "workspace:"</code></td>
+<td align="left">Links local <code class="notranslate">foo</code></td>
+<td align="left"><code class="notranslate">"1.5.0"</code></td>
+</tr>
+<tr>
+<td align="left"><code class="notranslate">"foo": "workspace:*"</code></td>
+<td align="left">Links local <code class="notranslate">foo</code></td>
+<td align="left"><code class="notranslate">"1.5.0"</code></td>
+</tr>
+<tr>
+<td align="left"><code class="notranslate">"foo": "workspace:^"</code></td>
+<td align="left">Links local <code class="notranslate">foo</code></td>
+<td align="left"><code class="notranslate">"^1.5.0"</code></td>
+</tr>
+<tr>
+<td align="left"><code class="notranslate">"foo": "workspace:~"</code></td>
+<td align="left">Links local <code class="notranslate">foo</code></td>
+<td align="left"><code class="notranslate">"~1.5.0"</code></td>
+</tr>
+<tr>
+<td align="left"><code class="notranslate">"foo": "workspace:^1.0.0"</code></td>
+<td align="left">Links local <code class="notranslate">foo</code> if <code class="notranslate">1.5.0</code> satisfies <code class="notranslate">^1.0.0</code>; otherwise fails</td>
+<td align="left"><code class="notranslate">"^1.0.0"</code></td>
+</tr>
+<tr>
+<td align="left"><code class="notranslate">"foo": "workspace:../foo"</code></td>
+<td align="left">Links local workspace at relative path <code class="notranslate">../foo</code></td>
+<td align="left"><code class="notranslate">"1.5.0"</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 dir="auto">How</h3>
+<h4 dir="auto">Current Behaviour</h4>
+<ul dir="auto">
+<li><strong><code class="notranslate">file:...</code></strong> - Effective for relative local dependencies, but is published directly as <code class="notranslate">file:...</code> which breaks dependency resolution for consumers of published packages.</li>
+<li><strong><code class="notranslate">^1.0.0</code> / <code class="notranslate">~1.0.0</code></strong> - Works while versions stay aligned, but creates <code class="notranslate">package.json</code> churn in larger monorepos since every version bump requires updating each dependent.
+<ul dir="auto">
+<li>If a version mismatch occurs between what's in <code class="notranslate">package.json</code> and the workspace (e.g. you forgot to update a dependent package), npm silently falls back to the registry instead of failing.</li>
+</ul>
+</li>
+</ul>
+<h4 dir="auto">Desired Behaviour</h4>
+<ul dir="auto">
+<li><strong>Installation</strong> - Resolve <code class="notranslate">workspace:</code> dependencies strictly to matching packages within the monorepo. If a referenced workspace dependency can't be satisfied (not found locally or doesn't match the version), install fails instead of falling back to the registry.</li>
+<li><strong>Publishing</strong> - When running <code class="notranslate">npm pack</code> or <code class="notranslate">npm publish</code>, rewrite dependency specifiers using <code class="notranslate">workspace:</code> to use the dependency's version on disk (see table above for syntax). Packing doesn't touch the local <code class="notranslate">package.json</code>, but only affects the published package.</li>
+<li><strong>Supporting commands</strong> - Commands like <code class="notranslate">version</code>, <code class="notranslate">update</code>, <code class="notranslate">audit</code>, and <code class="notranslate">list</code> honor the <code class="notranslate">workspace:</code> protocol as local-only instead of querying the registry or overwriting it.</li>
+</ul>
+<h3 dir="auto">References</h3>
+<ul dir="auto">
+<li>Related to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2223993666" data-permission-text="Title is private" data-url="https://github.com/npm/rfcs/issues/765" data-hovercard-type="issue" data-hovercard-url="/npm/rfcs/issues/765/hovercard" href="https://github.com/npm/rfcs/issues/765">#765</a></li>
+<li><a href="https://pnpm.io/workspaces#workspace-protocol-workspace" rel="nofollow">pnpm Workspace Protocol (<code class="notranslate">workspace:</code>)</a></li>
+<li><a href="https://yarnpkg.com/protocol/workspace" rel="nofollow">Yarn <code class="notranslate">workspace:</code> Protocol</a></li>
+<li><a href="https://bun.sh/docs/install/workspaces#workspace-protocol" rel="nofollow">Bun Workspaces (<code class="notranslate">workspace:</code> protocol)</a></li>
+</ul>]]></content>
+        <author>
+            <name>arciisine</name>
+            <email>arciisine@noreply.github.com</email>
+            <uri>https://github.com/arciisine</uri>
+        </author>
+        <published>2026-12-29T14:41:45.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[[RRFC] Support configurable dependency graph limits before installation]]></title>
         <id>https://github.com/npm/rfcs/issues/940</id>
@@ -1182,23 +1281,5 @@ babel-plugin-syntax-dynamic-import  MISSING  6.18.0  6.18.0  -         api-data-
             <uri>https://github.com/james-pre</uri>
         </author>
         <published>2026-05-11T18:34:13.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[RRFC] Proposal: set min-release-age default to 7 days.]]></title>
-        <id>https://github.com/npm/rfcs/issues/864</id>
-        <link href="https://github.com/npm/rfcs/issues/864"/>
-        <updated>2026-07-31T01:06:16.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/1714458?u=06833049fabdd212f882d22c64bd08699242c035&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Hello, NPM community; I would like to propose that the default of "min-release-age" be set to seven days.</p>
-<p dir="auto">Per <a href="https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns" rel="nofollow">https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns</a>   the great majority of compromised/malicious NPM packages are detected and remediated within hours or a small number of days. There are a number of examples of this, most recently the cline2.3 injection attack - see: <a href="https://github.com/cline/cline/security/advisories/GHSA-9ppg-jx86-fqw7">GHSA-9ppg-jx86-fqw7</a><br>
-and: <a href="https://grith.ai/blog/clinejection-when-your-ai-tool-installs-another" rel="nofollow">https://grith.ai/blog/clinejection-when-your-ai-tool-installs-another</a> ) - but it is a recurring issue in the NPM ecosystem.</p>
-<p dir="auto">I believe that defaulting min-release-age to one week -  which the data suggests would be an effective safety margin - would mitigate a great deal of ecosystem risk at negligible cost.</p>
-<p dir="auto">Anyone wanting to accept that risk would be able to set min-release-age to whatever they want, obviously, and in extremis - say, to pull a fix for a long-deployed but only recently discovered bug - could be dialled to zero, but I believe safe defaults are always good decision.</p>
-<p dir="auto">Thanks for hearing me out.</p>]]></content>
-        <author>
-            <name>mhoye</name>
-            <email>mhoye@noreply.github.com</email>
-            <uri>https://github.com/mhoye</uri>
-        </author>
-        <published>2026-05-08T19:31:58.000Z</published>
     </entry>
 </feed>
