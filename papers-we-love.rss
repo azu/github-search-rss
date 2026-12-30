@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/papers-we-love.rss</id>
     <title>papers-we-love new papers</title>
-    <updated>2026-12-30T13:19:21.143Z</updated>
+    <updated>2026-12-30T20:28:45.413Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/papers-we-love.rss"/>
     <subtitle>papers-we-love new papers on GitHub</subtitle>
@@ -215,6 +215,41 @@
         <published>2026-12-29T11:50:11.000Z</published>
     </entry>
     <entry>
+        <title type="html"><![CDATA[feat: add a topic README format and a linter for it]]></title>
+        <id>https://github.com/papers-we-love/papers-we-love/pull/957</id>
+        <link href="https://github.com/papers-we-love/papers-we-love/pull/957"/>
+        <updated>2026-12-30T14:20:08.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/215030?v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">What</h2>
+<ul dir="auto">
+<li><code class="notranslate">.github/README_FORMAT.md</code> defines one layout for topic READMEs and one shape for an entry: <code class="notranslate">* [Title](url) - Authors (Year). Description.</code> A hosted paper is <code class="notranslate">* [:scroll:](file.pdf) [Title](source-url) - ...</code>, so the stored copy and its source are both on the line.</li>
+<li><code class="notranslate">scripts/lint_readmes.py</code> checks READMEs against that format and prints <code class="notranslate">path:line: code message</code>. It reads only the repository, with no network access.</li>
+<li><code class="notranslate">scripts/test_lint_readmes.py</code> has 58 tests. The <code class="notranslate">links</code> job now runs them.</li>
+<li><code class="notranslate">scripts/README.md</code> documents how to run the linter.</li>
+</ul>
+<h2 dir="auto">Why</h2>
+<p dir="auto">The topic READMEs use three heading styles, two bullet markers and several ways to mark a hosted paper. Most entries are a bare link. This is the first step of a sweep to bring them into one format: the spec says what the format is, and the linter turns the gap into a work list.</p>
+<h2 dir="auto">For the reviewer</h2>
+<ul dir="auto">
+<li><strong>No README is changed here.</strong> The formatter and the content fixes follow in later PRs.</li>
+<li><strong>The linter is not enforced in CI.</strong> Only its tests run. Today it reports 1,371 findings, so enforcing it would fail every PR that touches a README. That switch comes at the end of the sweep.</li>
+<li><strong><code class="notranslate">AGENTS.md</code> and the contributing guide are not updated yet.</strong> <code class="notranslate">AGENTS.md</code> still says to preserve each README's existing style. I will update both once the READMEs match the format, so the guidance does not run ahead of the files.</li>
+<li>The spec makes some choices worth checking: <code class="notranslate">:scroll:</code> is only ever a link to a hosted file, material that is not a paper goes under <code class="notranslate">## Related</code>, and more than five authors becomes the first author plus <code class="notranslate">et al.</code></li>
+</ul>
+<h2 dir="auto">Testing</h2>
+<ul dir="auto">
+<li><code class="notranslate">python3 scripts/test_lint_readmes.py</code> passes, as do the four existing Python suites.</li>
+<li>I broke the linter in ten places, one at a time, and confirmed the suite failed each time. Two of those first passed, which led to one new test and one removed branch.</li>
+<li><code class="notranslate">python3 scripts/lint_readmes.py --summary</code> on this tree: 444 bare-link entries, 259 blank lines between entries, 200 <code class="notranslate">:scroll:</code> markers in the old form, 106 entries with no year, and smaller counts for the rest.</li>
+</ul>
+<p dir="auto">🤖 Generated with <a href="https://claude.com/claude-code" rel="nofollow">Claude Code</a></p>]]></content>
+        <author>
+            <name>DarrenN</name>
+            <email>DarrenN@noreply.github.com</email>
+            <uri>https://github.com/DarrenN</uri>
+        </author>
+        <published>2026-12-30T14:13:29.000Z</published>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[Add an empirical study of factory usability to API Design]]></title>
         <id>https://github.com/papers-we-love/papers-we-love/pull/940</id>
         <link href="https://github.com/papers-we-love/papers-we-love/pull/940"/>
@@ -328,6 +363,127 @@
         <published>2026-12-26T11:22:48.000Z</published>
     </entry>
     <entry>
+        <title type="html"><![CDATA[feat: add a tool to fill in README entries through JSON records]]></title>
+        <id>https://github.com/papers-we-love/papers-we-love/pull/960</id>
+        <link href="https://github.com/papers-we-love/papers-we-love/pull/960"/>
+        <updated>2026-12-30T15:26:24.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/215030?v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">What</h2>
+<p dir="auto"><code class="notranslate">scripts/readme_entries.py</code>, with two commands:</p>
+<ul dir="auto">
+<li><code class="notranslate">extract README.md</code> writes one JSON record per paper entry, filling in what the line already says (a year in the title, <code class="notranslate">by Authors (Year)</code>) and leaving the rest <code class="notranslate">null</code>. It also lists bullets that are not entries and PDFs with no entry.</li>
+<li><code class="notranslate">apply README.md entries.json</code> rewrites each entry whose record is complete as <code class="notranslate">* [:scroll:](file) [Title](url) - Authors (Year). Description.</code> and leaves the others alone, so a topic can be done in passes.</li>
+</ul>
+<p dir="auto"><code class="notranslate">extract</code> can seed authors and years from two sources, given as options:</p>
+<ul dir="auto">
+<li><code class="notranslate">--seed-json</code>: the <code class="notranslate">data/json/papers</code> directory of the website repository.</li>
+<li><code class="notranslate">--seed-db</code>: <code class="notranslate">nautilus.db</code> in this repository.</li>
+</ul>
+<p dir="auto"><code class="notranslate">scripts/test_readme_entries.py</code> has 69 tests; the <code class="notranslate">links</code> job now runs them. <code class="notranslate">scripts/README.md</code> documents the workflow.</p>
+<h2 dir="auto">Why</h2>
+<p dir="auto">Third tool of the README sweep (after <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7387270123" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/957" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/957/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/957">#957</a> and <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7387385463" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/958" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/958/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/958">#958</a>, applied in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7387492467" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/959" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/959/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/959">#959</a>). What the linter still reports needs a lookup, not a layout fix: about 580 entries lack authors, 590 a description, and 160 hosted papers a source URL. Working through JSON keeps the Markdown edits deterministic and gives a reviewer a table of values to check against the papers.</p>
+<h2 dir="auto">For the reviewer</h2>
+<ul dir="auto">
+<li><strong>No README is changed here.</strong></li>
+<li><strong><code class="notranslate">apply</code> refuses unsafe records</strong> and exits 1. A record may not drop a link from the entry or its notes, add a link that was not there, change an external URL, change or remove a stored file's link, or name a file that does not exist. It also checks the year range, the five-author limit, and that the description is one line ending with a full stop.</li>
+<li><strong>The website's author lists are alphabetical</strong>, in every multi-author record. So that list is used only for a single author, or when <code class="notranslate">nautilus.db</code> names exactly the same people and supplies the order. Otherwise <code class="notranslate">authors</code> stays <code class="notranslate">null</code> and the record says the order is unknown.</li>
+<li><strong><code class="notranslate">nautilus.db</code> has wrong matches.</strong> The two sources disagree on the year for 84 entries and on who the authors are for 61. Those are written to each record's <code class="notranslate">conflicts</code> for checking against the paper; nothing is resolved silently.</li>
+<li><strong>Abstracts and summaries are reference text.</strong> They are attached to the record to write a description from, and are never written to a README by the tool.</li>
+<li><strong>The website repository is an explicit argument.</strong> The script has no built-in path outside this repository.</li>
+</ul>
+<h2 dir="auto">Testing</h2>
+<ul dir="auto">
+<li>All six Python suites pass.</li>
+<li>I broke the code in about thirty places, one at a time. The suite caught each one after I added tests for the gaps the first rounds exposed.</li>
+<li>The tests run <code class="notranslate">extract</code> then <code class="notranslate">apply</code> over every README in the repository in memory: nothing is refused and no link is lost. With every record filled in, the rewritten entries have no entry findings from the linter.</li>
+<li>Seeding over the collection: 532 of 595 entries match a source, 555 have a year, 380 have authors in paper order, and 527 have an abstract or summary to write from.</li>
+</ul>
+<p dir="auto">🤖 Generated with <a href="https://claude.com/claude-code" rel="nofollow">Claude Code</a></p>]]></content>
+        <author>
+            <name>DarrenN</name>
+            <email>DarrenN@noreply.github.com</email>
+            <uri>https://github.com/DarrenN</uri>
+        </author>
+        <published>2026-12-30T15:05:09.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[feat: add a formatter for the mechanical parts of the README format]]></title>
+        <id>https://github.com/papers-we-love/papers-we-love/pull/958</id>
+        <link href="https://github.com/papers-we-love/papers-we-love/pull/958"/>
+        <updated>2026-12-30T14:21:38.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/215030?v=4" width="64" height="64" alt=""/><br/><p dir="auto">Stacked on <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7387270123" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/957" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/957/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/957">#957</a> (the format and its linter). Review that one first; this PR's base is its branch.</p>
+<h2 dir="auto">What</h2>
+<ul dir="auto">
+<li><code class="notranslate">scripts/format_readmes.py</code> applies the mechanical parts of <code class="notranslate">.github/README_FORMAT.md</code> to topic READMEs in place: heading levels and spacing, bullet markers, blank lines between entries, whitespace, and entries wrapped over several lines.</li>
+<li>It turns a bare <code class="notranslate">:scroll:</code> into <code class="notranslate">[:scroll:](file.pdf)</code> when exactly one unlisted PDF in the directory is named after the entry's title.</li>
+<li><code class="notranslate">--check</code> writes nothing and exits 1 if any file would change.</li>
+<li><code class="notranslate">scripts/test_format_readmes.py</code> has 43 tests. The <code class="notranslate">links</code> job now runs them.</li>
+</ul>
+<h2 dir="auto">Why</h2>
+<p dir="auto">The linter in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7387270123" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/957" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/957/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/957">#957</a> reports about 470 layout findings that need no judgement. Fixing them with a script keeps the change deterministic and leaves the subagent and review effort for the parts that need a lookup: authors, years, descriptions and source URLs.</p>
+<h2 dir="auto">For the reviewer</h2>
+<ul dir="auto">
+<li><strong>No README is changed here.</strong> Running the formatter over the collection is the next PR, so its diff can be read on its own.</li>
+<li><strong>It does not lose content.</strong> The tests format every README in the repository in memory and check two things: no word or link is removed or added, apart from a generated title, and a second run changes nothing.</li>
+<li><strong>Titles.</strong> A README with no title gets one from its directory name, for example <code class="notranslate"># Computer Graphics</code>. A first heading counts as the title if it is named after the directory or no other heading is at its level; otherwise it is treated as a section.</li>
+<li><strong>What it leaves alone:</strong> nested bullets, years inside titles, numbered lists, and hosted entries that need a source URL. Those need judgement or a lookup.</li>
+</ul>
+<h2 dir="auto">Testing</h2>
+<ul dir="auto">
+<li>All five Python suites pass.</li>
+<li>I broke the formatter in twelve places, one at a time, and the suite failed each time.</li>
+<li>A dry run over the collection rewrote 75 of 86 READMEs and cleared every layout finding:</li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Finding</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blank line between entries</td>
+<td>259</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Trailing whitespace, final newline</td>
+<td>62</td>
+<td>0</td>
+</tr>
+<tr>
+<td>First line is not <code class="notranslate"># Topic</code>, second <code class="notranslate">#</code> heading</td>
+<td>36</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Entry spread over lines</td>
+<td>32</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Heading spacing, bullet marker</td>
+<td>30</td>
+<td>0</td>
+</tr>
+<tr>
+<td>PDF with no entry</td>
+<td>36</td>
+<td>15</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">I restored the READMEs afterwards.</p>
+<p dir="auto">🤖 Generated with <a href="https://claude.com/claude-code" rel="nofollow">Claude Code</a></p>]]></content>
+        <author>
+            <name>DarrenN</name>
+            <email>DarrenN@noreply.github.com</email>
+            <uri>https://github.com/DarrenN</uri>
+        </author>
+        <published>2026-12-30T14:18:49.000Z</published>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[feat: add a baseline of links that CI cannot verify]]></title>
         <id>https://github.com/papers-we-love/papers-we-love/pull/922</id>
         <link href="https://github.com/papers-we-love/papers-we-love/pull/922"/>
@@ -427,92 +583,5 @@
             <uri>https://github.com/liugedragon</uri>
         </author>
         <published>2026-12-26T11:06:20.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add the ICDCS 2018 blockchain vs DAG paper (Bitcoin, Ethereum, Nano/XNO) to digital_currency]]></title>
-        <id>https://github.com/papers-we-love/papers-we-love/pull/914</id>
-        <link href="https://github.com/papers-we-love/papers-we-love/pull/914"/>
-        <updated>2026-12-22T22:20:39.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/32069256?u=407c62be3f5c19118b9bd523fbe004976d660def&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Paper Title:</h2>
-<p dir="auto">Distributed Ledger Technology: Blockchain Compared to Directed Acyclic Graph</p>
-<h3 dir="auto">Paper Year:</h3>
-<p dir="auto">2018 (IEEE 38th International Conference on Distributed Computing Systems, ICDCS 2018, pp. 1569-1570, DOI 10.1109/ICDCS.2018.00171; open copy on arXiv: <a href="https://arxiv.org/abs/1804.10013" rel="nofollow">https://arxiv.org/abs/1804.10013</a>)</p>
-<h3 dir="auto">Reasons for including paper</h3>
-<ul dir="auto">
-<li><code class="notranslate">digital_currency/</code> holds the Bitcoin, PeerCoin and PrimeCoin papers and the Ethereum yellow paper, all single-chain designs. This peer-reviewed paper is the comparison that sits next to them: it takes Bitcoin and Ethereum as the reference blockchains and Nano (XNO) as the reference directed acyclic graph ledger.</li>
-<li>It explains the block-lattice clearly: each account keeps its own chain, a transfer is split into a send block and a receive block, proof of work is only spam protection, and there is no leader election; stake-weighted representatives vote only when two blocks conflict.</li>
-<li>It compares the two designs on ledger structure, consensus, confirmation confidence, ledger size and scalability, which makes it a short, readable entry point to non-blockchain ledgers.</li>
-</ul>
-<h3 dir="auto">What I checked</h3>
-<ul dir="auto">
-<li>The entry goes under "External Papers" as a link (no PDF added), with authors and year, in the same style as the other indexes.</li>
-<li><a href="https://arxiv.org/pdf/1804.10013" rel="nofollow">https://arxiv.org/pdf/1804.10013</a> and <a href="https://arxiv.org/abs/1804.10013" rel="nofollow">https://arxiv.org/abs/1804.10013</a> both answer 200; the PDF is the paper by Federico Matteo Benčić and Ivana Podnar Žarko (University of Zagreb), and the description was checked against its text (sections III-B and IV-B).</li>
-<li>The venue and pages were checked against the Crossref record for DOI 10.1109/ICDCS.2018.00171.</li>
-<li><code class="notranslate">git diff --check</code> is clean; only <code class="notranslate">digital_currency/README.md</code> changes.</li>
-</ul>]]></content>
-        <author>
-            <name>dhyabi2</name>
-            <email>dhyabi2@noreply.github.com</email>
-            <uri>https://github.com/dhyabi2</uri>
-        </author>
-        <published>2026-12-22T21:55:30.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[CI: scope link checks to changed Markdown and test the downloader]]></title>
-        <id>https://github.com/papers-we-love/papers-we-love/pull/908</id>
-        <link href="https://github.com/papers-we-love/papers-we-love/pull/908"/>
-        <updated>2026-12-20T15:07:35.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/215030?v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Motivation</h2>
-<p dir="auto">The Lychee check on <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5180152542" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/886" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/886/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/886">#886</a> failed even though the PR only changed <code class="notranslate">scripts/download.sh</code>: <a href="https://github.com/papers-we-love/papers-we-love/actions/runs/50639165280">run 50639165280</a> reported 89 errors and 22 timeouts, including all 88 failed link entries from the <a href="https://github.com/papers-we-love/papers-we-love/actions/runs/49166290187">previous main run</a>. The report step was also skipped because the link check failed.</p>
-<h2 dir="auto">Changes</h2>
-<ul dir="auto">
-<li>On pull requests and pushes to <code class="notranslate">main</code>, check only added/modified/renamed Markdown files remaining in the checkout; skip Lychee when there are none. Use NUL-delimited Git output and shell-quoted paths. Keep PR and push checks read-only.</li>
-<li>Retain the monthly full-repository audit and add manual dispatch from the default branch. Failed audits create an issue with the failure summary; successful redirects are omitted from the issue, oversized reports are bounded, and the full Actions output remains linked. Only the audit job receives issue-writing permission.</li>
-<li>Add an independent downloader workflow for relevant script/workflow changes. Run <code class="notranslate">bash -n</code>, a loopback HTTP test covering one vs. multiple Markdown files, spaced paths, and repeat downloads; run the extended <code class="notranslate">scripts/test_download.sh</code> suite from <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7100759952" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/904" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/904/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/904">#904</a> once it lands.</li>
-</ul>
-<h2 dir="auto">Validation</h2>
-<ul dir="auto">
-<li>YAML parsed locally; embedded Bash selection and reporting steps passed syntax checks.</li>
-<li>Exercised selection in a temporary Git repository: code-only skip, added/changed/renamed/deleted files, filenames with spaces and shell metacharacters, symlink exclusion, and missing previous push commit fallback.</li>
-<li>Ran the new local HTTP regression test against the merged <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5180152542" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/886" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/886/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/886">#886</a> downloader; it passed without external paper downloads.</li>
-<li>Tested report generation with the actual failed <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5180152542" data-permission-text="Title is private" data-url="https://github.com/papers-we-love/papers-we-love/issues/886" data-hovercard-type="pull_request" data-hovercard-url="/papers-we-love/papers-we-love/pull/886/hovercard" href="https://github.com/papers-we-love/papers-we-love/pull/886">#886</a> audit output (about 100 KB trimmed to under 20 KB), plus an oversized synthetic report. Both remain below the issue body limit.</li>
-<li><code class="notranslate">git diff --check</code> is clean.</li>
-</ul>
-<p dir="auto">The hosted workflows and issue-creation step still need GitHub Actions validation. This intentionally does not change the downloader itself or alter link acceptance criteria. Ready for squash merge after review.</p>]]></content>
-        <author>
-            <name>DarrenN</name>
-            <email>DarrenN@noreply.github.com</email>
-            <uri>https://github.com/DarrenN</uri>
-        </author>
-        <published>2026-12-20T14:57:31.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[docs: add synthesized database papers]]></title>
-        <id>https://github.com/papers-we-love/papers-we-love/pull/889</id>
-        <link href="https://github.com/papers-we-love/papers-we-love/pull/889"/>
-        <updated>2026-10-28T23:10:37.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/215030?v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Paper Title:</h2>
-<ul dir="auto">
-<li>GenDB: The Next Generation of Query Processing -- Synthesized, Not Engineered</li>
-<li>Bespoke OLAP: Synthesizing Workload-Specific One-size-fits-one Database Engines</li>
-</ul>
-<h3 dir="auto">Paper Year:</h3>
-<p dir="auto">2026</p>
-<h3 dir="auto">Reasons for including paper</h3>
-<ul dir="auto">
-<li>Both papers explore a new direction in database query processing: synthesizing specialized execution code or engines for particular workloads.</li>
-<li>GenDB uses an LLM-powered agent to generate instance-optimized query execution code.</li>
-<li>Bespoke OLAP presents an autonomous pipeline that synthesizes validated, workload-specific OLAP engines.</li>
-</ul>
-<h3 dir="auto">Validation</h3>
-<ul dir="auto">
-<li>git diff --check</li>
-</ul>]]></content>
-        <author>
-            <name>DarrenN</name>
-            <email>DarrenN@noreply.github.com</email>
-            <uri>https://github.com/DarrenN</uri>
-        </author>
-        <published>2026-08-31T16:58:32.000Z</published>
     </entry>
 </feed>

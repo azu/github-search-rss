@@ -2,154 +2,126 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-content.rss</id>
     <title>mdn/content update content</title>
-    <updated>2026-12-30T13:19:18.197Z</updated>
+    <updated>2026-12-30T20:28:42.558Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-content.rss"/>
     <subtitle>mdn/content update content on GitHub</subtitle>
     <rights>github-search-rss</rights>
     <entry>
-        <title type="html"><![CDATA[Document CORS behavior for CSS image URLs]]></title>
-        <id>https://github.com/mdn/content/pull/47181</id>
-        <link href="https://github.com/mdn/content/pull/47181"/>
-        <updated>2026-12-30T11:16:30.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/139533327?u=abdd6381ab00bf75104300849015bba29d520f41&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Description</h2>
-<p dir="auto">Adds CORS notes to eight CSS image-related property pages as part of <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2428157831" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/35030" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/35030/hovercard" href="https://github.com/mdn/content/issues/35030">#35030</a>. The notes describe no-cors fetching for image URLs and mention other restrictions that can block loading.</p>
-<p dir="auto">This is a partial update; other URL-consuming properties are not covered here.</p>
-<h2 dir="auto">Testing</h2>
-<p dir="auto">Not run (documentation changes only).</p>
-<h2 dir="auto">AI assistance</h2>
-<p dir="auto">AI was used to prepare the documentation edits and this initial PR text.</p>]]></content>
-        <author>
-            <name>Adithiyaaaaaaa</name>
-            <email>Adithiyaaaaaaa@noreply.github.com</email>
-            <uri>https://github.com/Adithiyaaaaaaa</uri>
-        </author>
-        <published>2026-12-30T11:10:17.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Add invalid at computed-value time explainer to value processing guide]]></title>
-        <id>https://github.com/mdn/content/pull/47178</id>
-        <link href="https://github.com/mdn/content/pull/47178"/>
-        <updated>2026-12-30T06:21:15.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/193012172?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Adds a short "Invalid at computed-value time" section to the CSS property value processing guide, explaining what IACVT is, how it differs from a declaration that is invalid when parsed, and what happens to the property when it occurs, with a worked example. The pages that already mention IACVT (<code class="notranslate">var()</code>, <code class="notranslate">env()</code>, <code class="notranslate">attr()</code>, <code class="notranslate">random-item()</code>, <code class="notranslate">@function</code>, the custom functions and environment variables guides, the guaranteed-invalid value glossary entry, and the error handling guide) now link to the new section instead of repeating the explanation or linking out to a blog post.</p>
+        <title type="html"><![CDATA[Agent communication guide: clarify what atomics order]]></title>
+        <id>https://github.com/mdn/content/pull/47184</id>
+        <link href="https://github.com/mdn/content/pull/47184"/>
+        <updated>2026-12-30T20:18:47.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/10922299?u=32374bd306ec8d9df2a4460d3c484fb5304bf449&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Two small changes in "Reading and writing": one phrase now says that the guarantee is about the atomic reads and writes, and a short note says that the store/load pair orders non-atomic accesses in one direction only.</p>
 <h3 dir="auto">Motivation</h3>
-<p dir="auto">Readers kept running into the term "invalid at computed-value time" on several pages with no single place explaining it. A declaration that only turns out to be invalid once its values are computed behaves surprisingly: it has already won the cascade, so the property falls back to its inherited or initial value instead of to another declaration. Having one explanation to link to should make that behavior easier to find and understand.</p>
+<p dir="auto">The text can be read as if every access around an atomic one stays in place. A reader who believes that may write a "read the version, copy the data, read the version again" check, which can return mixed data on ARM64. I left the code example from the issue out, to keep the section short.</p>
 <h3 dir="auto">Additional details</h3>
-<ul dir="auto">
-<li><a href="https://drafts.csswg.org/css-variables/#invalid-at-computed-value-time" rel="nofollow">CSS Custom Properties for Cascading Variables Module Level 1</a></li>
-<li><a href="https://www.bram.us/2024/02/26/css-what-is-iacvt/" rel="nofollow">CSS: What is IACVT?</a> (the explainer linked from the issue)</li>
-<li>Validation run locally on the changed pages: markdownlint, Prettier, cspell, and the front-matter linter all passed.</li>
-</ul>
+<p dir="auto">In the specification, an atomic write <a href="https://tc39.es/ecma262/#sec-synchronizes-with" rel="nofollow">synchronizes-with</a> the atomic read that reads from it; there is no such relation from a read to a later write. The issue has a test page with results. An AI assistant helped with the text.</p>
 <h3 dir="auto">Related issues and pull requests</h3>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #41452.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3499505601" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/41452" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/41452/hovercard" href="https://github.com/mdn/content/issues/41452">#41452</a></p>]]></content>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #47167.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7350865236" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47167" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/47167/hovercard" href="https://github.com/mdn/content/issues/47167">#47167</a></p>]]></content>
         <author>
-            <name>shanayaj77</name>
-            <email>shanayaj77@noreply.github.com</email>
-            <uri>https://github.com/shanayaj77</uri>
+            <name>PeshoVurtoleta</name>
+            <email>PeshoVurtoleta@noreply.github.com</email>
+            <uri>https://github.com/PeshoVurtoleta</uri>
         </author>
-        <published>2026-12-30T01:23:56.000Z</published>
+        <published>2026-12-30T20:16:49.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Use UTC in the valueAsDate examples]]></title>
-        <id>https://github.com/mdn/content/pull/47177</id>
-        <link href="https://github.com/mdn/content/pull/47177"/>
-        <updated>2026-12-30T00:07:01.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/60438275?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">The date picker can display the day before the one selected. The example formats a UTC midnight in the browser's local time zone. Use UTC when formatting that date and when showing the start of the selected week.</p>
-<h3 dir="auto">Testing</h3>
-<p dir="auto">In Chrome 159, January 1 stayed January 1 in both Los Angeles and Tokyo. Week 1 of 2026 displayed its Monday at midnight UTC. Clearing either control reset its output.</p>
-<p dir="auto">Prepared with AI assistance.</p>]]></content>
+        <title type="html"><![CDATA[Remove all references to 2ality and exploringjs]]></title>
+        <id>https://github.com/mdn/content/pull/47183</id>
+        <link href="https://github.com/mdn/content/pull/47183"/>
+        <updated>2026-12-30T19:53:54.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/55398995?u=9f6a9837c9879eceb0abde487a338b92d4e206fc&v=4" width="64" height="64" alt=""/><br/><p dir="auto">These two sites have been down for almost a year now. I kept them up out of respect but it looks like there still is no timeline to restore them.</p>
+<p dir="auto">Follow up to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7309950249" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47149" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/47149/hovercard" href="https://github.com/mdn/content/pull/47149">#47149</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6171163699" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/46361" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/46361/hovercard" href="https://github.com/mdn/content/issues/46361">#46361</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4482350480" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/44197" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/44197/hovercard" href="https://github.com/mdn/content/issues/44197">#44197</a>. I promised to remove them by EOY, so here it is.</p>]]></content>
         <author>
-            <name>davidrabinovich</name>
-            <email>davidrabinovich@noreply.github.com</email>
-            <uri>https://github.com/davidrabinovich</uri>
+            <name>Josh-Cena</name>
+            <email>Josh-Cena@noreply.github.com</email>
+            <uri>https://github.com/Josh-Cena</uri>
         </author>
-        <published>2026-12-30T00:03:57.000Z</published>
+        <published>2026-12-30T19:45:17.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Correct the input stepping docs]]></title>
-        <id>https://github.com/mdn/content/pull/47176</id>
-        <link href="https://github.com/mdn/content/pull/47176"/>
-        <updated>2026-12-30T00:06:44.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/60438275?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto"><code class="notranslate">stepDown()</code> uses the default step when the attribute is omitted. An empty number input can also be stepped, and reaching a numeric bound does not throw. This updates the exception list and explains how both stepping methods handle fractions.</p>
-<h3 dir="auto">Testing</h3>
-<p dir="auto">Checked Chrome 159 with a missing step, an empty value, a minimum, <code class="notranslate">step="any"</code>, and a text input. Also checked that <code class="notranslate">1.9</code> behaves like <code class="notranslate">1</code> and <code class="notranslate">-1.9</code> behaves like <code class="notranslate">-1</code>.</p>
-<p dir="auto">Prepared with AI assistance.</p>]]></content>
-        <author>
-            <name>davidrabinovich</name>
-            <email>davidrabinovich@noreply.github.com</email>
-            <uri>https://github.com/davidrabinovich</uri>
-        </author>
-        <published>2026-12-30T00:03:55.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Label the checkbox in the HTMLElement.translate example]]></title>
-        <id>https://github.com/mdn/content/pull/47175</id>
-        <link href="https://github.com/mdn/content/pull/47175"/>
-        <updated>2026-12-29T23:17:06.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/60438275?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Associate “Enable translation” with its checkbox so the control has an accessible name and clicking the text toggles it.</p>
-<p dir="auto">Start the example with “The content may not be translated” to match the unchecked box and <code class="notranslate">translate="no"</code>. The Spanish sample now says the same thing in either state, so only the status text changes.</p>
-<h3 dir="auto">Testing</h3>
-<p dir="auto">Tested the live example's HTML and JavaScript in Chrome 159. The checkbox had the expected accessible name, and clicking the label or pressing Space updated both the status text and the element's <code class="notranslate">translate</code> property.</p>
-<p dir="auto">Prepared with AI assistance.</p>]]></content>
-        <author>
-            <name>davidrabinovich</name>
-            <email>davidrabinovich@noreply.github.com</email>
-            <uri>https://github.com/davidrabinovich</uri>
-        </author>
-        <published>2026-12-29T23:15:05.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[docs(http): mention HTTP/3 in overview guide]]></title>
-        <id>https://github.com/mdn/content/pull/47173</id>
-        <link href="https://github.com/mdn/content/pull/47173"/>
-        <updated>2026-12-30T12:54:02.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/167256090?u=67edf7ecc1add7257bb63fe6e3638dfcc0f58ac1&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Summary</h2>
-<p dir="auto">The HTTP overview guide still describes QUIC as an experiment and does not mention HTTP/3. This updates the guide to:</p>
+        <title type="html"><![CDATA[build(deps-dev): bump the npm-dev group across 1 directory with 5 updates]]></title>
+        <id>https://github.com/mdn/content/pull/47182</id>
+        <link href="https://github.com/mdn/content/pull/47182"/>
+        <updated>2026-12-30T14:05:18.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/in/29110?v=4" width="64" height="64" alt=""/><br/><p dir="auto">Bumps the npm-dev group with 5 updates in the / directory:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Package</th>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ajv-validator/ajv">ajv</a></td>
+<td><code class="notranslate">8.20.0</code></td>
+<td><code class="notranslate">8.21.0</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sindresorhus/file-type">file-type</a></td>
+<td><code class="notranslate">22.3.0</code></td>
+<td><code class="notranslate">22.4.0</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/DavidAnson/markdownlint-cli2">markdownlint-cli2</a></td>
+<td><code class="notranslate">0.24.2</code></td>
+<td><code class="notranslate">0.25.0</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/taoqf/node-html-parser">node-html-parser</a></td>
+<td><code class="notranslate">9.0.22</code></td>
+<td><code class="notranslate">9.0.23</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sergeyt/parse-diff">parse-diff</a></td>
+<td><code class="notranslate">0.14.0</code></td>
+<td><code class="notranslate">0.15.0</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Updates <code class="notranslate">ajv</code> from 8.20.0 to 8.21.0</p>
+<details>
+<summary>Release notes</summary>
+<p dir="auto"><em>Sourced from <a href="https://github.com/ajv-validator/ajv/releases">ajv's releases</a>.</em></p>
+<blockquote>
+<h2 dir="auto">v8.21.0</h2>
+<p dir="auto">Changes and fixes:</p>
 <ul dir="auto">
-<li>mention that HTTP/3 uses QUIC over UDP in the introduction</li>
-<li>replace the outdated QUIC experiment paragraph in "HTTP and connections" with a short HTTP/3 description</li>
-<li>generalize the first step of "HTTP flow" so it covers both TCP (HTTP/1.1 and HTTP/2) and QUIC (HTTP/3) connections</li>
-<li>add the HTTP/3 glossary term to "See also"</li>
+<li>Keywords after a passing <code class="notranslate">$dynamicRef</code> or <code class="notranslate">$recursiveRef</code> are applied (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2767">#2767</a>).</li>
+<li><code class="notranslate">unevaluatedProperties</code> and <code class="notranslate">uniqueItems</code> handle data keys such as <code class="notranslate">toString</code> and <code class="notranslate">__proto__</code> (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2766">#2766</a>).</li>
+<li><code class="notranslate">uniqueItems</code>, <code class="notranslate">enum</code> and <code class="notranslate">const</code> no longer throw on objects with <code class="notranslate">valueOf</code> or <code class="notranslate">toString</code> data (fast-deep-equal 3.1.5, <a href="https://redirect.github.com/ajv-validator/ajv/issues/2768">#2768</a>).</li>
+<li>JTD: empty forms and empty <code class="notranslate">properties</code> (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2762">#2762</a>); prototype handling in the parser (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2614">#2614</a>).</li>
+<li>Standalone code: string keys are quoted, and <code class="notranslate">$id</code> is encoded in the sourceURL comment (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2752">#2752</a>).</li>
+<li><code class="notranslate">coerceTypes: "array"</code> works with nullable and multi-type schemas (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2772">#2772</a>, by Esteve Castells).</li>
+<li><code class="notranslate">ValueScope</code>, <code class="notranslate">and</code>, <code class="notranslate">or</code> and <code class="notranslate">not</code> are exported from all entry points, for <code class="notranslate">CodeGen</code> users (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2770">#2770</a>).</li>
 </ul>
-<p dir="auto">Related to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7144079246" data-permission-text="Title is private" data-url="https://github.com/mdn/translated-content/issues/41467" data-hovercard-type="issue" data-hovercard-url="/mdn/translated-content/issues/41467/hovercard" href="https://github.com/mdn/translated-content/issues/41467">mdn/translated-content#41467</a>, which reported the pt-BR version of this page as out of date for not covering HTTP/3.</p>]]></content>
-        <author>
-            <name>Max-Augusto</name>
-            <email>Max-Augusto@noreply.github.com</email>
-            <uri>https://github.com/Max-Augusto</uri>
-        </author>
-        <published>2026-12-29T19:18:21.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Document when StorageEvent key, oldValue and newValue are null]]></title>
-        <id>https://github.com/mdn/content/pull/47172</id>
-        <link href="https://github.com/mdn/content/pull/47172"/>
-        <updated>2026-12-29T16:33:54.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/88686941?v=4" width="64" height="64" alt=""/><br/><h1 dir="auto">Description</h1>
-<p dir="auto">The <code class="notranslate">key</code>, <code class="notranslate">oldValue</code> and <code class="notranslate">newValue</code> pages now say when each one is <code class="notranslate">null</code>. The <code class="notranslate">StorageEvent</code> overview and the <code class="notranslate">Storage.clear()</code> page now mention what happens after <code class="notranslate">clear()</code>, with a short example.</p>
-<h1 dir="auto">Motivation</h1>
-<p dir="auto">The three property pages did not say these can be <code class="notranslate">null</code>, so code could call string methods on them and fail.</p>
-<h1 dir="auto">Additional details</h1>
-<p dir="auto">Claude helped find this, wrote the changes and tested the <code class="notranslate">clear()</code> case in Chromium. Not tested in Firefox or Safari. I reviewed the changes before submitting.</p>
-<p dir="auto">Spec: <a href="https://html.spec.whatwg.org/multipage/webstorage.html#the-storageevent-interface" rel="nofollow">https://html.spec.whatwg.org/multipage/webstorage.html#the-storageevent-interface</a></p>
-<h1 dir="auto">Related issues and pull requests</h1>
-<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #47126.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7190152306" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47126" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/47126/hovercard" href="https://github.com/mdn/content/issues/47126">#47126</a></p>]]></content>
-        <author>
-            <name>Chickenboi1188</name>
-            <email>Chickenboi1188@noreply.github.com</email>
-            <uri>https://github.com/Chickenboi1188</uri>
-        </author>
-        <published>2026-12-29T16:32:07.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[build(deps-dev): bump the npm-dev group across 1 directory with 4 updates]]></title>
-        <id>https://github.com/mdn/content/pull/47171</id>
-        <link href="https://github.com/mdn/content/pull/47171"/>
-        <updated>2026-12-29T14:04:51.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/in/29110?v=4" width="64" height="64" alt=""/><br/><p dir="auto">Bumps the npm-dev group with 4 updates in the / directory: <a href="https://github.com/sindresorhus/file-type">file-type</a>, <a href="https://github.com/DavidAnson/markdownlint-cli2">markdownlint-cli2</a>, <a href="https://github.com/taoqf/node-html-parser">node-html-parser</a> and <a href="https://github.com/sergeyt/parse-diff">parse-diff</a>.</p>
+</blockquote>
+</details>
+<details>
+<summary>Commits</summary>
+<ul dir="auto">
+<li><a href="https://github.com/ajv-validator/ajv/commit/fec9ef330ab303899dacb0e0aee87fb19418b1b3"><code class="notranslate">fec9ef3</code></a> 8.21.0 (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2771">#2771</a>)</li>
+<li><a href="https://github.com/ajv-validator/ajv/commit/070e2b63cadabdfdc62633316d0133119bad1fa5"><code class="notranslate">070e2b6</code></a> fix: evaluate checkDataTypes with OR in DataType.Correct mode (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2772">#2772</a>)</li>
+<li><a href="https://github.com/ajv-validator/ajv/commit/e314616fc13f54e2766c48cec40d2125ebf953cb"><code class="notranslate">e314616</code></a> feat: export ValueScope, and, or and not from ajv (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2770">#2770</a>)</li>
+<li><a href="https://github.com/ajv-validator/ajv/commit/58df2a3df03afc752171539c6ac65af5ceff8b25"><code class="notranslate">58df2a3</code></a> ci: stage releases on npm with trusted publishing (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2769">#2769</a>)</li>
+<li><a href="https://github.com/ajv-validator/ajv/commit/41840727a7e0c89ed10136ca687e4582f9d10732"><code class="notranslate">4184072</code></a> fix: apply keywords after a passing $dynamicRef or $recursiveRef (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2767">#2767</a>)</li>
+<li><a href="https://github.com/ajv-validator/ajv/commit/1162e870874d417141287be6dd66fa50bfadf2d3"><code class="notranslate">1162e87</code></a> fix: require fast-deep-equal 3.1.5 to compare objects with valueOf or toStrin...</li>
+<li><a href="https://github.com/ajv-validator/ajv/commit/4ee290546b81eb50e96c1fe0aaf5465f838114b1"><code class="notranslate">4ee2905</code></a> fix: validate data keys named like Object.prototype members (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2766">#2766</a>)</li>
+<li><a href="https://github.com/ajv-validator/ajv/commit/87cb07254668a6e98d3c89325c28f395b244bef8"><code class="notranslate">87cb072</code></a> fix: validate and parse JTD forms with empty schemas or empty properties (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2762">#2762</a>)</li>
+<li><a href="https://github.com/ajv-validator/ajv/commit/7631d52e32ab0819186e2423c1acd4fd48cc84c0"><code class="notranslate">7631d52</code></a> docs: remove plans (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2759">#2759</a>)</li>
+<li><a href="https://github.com/ajv-validator/ajv/commit/1ef0f441d2364735ba5649b6b1241ebc04eb0eab"><code class="notranslate">1ef0f44</code></a> docs: remove the Tidelift subscription section (<a href="https://redirect.github.com/ajv-validator/ajv/issues/2755">#2755</a>)</li>
+<li>Additional commits viewable in <a href="https://github.com/ajv-validator/ajv/compare/v8.20.0...v8.21.0">compare view</a></li>
+</ul>
+</details>
+<details>
+<summary>Maintainer changes</summary>
+<p dir="auto">This version was pushed to npm by <a href="https://www.npmjs.com/~GitHub%20Actions" rel="nofollow">GitHub Actions</a>, a new releaser for ajv since your current version.</p>
+</details>
+<br>
 <p dir="auto">Updates <code class="notranslate">file-type</code> from 22.3.0 to 22.4.0</p>
 <details>
 <summary>Release notes</summary>
@@ -295,13 +267,129 @@
             <email>dependabot@noreply.github.com</email>
             <uri>https://github.com/apps/dependabot</uri>
         </author>
-        <published>2026-12-29T14:03:55.000Z</published>
+        <published>2026-12-30T14:04:42.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Document CORS behavior for CSS image URLs]]></title>
+        <id>https://github.com/mdn/content/pull/47181</id>
+        <link href="https://github.com/mdn/content/pull/47181"/>
+        <updated>2026-12-30T11:16:30.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/139533327?u=abdd6381ab00bf75104300849015bba29d520f41&v=4" width="64" height="64" alt=""/><br/><h2 dir="auto">Description</h2>
+<p dir="auto">Adds CORS notes to eight CSS image-related property pages as part of <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2428157831" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/35030" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/35030/hovercard" href="https://github.com/mdn/content/issues/35030">#35030</a>. The notes describe no-cors fetching for image URLs and mention other restrictions that can block loading.</p>
+<p dir="auto">This is a partial update; other URL-consuming properties are not covered here.</p>
+<h2 dir="auto">Testing</h2>
+<p dir="auto">Not run (documentation changes only).</p>
+<h2 dir="auto">AI assistance</h2>
+<p dir="auto">AI was used to prepare the documentation edits and this initial PR text.</p>]]></content>
+        <author>
+            <name>Adithiyaaaaaaa</name>
+            <email>Adithiyaaaaaaa@noreply.github.com</email>
+            <uri>https://github.com/Adithiyaaaaaaa</uri>
+        </author>
+        <published>2026-12-30T11:10:17.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Add invalid at computed-value time explainer to value processing guide]]></title>
+        <id>https://github.com/mdn/content/pull/47178</id>
+        <link href="https://github.com/mdn/content/pull/47178"/>
+        <updated>2026-12-30T06:21:15.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/193012172?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Adds a short "Invalid at computed-value time" section to the CSS property value processing guide, explaining what IACVT is, how it differs from a declaration that is invalid when parsed, and what happens to the property when it occurs, with a worked example. The pages that already mention IACVT (<code class="notranslate">var()</code>, <code class="notranslate">env()</code>, <code class="notranslate">attr()</code>, <code class="notranslate">random-item()</code>, <code class="notranslate">@function</code>, the custom functions and environment variables guides, the guaranteed-invalid value glossary entry, and the error handling guide) now link to the new section instead of repeating the explanation or linking out to a blog post.</p>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto">Readers kept running into the term "invalid at computed-value time" on several pages with no single place explaining it. A declaration that only turns out to be invalid once its values are computed behaves surprisingly: it has already won the cascade, so the property falls back to its inherited or initial value instead of to another declaration. Having one explanation to link to should make that behavior easier to find and understand.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li><a href="https://drafts.csswg.org/css-variables/#invalid-at-computed-value-time" rel="nofollow">CSS Custom Properties for Cascading Variables Module Level 1</a></li>
+<li><a href="https://www.bram.us/2024/02/26/css-what-is-iacvt/" rel="nofollow">CSS: What is IACVT?</a> (the explainer linked from the issue)</li>
+<li>Validation run locally on the changed pages: markdownlint, Prettier, cspell, and the front-matter linter all passed.</li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #41452.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3499505601" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/41452" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/41452/hovercard" href="https://github.com/mdn/content/issues/41452">#41452</a></p>]]></content>
+        <author>
+            <name>shanayaj77</name>
+            <email>shanayaj77@noreply.github.com</email>
+            <uri>https://github.com/shanayaj77</uri>
+        </author>
+        <published>2026-12-30T01:23:56.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Use UTC in the valueAsDate examples]]></title>
+        <id>https://github.com/mdn/content/pull/47177</id>
+        <link href="https://github.com/mdn/content/pull/47177"/>
+        <updated>2026-12-30T00:07:01.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/60438275?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">The date picker can display the day before the one selected. The example formats a UTC midnight in the browser's local time zone. Use UTC when formatting that date and when showing the start of the selected week.</p>
+<h3 dir="auto">Testing</h3>
+<p dir="auto">In Chrome 159, January 1 stayed January 1 in both Los Angeles and Tokyo. Week 1 of 2026 displayed its Monday at midnight UTC. Clearing either control reset its output.</p>
+<p dir="auto">Prepared with AI assistance.</p>]]></content>
+        <author>
+            <name>davidrabinovich</name>
+            <email>davidrabinovich@noreply.github.com</email>
+            <uri>https://github.com/davidrabinovich</uri>
+        </author>
+        <published>2026-12-30T00:03:57.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Correct the input stepping docs]]></title>
+        <id>https://github.com/mdn/content/pull/47176</id>
+        <link href="https://github.com/mdn/content/pull/47176"/>
+        <updated>2026-12-30T00:06:44.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/60438275?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto"><code class="notranslate">stepDown()</code> uses the default step when the attribute is omitted. An empty number input can also be stepped, and reaching a numeric bound does not throw. This updates the exception list and explains how both stepping methods handle fractions.</p>
+<h3 dir="auto">Testing</h3>
+<p dir="auto">Checked Chrome 159 with a missing step, an empty value, a minimum, <code class="notranslate">step="any"</code>, and a text input. Also checked that <code class="notranslate">1.9</code> behaves like <code class="notranslate">1</code> and <code class="notranslate">-1.9</code> behaves like <code class="notranslate">-1</code>.</p>
+<p dir="auto">Prepared with AI assistance.</p>]]></content>
+        <author>
+            <name>davidrabinovich</name>
+            <email>davidrabinovich@noreply.github.com</email>
+            <uri>https://github.com/davidrabinovich</uri>
+        </author>
+        <published>2026-12-30T00:03:55.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Label the checkbox in the HTMLElement.translate example]]></title>
+        <id>https://github.com/mdn/content/pull/47175</id>
+        <link href="https://github.com/mdn/content/pull/47175"/>
+        <updated>2026-12-29T23:17:06.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/60438275?v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Associate “Enable translation” with its checkbox so the control has an accessible name and clicking the text toggles it.</p>
+<p dir="auto">Start the example with “The content may not be translated” to match the unchecked box and <code class="notranslate">translate="no"</code>. The Spanish sample now says the same thing in either state, so only the status text changes.</p>
+<h3 dir="auto">Testing</h3>
+<p dir="auto">Tested the live example's HTML and JavaScript in Chrome 159. The checkbox had the expected accessible name, and clicking the label or pressing Space updated both the status text and the element's <code class="notranslate">translate</code> property.</p>
+<p dir="auto">Prepared with AI assistance.</p>]]></content>
+        <author>
+            <name>davidrabinovich</name>
+            <email>davidrabinovich@noreply.github.com</email>
+            <uri>https://github.com/davidrabinovich</uri>
+        </author>
+        <published>2026-12-29T23:15:05.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Document when StorageEvent key, oldValue and newValue are null]]></title>
+        <id>https://github.com/mdn/content/pull/47172</id>
+        <link href="https://github.com/mdn/content/pull/47172"/>
+        <updated>2026-12-29T16:33:54.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/88686941?v=4" width="64" height="64" alt=""/><br/><h1 dir="auto">Description</h1>
+<p dir="auto">The <code class="notranslate">key</code>, <code class="notranslate">oldValue</code> and <code class="notranslate">newValue</code> pages now say when each one is <code class="notranslate">null</code>. The <code class="notranslate">StorageEvent</code> overview and the <code class="notranslate">Storage.clear()</code> page now mention what happens after <code class="notranslate">clear()</code>, with a short example.</p>
+<h1 dir="auto">Motivation</h1>
+<p dir="auto">The three property pages did not say these can be <code class="notranslate">null</code>, so code could call string methods on them and fail.</p>
+<h1 dir="auto">Additional details</h1>
+<p dir="auto">Claude helped find this, wrote the changes and tested the <code class="notranslate">clear()</code> case in Chromium. Not tested in Firefox or Safari. I reviewed the changes before submitting.</p>
+<p dir="auto">Spec: <a href="https://html.spec.whatwg.org/multipage/webstorage.html#the-storageevent-interface" rel="nofollow">https://html.spec.whatwg.org/multipage/webstorage.html#the-storageevent-interface</a></p>
+<h1 dir="auto">Related issues and pull requests</h1>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #47126.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7190152306" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47126" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/47126/hovercard" href="https://github.com/mdn/content/issues/47126">#47126</a></p>]]></content>
+        <author>
+            <name>Chickenboi1188</name>
+            <email>Chickenboi1188@noreply.github.com</email>
+            <uri>https://github.com/Chickenboi1188</uri>
+        </author>
+        <published>2026-12-29T16:32:07.000Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[CSS numeric factory functions: add missing functions and fix example]]></title>
         <id>https://github.com/mdn/content/pull/47169</id>
         <link href="https://github.com/mdn/content/pull/47169"/>
-        <updated>2026-12-29T05:48:27.000Z</updated>
+        <updated>2026-12-30T17:02:20.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">This updates the <a href="https://developer.mozilla.org/en-US/docs/Web/API/CSS/factory_functions_static" rel="nofollow">CSS numeric factory functions</a> page (<code class="notranslate">CSS.px()</code> etc.), part of the <a href="https://developer.mozilla.org/en-US/docs/Web/API/CSS_Typed_OM_API" rel="nofollow">CSS Typed OM API</a>.</p>
 <ul dir="auto">
 <li>Add the 29 missing functions to the syntax box (and group the lengths by what they are relative to).</li>
@@ -455,26 +543,6 @@
         <published>2026-12-28T09:48:12.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Wrap console log in a function for arguments example]]></title>
-        <id>https://github.com/mdn/content/pull/47156</id>
-        <link href="https://github.com/mdn/content/pull/47156"/>
-        <updated>2026-12-28T06:46:46.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/233596577?u=3300540b854ddaa76356482c9671957d63abe4df&v=4" width="64" height="64" alt=""/><br/><p dir="auto">Description</p>
-<p dir="auto">Wrapped the "Using typeof with arguments" example in a function.</p>
-<p dir="auto">Motivation</p>
-<p dir="auto">The example's comment says the output is 'object', but the snippet had no enclosing function, so running it on its own logs 'undefined'. Readers who copy it now get the documented result.</p>
-<p dir="auto">Additional details</p>
-<p dir="auto"><code class="notranslate">arguments</code> is only available inside non-arrow functions. An AI assistant helped me find this issue and draft the fix.</p>
-<p dir="auto">Related issues and pull requests</p>
-<p dir="auto">None.</p>]]></content>
-        <author>
-            <name>brubasree007</name>
-            <email>brubasree007@noreply.github.com</email>
-            <uri>https://github.com/brubasree007</uri>
-        </author>
-        <published>2026-12-28T06:45:12.000Z</published>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[CSSKeywordValue: fix pages and improve examples]]></title>
         <id>https://github.com/mdn/content/pull/47154</id>
         <link href="https://github.com/mdn/content/pull/47154"/>
@@ -523,7 +591,7 @@
         <title type="html"><![CDATA[CSSStyleValue: fix pages and add examples]]></title>
         <id>https://github.com/mdn/content/pull/47151</id>
         <link href="https://github.com/mdn/content/pull/47151"/>
-        <updated>2026-12-28T04:29:11.000Z</updated>
+        <updated>2026-12-30T18:42:25.000Z</updated>
         <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/5368500?v=4" width="64" height="64" alt=""/><br/><p dir="auto">This updates <code class="notranslate">CSSStyleValue</code> and its methods (<a href="https://developer.mozilla.org/en-US/docs/Web/API/CSS_Typed_OM_API" rel="nofollow">CSS Typed OM API</a>), and adds examples.</p>
 <ul dir="auto">
 <li><code class="notranslate">parse()</code> and <code class="notranslate">parseAll()</code>: they parse a string and return objects. The pages said that they set a CSS property.</li>
@@ -542,24 +610,6 @@
         <published>2026-12-28T04:22:14.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Fix the broken 2ality reference for `typeof null`]]></title>
-        <id>https://github.com/mdn/content/pull/47149</id>
-        <link href="https://github.com/mdn/content/pull/47149"/>
-        <updated>2026-12-27T12:54:28.000Z</updated>
-        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/40380042?u=6930809805cdcc421fb8e294fd33344eb7cb3c9d&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
-<p dir="auto">Point the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof#typeof_null" rel="nofollow"><code class="notranslate">typeof null</code> reference</a> to the <a href="https://web.archive.org/web/20250130010953/https://2ality.com/2013/10/typeof-null.html" rel="nofollow">January 30, 2025 Wayback Machine snapshot</a> of Axel Rauschmayer’s article <em>The history of “typeof null”</em>.</p>
-<h3 dir="auto">Motivation</h3>
-<p dir="auto">The <a href="https://2ality.com/2013/10/typeof-null.html" rel="nofollow">original URL</a> returns HTTP 404. The archived copy still explains why the type tag for <code class="notranslate">null</code> matched the one for objects.</p>
-<h3 dir="auto">Additional details</h3>
-<p dir="auto">Verified in Chrome that the snapshot loads the article, including its discussion of the NULL pointer. Only the link destination changes.</p>]]></content>
-        <author>
-            <name>camera-2018</name>
-            <email>camera-2018@noreply.github.com</email>
-            <uri>https://github.com/camera-2018</uri>
-        </author>
-        <published>2026-12-27T12:51:56.000Z</published>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[docs(css): document calendar picker indicator]]></title>
         <id>https://github.com/mdn/content/pull/47147</id>
         <link href="https://github.com/mdn/content/pull/47147"/>
@@ -576,5 +626,38 @@
             <uri>https://github.com/07-designs</uri>
         </author>
         <published>2026-12-27T07:08:37.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Document pinch-zoom behavior of Touch coordinate properties]]></title>
+        <id>https://github.com/mdn/content/pull/47140</id>
+        <link href="https://github.com/mdn/content/pull/47140"/>
+        <updated>2026-12-25T04:56:23.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/49890403?u=78a903e9862926b162c6b0ce1efe6b0b90b862de&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Description</h3>
+<p dir="auto">Documents that the <code class="notranslate">Touch</code> coordinate properties differ in scale, not only in where their origin is, once the page is pinch-zoomed. <code class="notranslate">clientX</code>/<code class="notranslate">clientY</code> and <code class="notranslate">pageX</code>/<code class="notranslate">pageY</code> stay in CSS pixels, while <code class="notranslate">screenX</code>/<code class="notranslate">screenY</code> use screen-space pixels that get smaller than CSS pixels after zooming in.</p>
+<p dir="auto">The explanation is added in the places readers actually land:</p>
+<ul dir="auto">
+<li><code class="notranslate">Touch</code> interface page: a note right under the six coordinate properties.</li>
+<li><code class="notranslate">Touch.screenX</code> and <code class="notranslate">Touch.screenY</code>: a paragraph after the summary.</li>
+<li><code class="notranslate">Touch.clientX</code>, <code class="notranslate">Touch.clientY</code>, <code class="notranslate">Touch.pageX</code>, <code class="notranslate">Touch.pageY</code>: a paragraph at the end of the Value section.</li>
+<li>CSSOM view "Coordinate systems" guide: a pointer in the introduction, and a paragraph in the Screen section.</li>
+</ul>
+<h3 dir="auto">Motivation</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #36326.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2585492430" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/36326" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/36326/hovercard" href="https://github.com/mdn/content/issues/36326">#36326</a>. The current descriptions only say where each coordinate's origin is, so the three pairs look interchangeable. Code that compares touch movement with element sizes or with <code class="notranslate">screenX</code>/<code class="notranslate">screenY</code> can break once the user pinch-zooms.</p>
+<p dir="auto">The earlier attempt, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5702885794" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/45967" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/45967/hovercard" href="https://github.com/mdn/content/pull/45967">#45967</a>, was closed with the feedback that the change was not visible and that each property page, and ideally the coordinate systems guide, also needed updating. This change covers all of those pages and puts the text in the normal page flow rather than only on the interface page.</p>
+<h3 dir="auto">Additional details</h3>
+<ul dir="auto">
+<li>The behavior is described as observed in Chrome on Android, which is what the issue reports.</li>
+<li>The text says the <a href="https://w3c.github.io/touch-events/" rel="nofollow">Touch Events specification</a> does not define how these coordinates respond to pinch zoom, and that other mobile browsers have not been confirmed to behave the same way.</li>
+<li>For reference, Chromium's Blink source builds <code class="notranslate">Touch.pageX</code>/<code class="notranslate">pageY</code> from the document point divided by the frame's layout zoom factor, while <code class="notranslate">Touch.screenX</code>/<code class="notranslate">screenY</code> is the raw screen position (<code class="notranslate">third_party/blink/renderer/core/input/touch_event_manager.cc</code> and <code class="notranslate">touch.cc</code>). I did not test on a physical device.</li>
+</ul>
+<h3 dir="auto">Related issues and pull requests</h3>
+<p dir="auto"><span class="issue-keyword tooltipped tooltipped-se" aria-label="This pull request closes issue #36326.">Fixes</span> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2585492430" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/36326" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/36326/hovercard" href="https://github.com/mdn/content/issues/36326">#36326</a></p>
+<p dir="auto">Relates to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5702885794" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/45967" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/45967/hovercard" href="https://github.com/mdn/content/pull/45967">#45967</a></p>]]></content>
+        <author>
+            <name>asjames18</name>
+            <email>asjames18@noreply.github.com</email>
+            <uri>https://github.com/asjames18</uri>
+        </author>
+        <published>2026-12-25T04:54:33.000Z</published>
     </entry>
 </feed>
