@@ -2,11 +2,34 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss</id>
     <title>mdn/browser-compat-data update data</title>
-    <updated>2026-12-31T16:51:48.663Z</updated>
+    <updated>2026-12-31T22:23:41.997Z</updated>
     <generator>github-search-rss</generator>
     <link rel="alternate" href="https://azu.github.io/github-search-rss/mdn-browser-compat-data.rss"/>
     <subtitle>mdn/browser-compat-data update data on GitHub</subtitle>
     <rights>github-search-rss</rights>
+    <entry>
+        <title type="html"><![CDATA[Track linear color spaces for 2D canvas contexts]]></title>
+        <id>https://github.com/mdn/browser-compat-data/pull/31617</id>
+        <link href="https://github.com/mdn/browser-compat-data/pull/31617"/>
+        <updated>2026-12-31T20:10:31.000Z</updated>
+        <content type="html"><![CDATA[<img src="https://avatars.githubusercontent.com/u/45575313?u=a3dec63984d9d1cfd78f60895eafd75dc22486c0&v=4" width="64" height="64" alt=""/><br/><h3 dir="auto">Summary</h3>
+<p dir="auto">Track <code class="notranslate">srgb-linear</code> and <code class="notranslate">display-p3-linear</code> for the <code class="notranslate">colorSpace</code> option of <code class="notranslate">HTMLCanvasElement.getContext("2d", ...)</code>. This narrowly covers that entry point, not OffscreenCanvas, ImageData, WebGL, or WebGPU.</p>
+<h3 dir="auto">Evidence and limitations</h3>
+<p dir="auto"><strong>Chrome.</strong> Chromium's <a href="https://chromium.googlesource.com/chromium/src/+/refs/tags/156.0.8078.99/third_party/blink/renderer/platform/runtime_enabled_features.json5#1321" rel="nofollow">156.0.8078.99 runtime feature</a> is experimental; <a href="https://chromium.googlesource.com/chromium/src/+/refs/tags/157.0.8103.77/third_party/blink/renderer/platform/runtime_enabled_features.json5#1358" rel="nofollow">157.0.8103.77</a> is stable. On wpt.fyi, Chrome 156.0.8078.80/Linux rejected a linear ImageData value, while 157.0.8103.38/Linux passed 25/25 <a href="https://wpt.fyi/results/html/canvas/element/wide-gamut-canvas/canvas-color-space-settings.html" rel="nofollow">settings tests</a> and 4/4 <a href="https://wpt.fyi/results/html/canvas/element/wide-gamut-canvas/2d.color.space.getImageData.convert.html" rel="nofollow">conversion tests</a>. These were different upstream runs and commits, not controlled local comparisons.</p>
+<p dir="auto"><a href="https://chromestatus.com/feature/5122501071994880" rel="nofollow">Chrome Platform Status</a> lists shipping in 155; this conflicts with the above observations. I propose 157 based on the runtime feature and WPT results, but would appreciate review of the release boundary.</p>
+<p dir="auto"><strong>Safari.</strong> <a href="https://developer.apple.com/documentation/safari-release-notes/safari-27-release-notes" rel="nofollow">Safari 27 release notes</a> list the two values. The Safari 27.0/macOS 27.0 wpt.fyi runs passed 25/25 settings tests and 4/4 conversion tests.</p>
+<p dir="auto"><strong>Firefox.</strong> <a href="https://searchfox.org/firefox-main/source/dom/webidl/WebGLRenderingContext.webidl" rel="nofollow">Firefox main WebIDL</a> lists only <code class="notranslate">srgb</code> and <code class="notranslate">display-p3</code>. Firefox 164/Linux's default wpt.fyi run failed 25/25 settings tests; the linear context value was rejected as an invalid enum. I did not test current Firefox with flags enabled.</p>
+<p dir="auto">Other browser entries use the existing companion feature's mirror pattern; they were not individually tested.</p>
+<h3 dir="auto">Validation</h3>
+<p dir="auto">The proposed JSON parsed and passed a single-file check against the repository schema using Ajv 8.20.0 with <code class="notranslate">strict=false</code> and <code class="notranslate">validateFormats=false</code>; an invalid Chrome version negative control was rejected. This is not the BCD project's formal lint or test suite, which I did not run locally. AI assistance was used in research and drafting.</p>
+<p dir="auto">Related context: <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3652538701" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/42050" data-hovercard-type="issue" data-hovercard-url="/mdn/content/issues/42050/hovercard" href="https://github.com/mdn/content/issues/42050">mdn/content#42050</a> and <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7416909811" data-permission-text="Title is private" data-url="https://github.com/mdn/content/issues/47197" data-hovercard-type="pull_request" data-hovercard-url="/mdn/content/pull/47197/hovercard" href="https://github.com/mdn/content/pull/47197">mdn/content#47197</a>; this PR does not claim to complete those broader changes.</p>]]></content>
+        <author>
+            <name>Leooooyx</name>
+            <email>Leooooyx@noreply.github.com</email>
+            <uri>https://github.com/Leooooyx</uri>
+        </author>
+        <published>2026-12-31T20:09:59.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[`api.InputDeviceInfo`: add Firefox `impl_url`]]></title>
         <id>https://github.com/mdn/browser-compat-data/pull/31604</id>
